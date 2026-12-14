@@ -13,9 +13,6 @@ const preview = profile.sample || sample;
 const domain = process.env.VERCEL_ENV === 'production'
   ? process.env.VERCEL_PROJECT_PRODUCTION_URL : process.env.VERCEL_URL;
 const site = Astro.site ?? (domain && new URL('https://' + domain));
-if (process.env.VERCEL_ENV === 'production' && preview) {
-  throw new Error('Replace the example identity and sample entries before publishing.');
-}
 ---
 <!DOCTYPE html>
 <html lang="en">

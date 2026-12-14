@@ -16,7 +16,7 @@ Run `npx playwright install chromium firefox webkit` on a supported system, then
 
 ## Vercel
 
-Use the Astro preset and static output `dist/`. For preview builds, sample pages carry a noindex directive. A production build with `VERCEL_ENV=production` stops if the identity or any content entry is still marked as a sample. Keep Vercel's system environment variables enabled. Verify the Preview URL and release the final edition only after approval.
+Use the Astro preset and static output `dist/`. Preview and production builds both allow sample content. Pages containing samples, including the homepage, retain their labels and a `noindex` directive. Anyone with the URL can still read published samples. Test locally with `VERCEL_ENV=production npm run build`.
 
 ## Artwork and type
 
