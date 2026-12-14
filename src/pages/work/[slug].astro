@@ -1,0 +1,52 @@
+---
+import { getCollection, render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import Arrow from '../../components/ui/Arrow.astro';
+import Cover from '../../components/ui/Cover.astro';
+import ArticleEnd from '../../components/ui/ArticleEnd.astro';
+import '../../styles/articles.css';
+
+export async function getStaticPaths() {
+  const works = (await getCollection('work')).sort((a,b) => a.data.order - b.data.order);
+  return works.map((project,i) => ({
+    params: { slug: project.id },
+    props: { project, next: works[(i+1) % works.length] },
+  }));
+}
+const { project, next } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+---
+<Page title={data.title} description={data.summary} sample={data.sample}>
+  <article class="page-width reading">
+    <a class="action back" href="/#work"><Arrow direction="left" />Selected work</a>
+    <header class="project-head">
+      <div class="project-copy">
+        {data.sample && <p class="sample">Concept study — sample project</p>}
+        <h1>{data.title}</h1>
+        <p class="dek">{data.summary}</p>
+        <dl class="micro">
+          <dt>Year</dt><dd>{data.year}</dd>
+          <dt>Focus</dt><dd>{data.category}</dd>
+          <dt>Role</dt><dd>{data.role}</dd>
+          <dt>Tools</dt><dd>{data.tools}</dd>
+        </dl>
+      </div>
+      <Cover {project} eager />
+    </header>
+    <div class="prose"><Content /></div>
+    <ArticleEnd label="Next case study" title={next.data.title} href={`/work/${next.id}/`} />
+  </article>
+</Page>
+<style>
+  .project-head { display:grid; grid-template-columns: 40% 55%; gap:5%; align-items: center; margin-bottom: var(--section-space); }
+  h1 { font-size: clamp(4.25rem, 7vw, 8rem); }
+  .dek { max-width: 19em; }
+  dl { display: grid; grid-template-columns: 5.5em 1fr; gap: .75em; border-top: 1px solid var(--line); margin-top: 2.5em; padding-top: 2em; }
+  dt { color:var(--blue); }
+  dd { margin:0; }
+  @media (max-width:900px) {
+    .project-head { grid-template-columns: 100%; gap: 2.5em; }
+    h1 { font-size: clamp(3.75rem,11vw,6rem); }
+  }
+</style>

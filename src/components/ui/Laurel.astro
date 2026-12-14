@@ -1,0 +1,22 @@
+<svg class="laurel" viewBox="0 0 200 132" fill="currentColor" aria-hidden="true">
+  <defs>
+    <g id="leaf">
+      <path d="M0 0Q-13 -10 0 -26Q11 -10 0 0"/>
+      <path d="M0 0 -1 -18" stroke="var(--paper)" stroke-width=".9"/>
+    </g>
+    <g id="sprig">
+      <path d="M111 126C25 98 14 69 52 20" stroke="currentColor" fill="none" stroke-width="1.7"/>
+      {Array.from({length: 9}, (_,i) =>
+        <g transform={`translate(${89 - 56*Math.sin((i+1)/6)} ${118-i*10}) rotate(${i*10-69}) scale(${.74+i*.02})`}>
+          <use href="#leaf" transform="rotate(-42)"/>
+          <use href="#leaf" transform="rotate(27) scale(.82)"/>
+        </g>)}
+      <use href="#leaf" transform="translate(49 25) rotate(42) scale(.94)"/>
+    </g>
+    <mask id="growth">
+      <path d="M115 130C12 98 13 50 72 0" pathLength="1" stroke="white" stroke-width="64" fill="none"/>
+    </mask>
+  </defs>
+  <g mask="url(#growth)"><use href="#sprig"/></g>
+  <g transform="translate(200 0) scale(-1 1)" mask="url(#growth)"><use href="#sprig"/></g>
+</svg>

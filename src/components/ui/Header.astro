@@ -1,0 +1,71 @@
+---
+import { fullName } from '../../profile';
+import Arrow from './Arrow.astro';
+const sections = ['About', 'Work', 'Skills', 'Journal'];
+---
+<header class="masthead">
+  <div class="masthead-inner page-width">
+    <a class="monogram" href="/#home" aria-label={fullName + ', home'}>
+      <img width="55" height="46" src="/monogram.svg" alt="" />
+    </a>
+    <nav id="navigation" aria-label="Main">
+      {sections.map((name) => <a href={'/#' + name.toLowerCase()}>{name}</a>)}
+    </nav>
+    {Astro.url.pathname === '/' && (
+      <button type="button" class="ascii-toggle" title="Pause ASCII animation" aria-label="Pause ASCII animation" aria-pressed="false" hidden>
+        <span>ASCII</span>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+          <path d="M3 1h2.4v12H3zM8.6 1H11v12H8.6z" />
+          <path d="M3 1l10 6L3 13z" />
+        </svg>
+      </button>
+    )}
+    <a class="contact-link" href="/#contact">Contact <Arrow /></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">
+      <span>Menu</span><i></i>
+    </button>
+    <span class="rule" aria-hidden="true"></span>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector('header.masthead')!;
+  const button = header.querySelector<HTMLButtonElement>('.menu-toggle')!;
+  const nav = header.querySelector('nav')!;
+  function menu(open: boolean) {
+    header.classList.toggle('open', open);
+    button.setAttribute('aria-expanded', String(open));
+    button.querySelector('span')!.textContent = open ? 'Close' : 'Menu';
+    if (open) nav.querySelector('a')?.focus();
+  }
+  button.addEventListener('click', () => menu(!header.classList.contains('open')));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && header.classList.contains('open')) {
+      menu(false);
+      button.focus();
+    }
+  });
+  document.addEventListener('click', e => {
+    if (!button.contains(e.target as Node)) menu(false);
+  });
+  document.addEventListener('focusin', e => {
+    if (!header.contains(e.target as Node)) menu(false);
+  });
+  window.addEventListener('pageshow', () => menu(false));
+</script>
+<style>
+  @media(prefers-reduced-motion:no-preference) {
+    .ascii-toggle:not([hidden]) { display: flex; min-width: 44px; height: 44px; align-items: center; justify-content: center; gap: 8px; margin: 0 clamp(18px,2vw,40px) 0 auto; }
+  }
+  .ascii-toggle { display: none; color: var(--blue); font-size: .95em; }
+  .ascii-toggle[aria-pressed="true"] path:first-child,
+  .ascii-toggle[aria-pressed="false"] path:last-child { display: none; }
+  @media(max-width: 900px) {
+    .ascii-toggle span { display: none; }
+    .ascii-toggle:not([hidden]) { margin-right: 0; }
+  }
+  @media(max-width: 760px) {
+    .masthead-inner { gap: clamp(7px, 4vw, 24px); }
+    @media(prefers-reduced-motion:no-preference) { .ascii-toggle:not([hidden]) + .contact-link { margin-left: 0; } }
+  }
+</style>

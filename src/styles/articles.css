@@ -1,0 +1,10 @@
+.reading { padding-top: calc(var(--head) + 3svh); padding-bottom: var(--section-space); }
+.reading .back { margin-bottom: clamp(32px, 6svh, 72px); }
+.reading h1 { margin-block: .33em; }
+.dek { font-size: clamp(1.5rem, 2.2vw, 2.3rem); line-height: 1.22; letter-spacing: -.02em; }
+.prose { max-width: 62ch; margin: auto; font-size: clamp(1.2rem,1.65vw,1.49rem); line-height: 1.58; }
+.prose p { margin-bottom: 1.2em; }
+.prose h2 { margin: 1.55em 0 .5em; font-size: 1.9em; line-height: 1.12; letter-spacing: -.028em; }
+.prose blockquote { margin-block: 1.55em; font-style: italic; line-height: 1.2; color: var(--blue); font-size: 1.56em; }
+.prose a { color: var(--blue); text-decoration: underline; }
+.prose img { width: 100%; height: auto; margin: 2em 0; }

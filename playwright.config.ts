@@ -1,0 +1,18 @@
+import { defineConfig } from '@playwright/test';
+
+export default defineConfig({
+  testDir: './tests',
+  workers: 3,
+  reporter: 'list',
+  use: { baseURL: 'http://127.0.0.1:4322', viewport: { width: 1366, height: 768 } },
+  webServer: {
+    command: 'npm run preview -- --port 4322 --host 127.0.0.1 --ignore-lock',
+    port: 4322,
+    reuseExistingServer: true,
+  },
+  projects: [
+    { name: 'chromium', use: { browserName: 'chromium' } },
+    { name: 'firefox', use: { browserName: 'firefox' } },
+    { name: 'webkit', use: { browserName: 'webkit', launchOptions: { executablePath: process.env.WEBKIT_PATH } } },
+  ],
+});

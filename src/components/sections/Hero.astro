@@ -1,0 +1,137 @@
+---
+import { profile } from '../../profile';
+import Arrow from '../ui/Arrow.astro';
+import Compass from '../ui/Compass.astro';
+---
+<section id="home" class="hero page-width" aria-labelledby="name" data-folio="01">
+  <div class="hero-body">
+    <div class="hero-copy">
+      <p class="profession mono"><Compass />{profile.role}</p>
+      <h1 id="name">
+        <span><span>{profile.firstName}</span></span>
+        <span><em>{profile.lastName}<b>.</b></em></span>
+      </h1>
+      <p class="hero-intro">{profile.intro}</p>
+      <a class="action" href="#work">View selected work <Arrow direction="down" /></a>
+    </div>
+    <figure class="plate">
+      <div class="instrument">
+        <svg class="construction" viewBox="0 0 1000 920" aria-hidden="true" fill="none">
+          <g class="axes">
+            <path d="M10 460H990 M500 0V918 M76 867H927 M95 708L909 210" />
+            <path stroke-dasharray="4 7" d="M96 120H906 M120 34V893 M880 34V893 M170 53L849 868"/>
+          </g>
+          <g class="dial">
+            <circle class="measure" pathLength="1" cx="500" cy="460" r="406" />
+            <circle stroke-dasharray="2 7" cx="500" cy="460" r="377" />
+            {Array.from({length: 120}, (_,i) =>
+              <path d={`M500 54v${i % 5 === 0 ? -17 : -7}`} transform={`rotate(${i*3} 500 460)`}/>
+            )}
+            <path class="arc" d="M94 460 A406 406 0 0 1 500 54" pathLength="1"/>
+          </g>
+          <g class="pins">
+            <path d="M40 450v20m-10-10h20 M960 450v20m-10-10h20 M120 111v18m-9-9h18 M880 858v18m-9-9h18 M880 111v18m-9-9h18 M120 858v18m-9-9h18"/>
+            <g class="lapis">
+              <circle class="needle" cx="500" cy="54" r="6.5" />
+              <circle cx="94" cy="460" r="5.5" />
+              <circle cx="906" cy="460" r="5.5" />
+            </g>
+            <g class="letters" stroke="none" fill="currentColor">
+              <text x="515" y="30">A</text><text x="73" y="441">B</text><text x="925" y="441">C</text>
+            </g>
+          </g>
+        </svg>
+        <div class="tableau">
+          <div class="print bearer" data-print="cup" aria-hidden="true">
+            <img src="/images/cup.webp" srcset="/images/cup-196.webp 196w, /images/cup.webp 392w" sizes="(max-width:760px) 24vw, min(14vw,20svh)" width="392" height="348" alt="" />
+            <canvas></canvas>
+          </div>
+          <div class="muse print" data-print="hero">
+            <img src="/images/socrates.webp" srcset="/images/socrates-540.webp 540w, /images/socrates-840.webp 840w, /images/socrates.webp 1424w"
+              sizes="(max-width: 760px) min(87vw,430px), min(51vw,71svh)"
+              alt="Socrates raises one finger as his other hand reaches towards a cup." width="1424" height="1424" fetchpriority="high"/>
+            <canvas aria-hidden="true"></canvas>
+          </div>
+          <div class="print pupil" data-print="crito" aria-hidden="true">
+            <img src="/images/crito.webp" srcset="/images/crito-390.webp 390w, /images/crito.webp 780w" sizes="(max-width:760px) 47vw, min(28vw,40svh)" width="780" height="940" alt="" />
+            <canvas></canvas>
+          </div>
+        </div>
+        <span class="preparing micro" hidden>Preparing the manuscript</span>
+      </div>
+      <figcaption><span class="micro">Fig. 01</span><i></i><em>The Death of Socrates</em>, Jacques Louis David, 1787</figcaption>
+    </figure>
+  </div>
+  <a href="#about" class="scroll-hint micro">
+    <svg viewBox="0 0 18 36" fill="none" stroke="currentColor" aria-hidden="true"><path d="M9 1v33M2 26l7 8 7-8"/></svg>
+    Scroll to explore
+  </a>
+</section>
+
+<style>
+  .hero { position: relative; min-height: 100svh; padding-top: var(--head); }
+  .hero-body {
+    min-height: calc(100svh - var(--head)); display: grid; grid-template-columns: 43% 57%;
+    align-items: center; padding-block: 4svh 9svh;
+  }
+  .hero-copy { padding-left: min(2.1vw, 30px); position: relative; z-index: 1; pointer-events: none; }
+  .hero-copy > * { pointer-events: auto; }
+  .profession { display: flex; align-items: center; gap: 1em; font-size: clamp(.83rem, 1.08vw, 1.08rem); }
+  .hero h1 { font-size: clamp(6rem, min(11.6vw, 18.8svh), 12.5rem); line-height: .81; margin: .18em 0 .35em -.04em; letter-spacing: -.042em; }
+  .hero h1 > span { display: block; padding-block: .125em; margin-block: -.125em; }
+  .hero h1 > span + span { margin-top: -.245em; }
+  .hero h1 :is(span span,em) { display: block; width: max-content; padding-right: .1em; }
+  .hero h1 em { letter-spacing: -.054em; }
+  .hero h1 b { font-weight: 400; font-style: normal; color: var(--blue); }
+  .hero-intro { font-size: clamp(1.25rem, min(1.76vw, 3svh), 1.85rem); line-height: 1.34; letter-spacing: -.012em; max-width: 18em; text-wrap: pretty; }
+  .action { margin-top: clamp(12px, 2.5svh, 32px); }
+  .plate { width: min(110%, 78svh, 950px); justify-self: center; position: relative; }
+  .instrument { position: relative; aspect-ratio: 1000/920; }
+  .hero { overflow: clip; overflow-clip-margin: min(4vw, 54px); }
+  .construction { position: absolute; inset: 0; width: 100%; height: 100%; stroke: #878577; stroke-width: 1; }
+  .axes { opacity: .72; }
+  .dial { stroke-width: 1.1; transform-origin: 50% 50%; }
+  .arc { stroke: var(--blue); stroke-width: 1.35; }
+  .pins { stroke: var(--ink); stroke-width: 1.25; }
+  .letters { font: italic 26px var(--serif); }
+  .lapis { stroke: none; fill: var(--blue); }
+  .tableau { position: absolute; inset: 0; mix-blend-mode: multiply; }
+  .tableau .print { position: absolute; mix-blend-mode: normal; }
+  .muse { width: 92%; left: 0; top: 0; }
+  .bearer { left: 5.04%; width: 25.326%; top: 26.12%; mask-image: linear-gradient(to right, transparent, black 31%); }
+  .pupil { left: 49.36%; width: 50.39%; top: 33.99%; mask-image: radial-gradient(ellipse 80% 88% at 25% 28%, black 64%, transparent 98%); pointer-events:none; }
+  .preparing { position: absolute; top: 78%; width: 100%; text-align: center; }
+  :global(.calibrating) :is(.construction,.tableau,figcaption,h1) { visibility: hidden; }
+  :global(.calibrating) .preparing { display: block; animation: prepare .3s .3s both; }
+  :global(.calibrating) .instrument:after {
+    content: ''; position: absolute; top: 5.87%; left: 50%; width: 9px; height: 9px; border-radius: 50%;
+    background: var(--blue); translate: -50% -50%; animation: prepare .22s both;
+  }
+  @keyframes prepare { from { opacity: 0; } to { opacity: 1; } }
+  :global(.introducing) h1 > span { overflow: clip; overflow-clip-margin: .16em; padding-left: .1em; margin-left: -.1em; }
+  figcaption { margin-top: .6em; font-size: clamp(.94rem, 1.19vw, 1.27rem); text-align: center; }
+  figcaption .micro { color: var(--blue); }
+  figcaption i { display: inline-block; width: 2.1em; height: 1px; background: #898a7e; vertical-align: middle; margin: 0 .8em; }
+  .scroll-hint { position: absolute; display: flex; align-items: center; gap: 14px; bottom: 4.4svh; left: 0; min-height: 44px; }
+  .scroll-hint svg { height: 32px; transition: transform .3s; }
+  .scroll-hint:hover svg { transform: translateY(4px); }
+  @media (max-height: 640px) {
+    .scroll-hint { display: none; }
+  }
+  @media (max-width: 1050px) and (min-width: 761px) {
+    .hero-copy { padding-left: 0; }
+    .hero h1 { font-size: 11.5vw; }
+    .hero-intro { font-size: clamp(1.1rem,2vw,1.3rem); }
+  }
+  @media (max-width: 760px) {
+    .hero-body { display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: 28px; padding-block: 42px 56px; }
+    .hero-copy { padding-left: 0; }
+    .hero h1 { font-size: clamp(5.5rem, 19vw, 7rem); }
+    .hero-intro { font-size: clamp(1.16rem, 3.8vw, 1.4rem); }
+    .action { margin-top: 12px; }
+    .plate { width: min(105%, 470px); align-self: center; }
+    .scroll-hint { display: none; }
+    figcaption { font-size: clamp(.83rem,3.6vw,1rem); text-wrap: balance; }
+    figcaption i { width: 1.2em; margin-inline: .5em; }
+  }
+</style>

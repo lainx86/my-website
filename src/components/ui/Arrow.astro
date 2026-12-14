@@ -1,0 +1,7 @@
+---
+interface Props { direction?: 'up' | 'down' | 'out' | 'right' | 'left' | 'in' }
+const { direction = 'out' } = Astro.props;
+---
+<svg class={`arrow arrow--${direction}`} viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45">
+  <path d="M1.8 12H22M13 3.5c2 4 5 6.8 9 8.5-4 1.7-7 4.5-9 8.5"/>
+</svg>

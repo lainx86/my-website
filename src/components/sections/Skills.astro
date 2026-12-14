@@ -1,0 +1,84 @@
+---
+const skills = [
+  { name: "Design", layer: "capital", height:190, details:'Art direction, editorial layouts, visual identity, and typography.' },
+  { name: "Motion", layer: "shaft", height:588, details:'Interaction design, scroll choreography, and animation with GSAP.' },
+  { name: "Development", layer: "foot", height:164, details:'Accessible front ends, creative coding, and performance tuning.' },
+];
+---
+<section id="skills" class="leaf page-width" data-folio="04" aria-labelledby="skills-title">
+  <span class="rule" aria-hidden="true"></span>
+  <div class="skill-stage">
+    <div class="blueprint">
+      <div class="skills-title">
+        <p class="section-mark">Skills</p>
+        <h2 id="skills-title">How I <em>work.</em></h2>
+      </div>
+      <i class="axis" aria-hidden="true"></i>
+      <svg class="caliper" aria-hidden="true" viewBox="0 0 360 64" fill="none" stroke="var(--blue)">
+        <ellipse cx="180" cy="32" rx="163" ry="26" stroke-width=".8"/>
+        <ellipse class="ticks" cx="180" cy="32" rx="174" ry="31" stroke-dasharray="1 6"/>
+        <path d="M0 32H36 M324 32H360 M180 0V14 M180 50V64"/>
+        <circle class="index-pin" cx="343" cy="32" r="4" fill="var(--blue)"/>
+      </svg>
+      {skills.map(({ name, layer, height, details }) =>
+        <div class:list={['discipline', layer]}>
+          <div class="print" data-print="column" aria-hidden="true">
+            <img src={`/images/${layer}.webp`} width="480" height={height} loading="lazy" alt="" />
+            <canvas></canvas>
+          </div>
+          <div class="annotation">
+            <i aria-hidden="true"></i>
+            <h3>{name}</h3>
+            <p>{details}</p>
+          </div>
+        </div>
+      )}
+      <p class="fig-label"><span class="micro">Fig. 03</span><em>The Doric order</em></p>
+    </div>
+  </div>
+</section>
+<style>
+  .skill-stage { min-width:0; }
+  .blueprint { position: relative; --width: min(24vw, 29svh); --offset: min(6svh, 54px); padding: var(--offset) 0; }
+  .skills-title { left: 2%; position: absolute; top: 0; }
+  .section-mark { margin-bottom: 1.3em; }
+  h2 { font-size: clamp(3.2rem, min(5.1vw, 9svh), 6rem); }
+  h2 em { display: block; }
+  .axis { position:absolute; background: repeating-linear-gradient(var(--line) 0 6px, transparent 6px 12px); inset-block: -3%; width: 1px; left: 50%; }
+  .axis:before, .axis:after { content:''; position:absolute; background: var(--blue); left: -7px; width: 15px; height: 1px; }
+  .axis:after { bottom: 0; }
+  .caliper { display: none; }
+  @media(min-width:901px) and (min-height:640px) and (prefers-reduced-motion:no-preference) {
+    :global(.js) #skills { display:block; align-content:start; min-height:148svh; padding:0; }
+    :global(.js) .skill-stage { position:sticky; top:0; min-height:100svh; display:grid; align-content:center; padding-top:3svh; }
+    :global(.js) .caliper { display: block; position: absolute; width: calc(var(--width) * 1.28); top: 50%; left: 50%; translate: -50% -50%; pointer-events: none; z-index: 1; }
+  }
+  .discipline { position: relative; }
+  .discipline .print { width: var(--width); margin-inline: auto; }
+  .capital .print { top: calc(-1 * var(--offset)); }
+  .foot .print { top: var(--offset); }
+  .annotation { position:absolute; left: 70%; top:50%; transform: translateY(-50%); width: 27%; }
+  .annotation i { width: 8vw; position: absolute; top: 1.25em; right: calc(100% + 16px); height: 1px; background: var(--blue); }
+  .annotation i::before { content:''; position:absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); top: -3px; }
+  .shaft .annotation { left: 2%; top: 67%; }
+  .foot .annotation { top: calc(50% + var(--offset)); }
+  .shaft .annotation i { left: calc(100% + 16px); width: 13vw; }
+  .shaft .annotation i::before { right: 0; }
+  h3 { font-size: clamp(2.25rem, 3.4vw, 4rem); margin-bottom: .3em; transition: color .2s; }
+  .annotation p { color: var(--graphite); max-width: 16.5em; }
+  .discipline .print { position: relative; transition: opacity .3s; }
+  .blueprint:has(.annotation:hover) .discipline:not(:hover) .print { opacity: .72; }
+  .discipline:hover h3 { color: var(--blue); }
+  .fig-label { position:absolute; left:2%; bottom: .5em; }
+  @media(max-width: 900px), (max-height: 639px) {
+    .blueprint { width: min(100%, 600px); margin: auto; padding: 0; }
+    .skills-title { position: static; margin-bottom: 2.25em; }
+    h2 em { display: inline; }
+    .discipline { display: grid; grid-template-columns: minmax(80px, 34%) 1fr; align-items: center; column-gap: 6%; padding-block: 1.2em; border-top: 1px solid var(--line); }
+    .discipline .print { width: 100%; inset: auto; }
+    .annotation, .shaft .annotation, .foot .annotation { position: static; transform: none; width: 100%; }
+    .blueprint .annotation i, .axis { display: none; }
+    h3 { font-size: clamp(1.9rem, 6.7vw, 2.65rem); }
+    .fig-label { position: static; margin-top: 2em; }
+  }
+</style>
