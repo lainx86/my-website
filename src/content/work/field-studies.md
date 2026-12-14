@@ -3,7 +3,7 @@ title: Field Studies
 category: Editorial website
 year: 2026
 order: 1
-role: Art direction and creative development
+role: Front-end engineering
 tools: Astro, TypeScript, CSS
 image: /images/field-studies.webp
 alt: Sunlit grass and dark green hills below the pale peaks of the Dolomites.
@@ -19,7 +19,7 @@ The concept follows a walker through the Dolomites. At the top of each chapter, 
 
 ## Where the image ends
 
-I anchored each transition to a detail in the landscape. The outline of a hill sets the starting point of the title. A footpath through the grass leads down to the next paragraph. On narrow screens the photograph is cropped around that path.
+I anchored each transition to a detail in the landscape. A footpath through the grass leads down to the next paragraph. In the page template, each photograph has a focal point. CSS uses those coordinates to keep the path in view as the frame narrows.
 
 ## The reading view
 

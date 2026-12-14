@@ -3,7 +3,7 @@ title: Forma
 category: Brand experience
 year: 2025
 order: 2
-role: Interaction design and front-end development
+role: Front-end development and animation
 tools: TypeScript, SVG, GSAP
 image: /images/forma.webp
 alt: A curved terracotta facade and a deep arched opening against the blue sky.
@@ -15,7 +15,7 @@ sample: true
 
 A deep arch has two edges. The sun catches one. The other disappears into shadow. That contrast was the starting point for a digital identity for an imagined architecture studio.
 
-I took the radius of a single opening and used it to construct the wordmark, the cropping of photographs, and the path that reveals a new project.
+I used the radius of a single opening to draw an SVG mask. The same curve frames a thumbnail in the index and opens to reveal the full photograph on a project page.
 
 ## A moving aperture
 

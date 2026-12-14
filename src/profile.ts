@@ -1,14 +1,13 @@
-// Replace all preview identity and contact information together.
 export const profile = {
-  sample: true,
+  sample: false,
   firstName: 'Feby',
   lastName: 'Syarief',
   role: 'Software Engineer',
   email: 'feby@computer.org',
-  intro: 'I design and build expressive websites through typography, motion, and code.',
+  intro: 'I build fast, accessible websites and draw with code.',
   bio: [
-    'My work begins on paper. I sketch the rhythm of a page, where the eye might pause, and how one thought might lead into the next.',
-    'Then I move into the browser. I work with studios, artists, and independent teams to turn those first marks into websites that feel precise in the hand and effortless to read.',
+    'I’m Feby Syarief, a software engineer working on the web. I care about how a page responds to a keystroke, a tap, or a slow turn of the scroll wheel.',
+    'The hands on this page started as two fragments of a fresco. My code translates light and shadow into ASCII characters. As you scroll, the fingertips draw closer.',
   ],
   links: [] as { name: string; url: string }[],
 };

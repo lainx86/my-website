@@ -1,4 +1,5 @@
 ---
+import { getCollection } from 'astro:content';
 import Page from '../layouts/Page.astro';
 import Hero from '../components/sections/Hero.astro';
 import About from '../components/sections/About.astro';
@@ -7,8 +8,11 @@ import Skills from '../components/sections/Skills.astro';
 import Journal from '../components/sections/Journal.astro';
 import Interlude from '../components/sections/Interlude.astro';
 import Contact from '../components/sections/Contact.astro';
+
+const [work, journal] = await Promise.all([getCollection('work'), getCollection('journal')]);
+const hasSamples = [...work, ...journal].some(entry => entry.data.sample);
 ---
-<Page>
+<Page sample={hasSamples}>
   <script is:inline slot="head">
     try {
       if (!location.hash && !sessionStorage.getItem('calibrated') &&

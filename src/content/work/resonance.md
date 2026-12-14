@@ -3,7 +3,7 @@ title: Resonance
 category: Digital exhibition
 year: 2025
 order: 3
-role: Creative direction and prototyping
+role: Graphics programming
 tools: Canvas 2D, TypeScript, SVG
 image: /images/resonance.webp
 alt: A rippling sculpture of fine luminous lines suspended on a deep ultramarine ground.
@@ -17,7 +17,7 @@ For a digital exhibition about listening, I wanted the opening image to carry a 
 
 ## From a line to a volume
 
-As the curves overlap, their spacing suggests areas of light and shade. A small change in phase is enough to make what began as a flat drawing look like a strip of silk caught in a current.
+Each frame starts with a single curve on a canvas. A loop draws the next line a little farther along the wave. As the curves overlap, their spacing suggests light and shade, like a strip of silk caught in a current.
 
 ## The score
 
