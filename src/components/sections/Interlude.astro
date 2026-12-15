@@ -5,7 +5,6 @@ const works = (await getCollection('work')).sort((a,b) => a.data.order - b.data.
 const legend = [fullName,...works.map(p => p.data.title)].join('  /  ');
 ---
 <section id="interlude" class="leaf page-width" aria-label="A study in perspective" data-folio="06">
-  <span class="rule" aria-hidden="true"></span>
   <figure>
     <div class="measure-stage">
       <svg class="geometry" viewBox="0 0 1000 675" aria-hidden="true" fill="none" stroke="currentColor">

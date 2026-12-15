@@ -60,8 +60,6 @@ export function illustrate() {
   hands.from('.focus-ring', {scale: 6.4, transformOrigin:'50% 50%', duration:.86}, 0)
     .from('.callouts path', {strokeDasharray:1, strokeDashoffset:1, stagger:.1, duration:.5},.19)
     .fromTo('.note', {clipPath:'inset(0 100% 0 0)'}, {clipPath:'inset(0 0% 0 0)', duration:.36, stagger:.09}, .45);
-  gsap.from('#work > .rule', { scaleX: 0, transformOrigin: 'left', ease: 'none',
-    scrollTrigger: { trigger: '#work', start: 'top bottom', end: 'top 30%', scrub: true }});
 
   gsap.from('.margin-axis', {scaleY:0, transformOrigin: 'top center', duration:.9,
     scrollTrigger:{trigger:'.marginalia', start:'top 82%', once:true}});

@@ -5,7 +5,6 @@ import Arrow from '../ui/Arrow.astro';
 const entries = (await getCollection('journal')).sort((a,b) => +b.data.published - +a.data.published);
 ---
 <section class="leaf page-width" data-folio="05" id="journal" aria-labelledby="journal-title">
-  <span class="rule" aria-hidden="true"></span>
   <div class="journal-heading">
     <h2 id="journal-title">Journal<span class="lapis">.</span></h2>
     <p>Notes on code and interaction</p>

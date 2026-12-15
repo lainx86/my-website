@@ -5,7 +5,6 @@ import Arrow from '../ui/Arrow.astro';
 const works = (await getCollection('work')).sort((a,b) => a.data.order - b.data.order);
 ---
 <section id="work" class="archive page-width" data-folio="03" aria-labelledby="work-title">
-  <span class="rule" aria-hidden="true"></span>
   <div class="workroom">
     <div class="work-display">
       <h2 id="work-title">Selected <em>work.</em></h2>
@@ -32,7 +31,6 @@ const works = (await getCollection('work')).sort((a,b) => a.data.order - b.data.
 </section>
 <style>
   .archive { position: relative; scroll-margin-top: calc(-1 * var(--head)); }
-  .rule { bottom: auto; top: 0; }
   .workroom { min-height: 100svh; display: grid; align-content: center; padding: var(--section-space) 0; }
   .work-display { position: relative; }
   h2 { margin-bottom: .8em; }
