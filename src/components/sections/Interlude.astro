@@ -2,9 +2,9 @@
 import { getCollection } from 'astro:content';
 import { fullName } from '../../profile';
 const works = (await getCollection('work')).sort((a,b) => a.data.order - b.data.order);
-const legend = [fullName,...works.map(p => p.data.title)].join('  /  ');
+const legend = [fullName,...works.slice(0, 3).map(p => p.data.title)].join('  /  ');
 ---
-<section id="interlude" class="leaf page-width" aria-label="A study in perspective" data-folio="06">
+<section id="interlude" class="leaf page-width" aria-label="A study in perspective" data-folio="07">
   <figure>
     <div class="measure-stage">
       <svg class="geometry" viewBox="0 0 1000 675" aria-hidden="true" fill="none" stroke="currentColor">
@@ -44,8 +44,8 @@ const legend = [fullName,...works.map(p => p.data.title)].join('  /  ');
       <i class="pole" aria-hidden="true"></i>
     </div>
     <figcaption>
-      <span class="fig-label"><span class="micro">Fig. 04</span><em>The School of Athens, Raphael</em></span>
-      Every detail belongs to the whole.
+      <span class="fig-label"><span class="micro">Fig. 05</span><em>The School of Athens, Raphael</em></span>
+      There is beauty in understanding how things work.
     </figcaption>
   </figure>
 </section>

@@ -12,9 +12,17 @@ The plate images under `public/images/` are WebP cutouts from public-domain repr
 - **Michelangelo, [The Creation of Adam, detail](https://commons.wikimedia.org/wiki/File:Creation_of_Adam_(Michelangelo)_Detail.jpg).** Wikimedia Commons, public domain. The 1,400 × 1,047 detail supplies `adam` and `creator`. The journal uses a mirrored detail of the latter as a manicule.
 - **Raphael, [The School of Athens](https://commons.wikimedia.org/wiki/File:The_School_of_Athens_by_Raffaello_Sanzio_da_Urbino.jpg), 1509–1511.** Wikimedia Commons, reproduction by Wilfredor, CC0. The 3,840 × 2,677 version supplies `vault`, `assembly` and `philosophers`. The architectural shell, the audience and the two central figures are independently framed. The perspective diagram is original SVG.
 
-## Sample project imagery
+## Portfolio plates
 
-The two sample covers below predate the museum plates. Both were made with ImageGen and are separate from the paintings. Replace them when adding real projects.
+The clock train is a geometric drawing in `src/components/ui/Mechanism.astro`. The three wheels use 48, 28 and 24 teeth. The clock is an original illustration, with no historical attribution.
+
+- Relay uses an original SVG with public-domain coastlines from [Natural Earth](https://www.naturalearthdata.com/), from the world map bundled with QGIS.
+- Strata is an original SVG drawing of database layers.
+- The Compass Mark uses a browser capture of the opening painting and the site’s own ASCII renderer. Run `npm run export:portfolio` with the site running to refresh it.
+
+## Archived sample project imagery
+
+The old project covers and smaller variants are preserved under `src/assets/previous-covers/` outside the public site. Field Studies and Forma were made with ImageGen. Resonance used original geometry.
 
 ## field-studies.webp
 

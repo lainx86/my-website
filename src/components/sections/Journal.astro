@@ -2,12 +2,12 @@
 import { getCollection } from 'astro:content';
 import { publication } from '../../content-info';
 import Arrow from '../ui/Arrow.astro';
-const entries = (await getCollection('journal')).sort((a,b) => +b.data.published - +a.data.published);
+const entries = (await getCollection('journal')).sort((a,b) => +b.data.published - +a.data.published).slice(0, 2);
 ---
-<section class="leaf page-width" data-folio="05" id="journal" aria-labelledby="journal-title">
+<section class="leaf page-width" data-folio="06" id="journal" aria-labelledby="journal-title">
   <div class="journal-heading">
     <h2 id="journal-title">Journal<span class="lapis">.</span></h2>
-    <p>Notes on code and interaction</p>
+    <p>Notes on software engineering</p>
   </div>
   <div class="marginalia">
     <div class="print manicule" data-print="hand" aria-hidden="true">
@@ -41,7 +41,7 @@ const entries = (await getCollection('journal')).sort((a,b) => +b.data.published
   .manicule { position: absolute; width: 13%; left: 1%; top: 25%; translate: 0 -30%; pointer-events: none; }
   .manicule { scale: -1 1; mask-image: linear-gradient(to right, black 60%, transparent); }
   .margin-axis { position: absolute; inset: -4% auto -4% 16%; width: 1px; background: var(--line); }
-  .article-link { display:grid; grid-template-columns: 1fr 36% auto; gap: 6%; align-items: center; min-height: 11em; padding: 1.8em 0; border-top: 1px solid var(--line); }
+  .article-link { display:grid; grid-template-columns: 1fr 36% auto; gap: 6%; align-items: center; min-height: min(10.5em,25svh); padding: 1.45em 0; border-top: 1px solid var(--line); }
   .article-link:last-child { border-bottom: 1px solid var(--line); }
   .article-title .micro { color: var(--blue); }
   .abstract { color: var(--graphite); font-size: .94em; }
@@ -59,8 +59,9 @@ const entries = (await getCollection('journal')).sort((a,b) => +b.data.published
     h3 { font-size: clamp(2rem,7.75vw,3rem); }
     .abstract { grid-row: 2; grid-column: 1/-1; }
     .article-link :global(.arrow) { margin-top: .3em; }
-    .manicule { width: 21%; max-width: 96px; top: -84px; right: 0; left: auto; }
+    .manicule { width: 21%; max-width: 96px; top: -105px; right: 0; left: auto; }
     .sample { margin-left: 0; }
+    .journal-heading p { font-size:1.12em; }
   }
   @media(prefers-reduced-motion: reduce) and (min-width:901px) {
     .marginalia:has(.article-link:last-child:is(:hover,:focus-visible)) .manicule { top:75%; }

@@ -1,0 +1,14 @@
+---
+import Notebook from '../layouts/Notebook.astro';
+import { profile } from '../profile';
+---
+<Notebook title="Now" description="Current engineering projects and experiments by Feby Syarief." sample={profile.draft} back="/about/" backLabel="About me">
+  <p slot="intro" class="sample">December 2026{profile.draft && ' · Draft notes'}</p>
+  <div class="prose">
+    <p class="dek">I’m exploring how much I can take out of an image before a gesture becomes hard to read.</p>
+    <h2>At the drawing board</h2>
+    <p>The test is a pair of hands. With a coarse grid of type, the fingertips blur into each other. With a fine grid, the page has to draw thousands of marks each time I scroll. I’m comparing the two on small screens and writing up <a href="/journal/rendering-renaissance-paintings-with-ascii/">how the renderer works</a>.</p>
+    <h2>In the workshop</h2>
+    <p>I’ve also been sketching a small delivery service called <a href="/work/relay/">Relay</a>. I’m interested in the moment when a server accepts a message but its reply never reaches the sender. What can the person at the other end safely do next?</p>
+  </div>
+</Notebook>

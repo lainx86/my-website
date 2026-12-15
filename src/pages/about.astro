@@ -1,0 +1,17 @@
+---
+import Notebook from '../layouts/Notebook.astro';
+import { profile, fullName } from '../profile';
+---
+<Notebook title="About me" description={profile.description} back="/#about" backLabel="Introduction" sample={profile.draft}>
+  {profile.draft && <p slot="intro" class="sample">Draft biography</p>}
+  <div class="prose">
+    <p class="dek">I’m {fullName}. My favourite part of a new project is the first hour with a notebook.</p>
+    <p>When I was learning to program, I kept a page of questions I couldn’t answer. One of the first was what a browser does between pressing Enter and drawing the first letter on the screen. Each answer gave me another part of the machine to explore.</p>
+    <h2>Following a request</h2>
+    <p>These days I still draw that journey. For a checkout flow, I might start with a button, follow the order into a database and trace the message that tells a warehouse to pack it. Then I draw it again with a broken connection halfway through.</p>
+    <p>Working out what someone sees at that point has shaped how I approach engineering. A clear message in an interface often depends on a choice made much further down the stack.</p>
+    <h2>Off the screen</h2>
+    <p>I live in Indonesia. I like old maps, mechanical drawings and the small decisions someone made about what to put on a sheet of paper. A few of those interests found their way into <a href="/colophon/">this site</a>.</p>
+    <p>Here’s <a href="/now/">what I’m working on now</a>, <a href="/uses/">the tools I use</a> and my <a href="/resume/">résumé</a>.</p>
+  </div>
+</Notebook>

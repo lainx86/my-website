@@ -1,6 +1,5 @@
 ---
 import { profile } from '../../profile';
-import Arrow from '../ui/Arrow.astro';
 import Compass from '../ui/Compass.astro';
 ---
 <section id="home" class="hero page-width" aria-labelledby="name" data-folio="01">
@@ -12,7 +11,6 @@ import Compass from '../ui/Compass.astro';
         <span><em>{profile.lastName}<b>.</b></em></span>
       </h1>
       <p class="hero-intro">{profile.intro}</p>
-      <a class="action" href="#work">View selected work <Arrow direction="down" /></a>
     </div>
     <figure class="plate">
       <div class="instrument">
@@ -62,9 +60,8 @@ import Compass from '../ui/Compass.astro';
       <figcaption><span class="micro">Fig. 01</span><i></i><em>The Death of Socrates</em>, Jacques Louis David, 1787</figcaption>
     </figure>
   </div>
-  <a href="#about" class="scroll-hint micro">
+  <a href="#about" class="scroll-hint" aria-label="Scroll to About">
     <svg viewBox="0 0 18 36" fill="none" stroke="currentColor" aria-hidden="true"><path d="M9 1v33M2 26l7 8 7-8"/></svg>
-    Scroll to explore
   </a>
 </section>
 
@@ -84,7 +81,6 @@ import Compass from '../ui/Compass.astro';
   .hero h1 em { letter-spacing: -.054em; }
   .hero h1 b { font-weight: 400; font-style: normal; color: var(--blue); }
   .hero-intro { font-size: clamp(1.25rem, min(1.76vw, 3svh), 1.85rem); line-height: 1.34; letter-spacing: -.012em; max-width: 18em; text-wrap: balance; }
-  .action { margin-top: clamp(12px, 2.5svh, 32px); }
   .plate { width: min(110%, 78svh, 950px); justify-self: center; position: relative; }
   .instrument { position: relative; aspect-ratio: 1000/920; }
   .hero { overflow: clip; overflow-clip-margin: min(4vw, 54px); }
@@ -112,7 +108,7 @@ import Compass from '../ui/Compass.astro';
   figcaption { margin-top: .6em; font-size: clamp(.94rem, 1.19vw, 1.27rem); text-align: center; }
   figcaption .micro { color: var(--blue); }
   figcaption i { display: inline-block; width: 2.1em; height: 1px; background: #898a7e; vertical-align: middle; margin: 0 .8em; }
-  .scroll-hint { position: absolute; display: flex; align-items: center; gap: 14px; bottom: 4.4svh; left: 0; min-height: 44px; }
+  .scroll-hint { position: absolute; display: flex; align-items: center; min-width: 44px; bottom: 4.4svh; left: 0; min-height: 44px; }
   .scroll-hint svg { height: 32px; transition: transform .3s; }
   .scroll-hint:hover svg { transform: translateY(4px); }
   @media (max-height: 640px) {
@@ -128,7 +124,6 @@ import Compass from '../ui/Compass.astro';
     .hero-copy { padding-left: 0; }
     .hero h1 { font-size: clamp(5.5rem, 19vw, 7rem); }
     .hero-intro { font-size: clamp(1.16rem, 3.8vw, 1.4rem); }
-    .action { margin-top: 12px; }
     .plate { width: min(105%, 470px); align-self: center; }
     .scroll-hint { display: none; }
     figcaption { font-size: clamp(.83rem,3.6vw,1rem); text-wrap: balance; }

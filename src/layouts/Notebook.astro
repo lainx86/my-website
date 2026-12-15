@@ -1,0 +1,49 @@
+---
+import Page from './Page.astro';
+import Compass from '../components/ui/Compass.astro';
+import Arrow from '../components/ui/Arrow.astro';
+import '../styles/articles.css';
+interface Props {
+  title: string;
+  description: string;
+  sample?: boolean;
+  back?: string;
+  backLabel?: string;
+}
+const { title, description, sample, back = '/#home', backLabel = 'Home' } = Astro.props;
+---
+<Page {title} {description} {sample}>
+  <article class="page-width reading notebook">
+    <div class="return">
+      <a class="action" href={back}><Arrow direction="left" />{backLabel}</a>
+      <Compass />
+    </div>
+    <header>
+      <h1>{title}<span class="lapis">.</span></h1>
+      <slot name="intro" />
+    </header>
+    <slot />
+    <footer class="micro">
+      <a href="/about/">About</a>
+      <a href="/now/">Now</a>
+      <a href="/uses/">Uses</a>
+      <a href="/colophon/">Colophon</a>
+      <a href="/resume/">Résumé</a>
+      <a href="/#contact">Contact <Arrow /></a>
+    </footer>
+  </article>
+</Page>
+<style>
+  .notebook { max-width: 1120px; padding-bottom: 5svh; }
+  .return, footer { display:flex; align-items:center; justify-content:space-between; }
+  header { margin:clamp(30px,7svh,84px) auto clamp(44px,7svh,92px); text-align:center; }
+  h1 { font-size:clamp(3.5rem,8vw,8rem); text-wrap:balance; }
+  footer { flex-wrap:wrap; gap:0 2em; justify-content:start; border-top:1px solid var(--line); margin-top:8em; padding-top:1.5em; }
+  footer a { display:inline-flex; align-items:center; gap:.6em; min-height:44px; }
+  footer a:hover, footer a:last-child { color:var(--blue); }
+  footer a:last-child { margin-left:auto; }
+  @media print {
+    :global(.masthead), .return, footer, header { display:none; }
+    .notebook { width:100%; padding:0; }
+  }
+</style>

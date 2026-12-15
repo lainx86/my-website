@@ -4,10 +4,10 @@ export default defineConfig({
   testDir: './tests',
   workers: 3,
   reporter: 'list',
-  use: { baseURL: 'http://127.0.0.1:4322', viewport: { width: 1366, height: 768 } },
+  use: { baseURL: 'http://127.0.0.1:4339', viewport: { width: 1366, height: 768 } },
   webServer: {
-    command: 'npm run preview -- --port 4322 --host 127.0.0.1 --ignore-lock',
-    port: 4322,
+    command: 'npm run preview -- --port 4339 --host 127.0.0.1 --ignore-lock',
+    port: 4339,
     reuseExistingServer: true,
   },
   projects: [

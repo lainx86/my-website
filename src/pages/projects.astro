@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import Notebook from '../layouts/Notebook.astro';
+import IndexRow from '../components/ui/IndexRow.astro';
+import Cover from '../components/ui/Cover.astro';
+const projects = (await getCollection('work')).sort((a,b) => a.data.order - b.data.order);
+---
+<Notebook title="Projects" description="An archive of engineering projects and design studies by Feby Syarief." back="/#projects" backLabel="Selected projects" sample={projects.some(p => p.data.sample)}>
+  {projects.map(project => (
+    <IndexRow url={`/work/${project.id}/`} title={project.data.title} summary={project.data.summary}
+      meta={project.data.year + ' · ' + project.data.category} sample={project.data.sample}>
+      <Cover {project} />
+    </IndexRow>
+  ))}
+</Notebook>

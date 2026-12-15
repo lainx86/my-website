@@ -8,3 +8,5 @@
 .prose blockquote { margin-block: 1.55em; font-style: italic; line-height: 1.2; color: var(--blue); font-size: 1.56em; }
 .prose a { color: var(--blue); text-decoration: underline; }
 .prose img { width: 100%; height: auto; margin: 2em 0; }
+.prose code { font-family: var(--mono); font-size: .8em; overflow-wrap: anywhere; }
+.prose a { text-underline-offset: .15em; text-decoration-thickness: 1px; }

@@ -1,11 +1,25 @@
+import { mechanism } from './motion/mechanism';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { smoothScroll } from './scroll';
 import { registerPrints } from './ascii/print';
 import { introduce, illustrate } from './motion/folio';
 import { archive, stackedArchive } from './motion/archive';
 import { closeFolio } from './motion/closing';
 
 gsap.registerPlugin(ScrollTrigger);
+
+smoothScroll(lenis => {
+  const tick = (seconds: number) => lenis.raf(seconds * 1000);
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.lagSmoothing(0);
+  // Advance the scroll position before GSAP renders its timelines.
+  gsap.ticker.add(tick, false, true);
+  return () => {
+    gsap.ticker.remove(tick);
+    gsap.ticker.lagSmoothing(500, 33);
+  };
+});
 
 registerPrints().then(() => introduce()).catch(() => {
   document.documentElement.classList.remove('calibrating');
@@ -31,6 +45,7 @@ leaves.forEach(leaf => current.observe(leaf));
 
 const media = gsap.matchMedia();
 media.add('(prefers-reduced-motion: no-preference)', illustrate);
+media.add('(prefers-reduced-motion: no-preference)', mechanism);
 media.add('(prefers-reduced-motion: no-preference)', closeFolio);
 media.add('(min-width: 901px) and (min-height: 640px) and (prefers-reduced-motion:no-preference)', () => {
   const diagram = gsap.timeline({

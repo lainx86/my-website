@@ -3,10 +3,11 @@ import Arrow from '../ui/Arrow.astro';
 import Laurel from '../ui/Laurel.astro';
 import { profile, fullName } from '../../profile';
 ---
-<section class="leaf page-width" id="contact" data-folio="07" aria-labelledby="contact-title">
+<section class="leaf page-width" id="contact" data-folio="08" aria-labelledby="contact-title">
   <div class="closing">
     <div class="seal" aria-hidden="true"><Laurel /><span class="portrait" aria-hidden="true"></span></div>
-    <h2 id="contact-title"><span>Tell me what</span><br/><em>you’re building<span class="stop">.<i class="ink-drop"></i></span></em></h2>
+    <h2 id="contact-title"><span>Let’s get </span><em>in touch<span class="stop">.<i class="ink-drop"></i></span></em></h2>
+    <p class="invitation">Write to me about a role, a collaboration, or a software problem you’re curious about.</p>
     <div class="contact-actions">
       <a class="address" href={`mailto:${profile.email}`}>{profile.email} <Arrow /></a>
       <button type="button" class="copy micro" aria-live="polite">
@@ -16,20 +17,22 @@ import { profile, fullName } from '../../profile';
         <span>Copy email</span>
       </button>
     </div>
-    {profile.sample && <p class="sample">Sample contact</p>}
-    {profile.links.length > 0 && <div class="socials">{profile.links.map(item =>
-      <a class="action" href={item.url}>{item.name}<Arrow /></a>
-    )}</div>}
+    <div class="socials mono">{profile.links.map(item =>
+      <a href={item.url}>{item.name}</a>
+    )}
+      <a href="/resume/">Résumé</a>
+    </div>
   </div>
   <footer class="micro">
     <span class="rule" aria-hidden="true"></span>
     <span>© {new Date().getFullYear()} {fullName}</span>
+    <a href="/colophon/">Colophon</a>
     <details>
       <summary>Image credits</summary>
-      <div>
+      <div data-lenis-prevent>
         <p><a href="https://www.metmuseum.org/art/collection/search/436105">The Death of Socrates</a>, Jacques Louis David, 1787. The Metropolitan Museum of Art, Open Access.</p>
         <p><a href="https://commons.wikimedia.org/wiki/File:Creation_of_Adam_(Michelangelo)_Detail.jpg">The Creation of Adam</a>, Michelangelo, and <a href="https://commons.wikimedia.org/wiki/File:The_School_of_Athens_by_Raffaello_Sanzio_da_Urbino.jpg">The School of Athens</a>, Raphael. Details via Wikimedia Commons.</p>
-        <p>Live ASCII rendered from public-domain art. Two sample project covers use AI imagery.</p>
+        <p><a href="https://commons.wikimedia.org/wiki/File:Meisje_met_de_parel.jpg">Girl with a Pearl Earring</a>, Johannes Vermeer, Mauritshuis. Detail via Wikimedia Commons.</p>
       </div>
     </details>
     <a href="#home">Back to top <Arrow direction="up" /></a>
@@ -68,16 +71,20 @@ import { profile, fullName } from '../../profile';
   });
 </script>
 <style>
-  #contact { min-height: 100svh; padding: calc(var(--head) + 3svh) 0 14svh; }
+  #contact { min-height: 100svh; padding: calc(var(--head) + 3svh) 0 max(140px, 16svh); }
   .closing { text-align: center; }
   .seal { width: clamp(128px, 23svh, 246px); position: relative; margin: 0 auto 3.8svh; }
   .seal .portrait { position:absolute; inset: 19% auto auto 33%; width: 34%; }
   .closing h2 { font-size: clamp(5rem, min(9.6vw,14.5svh), 11rem); line-height: .92; }
-  .closing h2 em { letter-spacing: -.05em; }
+  .closing h2 em { letter-spacing: -.05em; white-space:nowrap; }
+  .invitation { max-width: 29em; margin: 1.45em auto 0; text-wrap:balance; color:var(--graphite); }
   .stop { position: relative; font-style:normal; color: transparent; }
   .ink-drop { position: absolute; width: .117em; aspect-ratio:1; border-radius: 50%; bottom: .25em; left:.05em; background:var(--blue); }
   .contact-actions,.socials { display:flex; justify-content:center; align-items:center; gap:1.75em; }
-  .contact-actions { margin-top: 5svh; }
+  .contact-actions { margin-top: 2.5svh; }
+  .socials { margin-top: .8em; flex-wrap:wrap; gap:.4em 1.75em; }
+  .socials a { display:inline-flex; align-items:center; min-height:44px; color:var(--blue); }
+  .socials a:is(:hover,:focus-visible) { text-decoration:underline; text-underline-offset:.3em; }
   .address { display: inline-flex; align-items: center; gap: .4em; font-size: clamp(1.8rem, 2.7vw, 3.3rem); line-height: 1.35; padding-block:.14em; letter-spacing: -.02em; color:var(--blue); position:relative; }
   .address :global(.arrow) {width:.76em;}
   .address:after {position:absolute; content:''; inset:auto 0 0; height:1px; background:currentColor; transform:scaleX(0);transform-origin:right;transition:transform .35s;}
@@ -85,23 +92,24 @@ import { profile, fullName } from '../../profile';
   .copy { display:none; align-items:center; gap:10px; height:44px; }
   :global(.js) .copy { display:flex; }
   .copy:hover, footer a:hover, summary:hover { color: var(--blue); }
-  .sample { margin-top: 1em; }
   footer { position: absolute; left:0; right:0; bottom:0; display:flex; min-height: calc(8.8svh + 44px); align-items:center; gap:4vw; padding-right: 16%; }
   footer .rule { top:0; }
-  footer > a {margin-left:auto; display:inline-flex; align-items:center; gap:10px; min-height:44px;}
+  footer > a {display:inline-flex; align-items:center; gap:10px; min-height:44px;}
+  footer > a:last-child {margin-left:auto;}
   summary {cursor:pointer; line-height:44px;}
-  details {position:relative;}
-  details div { max-height: 55svh; overflow: auto; position:absolute; bottom:100%; padding: 24px; background: var(--paper); border:1px solid var(--line); width: min(420px,80vw); font: 1.1rem/1.42 var(--serif); }
+  details div { max-height: 55svh; overflow: auto; position:absolute; left:min(20vw,340px); bottom:100%; padding: 24px; background: var(--paper); border:1px solid var(--line); width: min(420px,80vw); font: 1.1rem/1.42 var(--serif); }
   details div p+p { margin-top:.5em; }
   details a {text-decoration: underline; text-underline-offset:.2em;}
   @media(max-width:760px) {
-    #contact {padding: calc(var(--head) + 4svh) 0 150px;}
+    #contact {padding: calc(var(--head) + 4svh) 0 178px;}
     .closing {text-align:left;}
     .seal {margin:0 0 32px -14px; width:126px;}
-    .closing h2 {font-size: clamp(2.95rem,14.3vw,6rem);}
-    .contact-actions {align-items:flex-start; flex-direction:column; gap:.15em; margin-top:2em;}
+    .closing h2 {font-size: clamp(3.25rem,17vw,6rem);}
+    .closing h2 em {display:block;}
+    .invitation {margin-inline:0; text-wrap:pretty;}
+    .contact-actions {align-items:flex-start; flex-direction:column; gap:.15em; margin-top:1em;}
     .address {font-size:clamp(1.6rem,7vw,2.5rem); overflow-wrap:anywhere;}
-    footer {padding:14px 0; min-height:108px; flex-wrap:wrap; gap:0 20px;}
+    footer {padding:14px 0; min-height:108px; flex-wrap:wrap; gap:0 12px;}
     footer > span:nth-child(2) {width:100%;}
     details div { left:0; width:100%; }
     .socials {justify-content: flex-start;}

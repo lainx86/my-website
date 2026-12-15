@@ -35,6 +35,7 @@ async function prepare(element: HTMLElement) {
   const mode = element.dataset.print!;
   const hero = mode === 'hero';
   const tableau = !!element.closest('.tableau');
+  const fadeTarget = tableau ? element.parentElement! : element;
   const still = tableau ? 0 : .53;
   const trigger = ScrollTrigger.create({
     trigger: tableau ? '#home' : mode === 'column' ? '#skills' : element.parentElement!,
@@ -58,6 +59,8 @@ async function prepare(element: HTMLElement) {
     last = now;
     progress += delta * (1 - Math.exp(-dt / 78));
     opening = Math.max(0, opening - dt / 1250);
+    // A fully faded plate can still intersect the viewport.
+    if (fadeTarget.style.opacity === '0') return;
     const scan = mode === 'column' ? 3 * (.595 - progress) / .19 - level : 0;
     draw(progress, time, opening, scan);
     lens?.draw();

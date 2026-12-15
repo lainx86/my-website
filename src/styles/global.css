@@ -1,6 +1,7 @@
 @import '@fontsource/eb-garamond/latin-400.css';
 @import '@fontsource/eb-garamond/latin-400-italic.css';
 @import '@fontsource/ibm-plex-mono/latin-400.css';
+@import 'lenis/dist/lenis.css';
 
 :root {
   --paper: #faf9f4;
@@ -114,11 +115,11 @@ h2 em, h3 em { font-weight: 400; }
   .js .masthead nav { display: none; }
   .js .masthead.open nav {
     position: absolute; display: flex; top: 100%; inset-inline: calc(-1 * var(--gutter));
-    background: var(--paper); flex-direction: column; padding: 24px var(--gutter) 40px;
+    background: var(--paper); flex-flow: column nowrap; padding: 24px var(--gutter) 40px;
     max-height: calc(100dvh - var(--head)); overflow-y: auto; overscroll-behavior: contain;
     border-bottom: 1px solid var(--line); gap: 0;
   }
-  .js .masthead.open nav a { width: fit-content; padding-block: 10px; font: 2.35rem/1.2 var(--serif); }
+  .js .masthead.open nav a { flex: none; width: fit-content; padding-block: 10px; font: 2.35rem/1.2 var(--serif); }
   .js .contact-link { margin-left: auto; }
   .js .menu-toggle { display: flex; }
   .menu-toggle i { width: 18px; height: 8px; border-block: 1px solid; }
@@ -129,10 +130,13 @@ h2 em, h3 em { font-weight: 400; }
 }
 @media (prefers-reduced-motion:no-preference) {
   html { scroll-behavior: smooth; }
+  /* ScrollTrigger can restore inline smooth behavior after refreshing. */
+  html.lenis-smooth { scroll-behavior: auto !important; }
   @view-transition { navigation: auto; }
   ::view-transition-group(*) { animation-duration: 500ms; animation-timing-function: cubic-bezier(.65,0,.35,1); }
 }
 @media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior: auto !important; }
   *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
 }
 .print { mix-blend-mode: multiply; }
@@ -145,7 +149,7 @@ h2 em, h3 em { font-weight: 400; }
 }
 .folio span { color: var(--blue); }
 .folio i { width: clamp(42px, 5vw, 90px); height: 1px; background: var(--line); }
-.folio i::before { content: ''; display: block; background: var(--blue); height: 100%; width: 100%; transform: scaleX(var(--progress, .14286)); transform-origin: left; transition: transform .35s; }
+.folio i::before { content: ''; display: block; background: var(--blue); height: 100%; width: 100%; transform: scaleX(var(--progress, .125)); transform-origin: left; transition: transform .35s; }
 @media(max-width: 760px), (max-height: 640px) { .folio { display: none; } }
 
 .leaf { position: relative; min-height: 100svh; display: grid; align-content: center; padding: var(--section-space) 0 calc(var(--section-space) * .8); scroll-margin-top: calc(-1 * var(--head)); }

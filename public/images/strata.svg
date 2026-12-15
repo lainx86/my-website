@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="1080" viewBox="0 0 1440 1080">
+  <title>Strata</title>
+  <desc>Exploded isometric study of a changing database schema.</desc>
+  <defs>
+    <linearGradient id="parchment" x2=".2" y2="1">
+      <stop stop-color="#f8f1df"/><stop offset="1" stop-color="#e7d8b5"/>
+    </linearGradient>
+    <linearGradient id="patina" x2=".7" y2="1">
+      <stop stop-color="#e74b24"/><stop offset="1" stop-color="#a7351b"/>
+    </linearGradient>
+    <pattern id="paper" width="5" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".55" fill="#514532"/>
+    </pattern>
+    <pattern id="hatch" width="6" height="6" patternTransform="rotate(27)" patternUnits="userSpaceOnUse">
+      <path d="M0 0V6" fill="none" stroke="#302819" stroke-width="2"/>
+    </pattern>
+    <pattern id="ochre" width="6" height="6" patternTransform="rotate(56)" patternUnits="userSpaceOnUse">
+      <path d="M0 0V6" fill="none" stroke="#8c3d24" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="bars" width="15" height="15" patternUnits="userSpaceOnUse">
+      <path d="M3 0V15M6 0V15M10 0V15" fill="none" stroke="#433527" stroke-width="2"/>
+    </pattern>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M30 0H0V30" stroke="#4e4839" fill="none" stroke-width="1"/>
+      <path d="M0 0H3M0 0V3M0 30H3V30M30 30V27M30 30H27M30 0H27M30 0V3" stroke="#514532" fill="none" stroke-width="2.2"/>
+    </pattern>
+    <pattern id="ruling" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 0H24" stroke="#4a3e31" stroke-width="2"/>
+      <path d="M12 7V17M18 7V17" stroke="#40342b" stroke-width="2.5"/>
+    </pattern>
+    <g id="cross">
+      <path d="M-10 0H10M0 -10V10" stroke="#453822" stroke-width="1.6"/>
+    </g>
+    <g id="tick">
+      <path d="M0 -12V12M12 -5V5M24 -5V5M36 -5V5M48 -5V5M60 -12V12" stroke="#554633" stroke-width="1.75"/>
+    </g>
+    <g id="rule">
+      <path d="M-25 0H509" stroke="#554633" stroke-width="1.4"/>
+      <use xlink:href="#tick"/><use xlink:href="#tick" x="60"/><use xlink:href="#tick" x="120"/><use xlink:href="#tick" x="180"/>
+      <use xlink:href="#tick" x="240"/><use xlink:href="#tick" x="300"/><use xlink:href="#tick" x="360"/><use xlink:href="#tick" x="420"/>
+    </g>
+    <g id="guides" fill="none" stroke="#675231" stroke-width="1.5">
+      <path d="M-480 0V-260M480 0V-260M-440 0V-250M440 0V-250M0 230V0" stroke-dasharray="7 5"/>
+      <path d="M-455 -12L-75 178V-48M455 -12L75 178V-48"/>
+      <path d="M-455 -12V-243M455 -12V-243" stroke-dasharray="2 5"/>
+    </g>
+    <path id="slab" d="M-480 0 0 -240 480 0 0 240Z"/>
+    <path id="left" d="M-480 0V24L0 264V240Z"/>
+    <path id="right" d="M480 0V24L0 264V240Z"/>
+    <g id="base" stroke="#463426" stroke-linejoin="round" stroke-width="2.8">
+      <use xlink:href="#left" fill="#916733"/>
+      <use xlink:href="#left" fill="url(#bars)" stroke="none"/>
+      <use xlink:href="#right" fill="#eee0bf"/>
+      <use xlink:href="#right" fill="url(#hatch)" stroke="none"/>
+      <use xlink:href="#slab" fill="#f8edcf"/>
+      <path d="M-480 5L0 245 480 5M-480 20L0 260 480 20" stroke-width="1.5" fill="none"/>
+      <path d="M-467 0L0 233.5 467 0 0 -233.5Z" fill="none" stroke-width="1.2"/>
+    </g>
+    <g id="rail" stroke="#453729" stroke-width="2.6" stroke-linejoin="round">
+      <path d="M0 0V-28L144 44V72Z" fill="#dfbc7f"/>
+      <path d="M0 0V-28L144 44V72Z" fill="url(#bars)" stroke="none"/>
+      <path d="M144 72L174 57V29L144 44Z" fill="#dfb775"/>
+      <path d="M0 -28L30 -43 174 29 144 44Z" fill="#f9edcc"/>
+      <path d="M10 -28L30 -38 164 29 144 39Z" fill="url(#hatch)" stroke-width="1.3"/>
+    </g>
+    <g id="deck" stroke="#473b2b">
+      <rect x="-219" y="-219" width="438" height="438" fill="url(#grid)" stroke-width="2.5"/>
+      <path d="M-225 0H225M0 -225V225" fill="none" stroke-width="2"/>
+      <path d="M-210 -210H210V210H-210Z" fill="none" stroke-width="1.3"/>
+    </g>
+    <g id="facet" stroke="#3b3023" stroke-width="2.8" stroke-linejoin="round">
+      <path d="M0 0V-43L150 32V75Z" fill="#d9ab68"/>
+      <path d="M0 0V-43L150 32V75Z" fill="url(#bars)" stroke="none"/>
+      <path d="M150 75L300 0V-43L150 32Z" fill="#f8e7c4"/>
+      <path d="M150 75L300 0V-43L150 32Z" fill="url(#hatch)" stroke="none"/>
+      <path d="M0 -43L150 -118L300 -43L150 32Z" fill="#fbefd4"/>
+      <g transform="matrix(1 .5 -1 .5 150 -118)">
+        <rect x="11" y="11" width="128" height="128" fill="#f3dcac" stroke-width="2"/>
+        <path d="M11 11H139V33H11Z" fill="#533f2c"/>
+        <path d="M11 59H139M11 85H139M11 111H139M38 33V139M105 33V139" stroke-width="1.5"/>
+        <path d="M18 46h12m-12 26h12m-12 26h12m-12 26h12" stroke-width="6"/>
+        <path d="M46 46h46m-46 26h28m-28 26h38m-38 26h50" stroke-width="4"/>
+      </g>
+    </g>
+    <g id="stone">
+      <use xlink:href="#facet"/>
+      <path d="M150 43L294 -29M150 63L294 -9" stroke="#534333" stroke-width="2"/>
+    </g>
+    <g id="amended" stroke-linejoin="round" stroke="#692d1b" stroke-width="2.7">
+      <path d="M0 0V-92L150 -17V75Z" fill="#a53019"/>
+      <path d="M0 0V-92L150 -17V75Z" fill="url(#bars)" stroke="none"/>
+      <path d="M150 75L300 0V-92L150 -17Z" fill="#e85a24"/>
+      <path d="M150 75L300 0V-92L150 -17Z" fill="url(#ochre)" stroke="none"/>
+      <path d="M0 -92L150 -167L300 -92L150 -17Z" fill="url(#patina)"/>
+      <path d="M11 -92L150 -161L289 -92L150 -23Z" fill="none" stroke="#ffd2a5" stroke-width="1.5"/>
+      <path d="M161 6L288 -57M161 15L288 -48M161 24L224 -7M161 44L288 -19" fill="none" stroke="#f8b571" stroke-width="3"/>
+      <path d="M80 -92L150 -127L220 -92L150 -57Z" fill="#842512" stroke="#ffdc9f" stroke-width="2"/>
+      <path d="M116 -109L184 -75M116 -75L184 -109" fill="none" stroke="#ffefc2" stroke-width="10"/>
+    </g>
+  </defs>
+  <rect width="1440" height="1080" fill="url(#parchment)"/>
+  <rect width="1440" height="1080" fill="url(#paper)" opacity=".16"/>
+  <g transform="translate(720 540) scale(.93)">
+    <g fill="none" stroke="#756343" stroke-width="1.1">
+      <path d="M-625 -302L592 306M-625 306L592 -302M-625 0H625M0 -530V530" stroke-dasharray="9 5 2 5"/>
+      <path d="M-568 -265V306M568 -265V306M-645 -198H645M-645 207H645"/>
+      <ellipse rx="586" ry="293"/>
+      <path d="M-520 220L-24 468M520 220L24 468M-530 -225L-24 -478M530 -225L24 -478"/>
+    </g>
+    <g transform="translate(-568 -198)">
+      <use xlink:href="#cross"/><use xlink:href="#cross" y="405"/>
+      <use xlink:href="#cross" x="1136"/><use xlink:href="#cross" x="1136" y="405"/>
+    </g>
+    <use xlink:href="#rule" transform="translate(-480 250) matrix(1 .5 0 1 0 0)"/>
+    <use xlink:href="#rule" transform="translate(480 250) matrix(-1 .5 0 1 0 0)"/>
+    <g transform="translate(0 190)">
+      <use xlink:href="#base"/>
+      <g transform="matrix(1 .5 -1 .5 0 0)">
+        <use xlink:href="#deck"/>
+        <rect x="-210" y="-210" width="420" height="420" fill="url(#ruling)" stroke="#403627" stroke-width="2.5"/>
+        <path d="M-210 0H210M0 -210V210" stroke="#4d3826" stroke-width="7"/>
+        <path d="M-186 22H-54V187H-186Z" fill="#c83d20" stroke="#5d2a18" stroke-width="2"/>
+        <path d="M-166 105H-74" stroke="#fff4d4" stroke-width="12"/>
+      </g>
+      <use xlink:href="#guides"/>
+    </g>
+    <g>
+      <use xlink:href="#base"/>
+      <g transform="matrix(1 .5 -1 .5 0 0)">
+        <use xlink:href="#deck"/>
+        <path d="M-180 192H181V72H-180ZM-180 -192H181V-72H-180Z" fill="url(#hatch)" stroke="#534433" stroke-width="3"/>
+        <path d="M-195 30H193V-30H-195Z" fill="#c64520" stroke="#602b20" stroke-width="3"/>
+        <path d="M-176 0H175M-155 11L-176 0L-155 -11M155 11L176 0L155 -11" fill="none" stroke="#fff2c7" stroke-width="5"/>
+      </g>
+      <use xlink:href="#rail" x="-122" y="119"/>
+      <use xlink:href="#rail" x="-84" y="100"/>
+      <use xlink:href="#rail" x="-46" y="81"/>
+      <use xlink:href="#rail" x="-8" y="62"/>
+      <use xlink:href="#rail" x="30" y="43"/>
+      <use xlink:href="#rail" x="68" y="24"/>
+      <use xlink:href="#guides"/>
+    </g>
+    <g transform="translate(0 -190)">
+      <use xlink:href="#base"/>
+      <g transform="matrix(1 .5 -1 .5 0 0)">
+        <use xlink:href="#deck"/>
+        <path d="M-210 0H210M0 -210V210" stroke="#974024" stroke-width="4"/>
+        <path d="M-120 -120H120V120H-120Z" fill="none" stroke="#862d17" stroke-width="6"/>
+        <path d="M-170 -170H-20V-20H-170ZM20 -170H170V-20H20ZM-170 20H-20V170H-170ZM20 20H170V170H20Z" transform="translate(-18 18)" fill="url(#hatch)"/>
+      </g>
+      <use xlink:href="#stone" x="-150" y="-105"/>
+      <use xlink:href="#stone" x="-360"/>
+      <use xlink:href="#stone" x="-150" y="105"/>
+      <use xlink:href="#amended" x="60"/>
+    </g>
+  </g>
+</svg>

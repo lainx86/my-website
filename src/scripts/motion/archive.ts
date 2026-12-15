@@ -2,17 +2,17 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { renderer } from '../ascii/renderer';
 
-const plates = Array.from(document.querySelectorAll<HTMLElement>('.project'));
+const plates = Array.from(document.querySelectorAll<HTMLElement>('#projects .project'));
 const prints = new WeakMap<HTMLCanvasElement, ReturnType<typeof renderer>>();
 
-async function uncover(project: HTMLElement) {
+async function uncover(project: HTMLElement, signal: AbortSignal) {
   const image = project.querySelector('img')!;
   const canvas = project.querySelector('canvas')!;
   const context = canvas.getContext('2d');
   if (!context) return;
   try { await image.decode(); } catch { return; }
-  if (matchMedia('(prefers-reduced-motion:reduce)').matches ||
-      document.querySelector('.ascii-toggle[aria-pressed="true"]')) return;
+  // The selected row, breakpoint or motion preference may have changed during decode.
+  if (signal.aborted || getComputedStyle(canvas).visibility === 'hidden') return;
   if (!prints.has(canvas)) {
     canvas.width = 760;
     canvas.height = 570;
@@ -25,6 +25,12 @@ async function uncover(project: HTMLElement) {
   });
 }
 
+function stopPreview(project: HTMLElement) {
+  const canvas = project.querySelector('canvas')!;
+  gsap.killTweensOf(canvas);
+  canvas.style.removeProperty('display');
+}
+
 export function archive() {
   if (!plates.length) return;
   const events = new AbortController();
@@ -32,13 +38,11 @@ export function archive() {
   let scrollIndex = -1;
   function select(index: number) {
     if (index === current) return;
-    const previous = plates[current].querySelector('canvas')!;
-    gsap.killTweensOf(previous);
-    previous.style.removeProperty('display');
+    stopPreview(plates[current]);
     plates[current].classList.remove('active');
     plates[index].classList.add('active');
     current = index;
-    uncover(plates[index]);
+    uncover(plates[index], events.signal);
   }
   plates.forEach((plate,i) => {
     plate.addEventListener('pointermove', e => {
@@ -46,8 +50,8 @@ export function archive() {
     }, {signal: events.signal});
     plate.addEventListener('focus', () => select(i), {signal: events.signal});
   });
-  ScrollTrigger.create({
-    trigger: '#work',
+  if (plates.length > 1) ScrollTrigger.create({
+    trigger: '#projects',
     start: 'top top',
     end: 'bottom bottom',
     onUpdate: ({progress}) => {
@@ -57,19 +61,24 @@ export function archive() {
       select(next);
     },
   });
-  const enter = ScrollTrigger.create({
-    trigger: '#work', start: 'top 80%', once: true,
-    onEnter: () => uncover(plates[current]),
+  ScrollTrigger.create({
+    trigger: '#projects', start: 'top 80%', once: true,
+    onEnter: () => uncover(plates[current], events.signal),
   });
   return () => {
     events.abort();
-    enter.kill();
+    stopPreview(plates[current]);
     plates.forEach((p,i) => p.classList.toggle('active', i === 0));
   };
 }
 
 export function stackedArchive() {
+  const events = new AbortController();
   plates.forEach(plate => ScrollTrigger.create({
-    trigger: plate, start: 'top 85%', once: true, onEnter: () => uncover(plate),
+    trigger: plate, start: 'top 85%', once: true, onEnter: () => uncover(plate, events.signal),
   }));
+  return () => {
+    events.abort();
+    plates.forEach(stopPreview);
+  };
 }

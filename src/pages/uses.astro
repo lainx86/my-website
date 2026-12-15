@@ -1,0 +1,20 @@
+---
+import Notebook from '../layouts/Notebook.astro';
+import { profile, skills } from '../profile';
+---
+<Notebook title="Tools I use" description="Feby Syarief’s working notes on development tools and testing." sample={profile.draft} back="/about/" backLabel="About me">
+  {profile.draft && <p slot="intro" class="sample">Draft toolkit</p>}
+  <div class="prose">
+    <p class="dek">I like tools that let me examine a single step in a longer process.</p>
+    {skills.map(skill => (
+      <section>
+        <h2>{skill.name}</h2>
+        <p class="mono lapis">{skill.tools}</p>
+        <p>{skill.details}</p>
+      </section>
+    ))}
+    <h2>For visual work</h2>
+    <p>I use SVG when I want to read the geometry directly, like the teeth of a gear in the <a href="/#experience">clock train</a>. For thousands of moving letters, Canvas lets me reuse a single strip of type.</p>
+    <p>Playwright lets me repeat the same gesture in different browsers. When an illustration disappears, a <a href="/journal/when-socrates-disappeared/">test that reads a canvas</a> can tell me something a layout measurement misses.</p>
+  </div>
+</Notebook>

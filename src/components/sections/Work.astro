@@ -2,84 +2,80 @@
 import { getCollection } from 'astro:content';
 import Cover from '../ui/Cover.astro';
 import Arrow from '../ui/Arrow.astro';
-const works = (await getCollection('work')).sort((a,b) => a.data.order - b.data.order);
+const projects = (await getCollection('work')).sort((a,b) => a.data.order - b.data.order).slice(0, 3);
 ---
-<section id="work" class="archive page-width" data-folio="03" aria-labelledby="work-title">
+<section id="projects" class:list={['archive page-width', { multiple: projects.length > 1 }]} data-folio="04" aria-labelledby="projects-title">
+  <span id="work" aria-hidden="true"></span>
   <div class="workroom">
     <div class="work-display">
-      <h2 id="work-title">Selected <em>work.</em></h2>
+      <h2 id="projects-title">Selected <em>projects.</em></h2>
       <div class="catalog">
-        {works.map((project, i) => (
+        {projects.map((project, i) => (
           <a href={`/work/${project.id}/`} class:list={['project', { active: i === 0 }]}>
             <div class="project-name">
-              <span class="micro">{['I','II','III'][i]}</span>
+              <span class="project-index micro" aria-hidden="true">{['I','II','III'][i]}</span>
               <h3>{project.data.title}</h3>
+              {project.data.sample && <span class="concept micro">Concept</span>}
               <Arrow />
             </div>
             <div class="project-plate">
               <Cover project={project}><canvas aria-hidden="true"></canvas></Cover>
               <p class="plate-info micro"><span>{project.data.category}</span><span>{project.data.year}</span></p>
               <p class="plate-details micro">{project.data.role}<br/>{project.data.tools}</p>
-              <span class="action">View case study <Arrow /></span>
             </div>
           </a>
         ))}
       </div>
-      {works.some(p => p.data.sample) && <p class="sample">Concept studies — sample projects</p>}
     </div>
   </div>
 </section>
 <style>
   .archive { position: relative; scroll-margin-top: calc(-1 * var(--head)); }
+  /* Keep existing links to the former Work section valid. */
+  #work { position:absolute; top:0; scroll-margin-top:inherit; }
   .workroom { min-height: 100svh; display: grid; align-content: center; padding: var(--section-space) 0; }
   .work-display { position: relative; }
   h2 { margin-bottom: .8em; }
-  .catalog { display: grid; gap: clamp(18px, 3vw, 56px); grid-template-columns: repeat(3,1fr); }
-  .project { display: block; }
-  .project-name { display:flex; align-items:center; gap: 1em; padding-block: 1.25em; border-top: 1px solid var(--line); }
-  .project-name .micro { width: 1.65em; color: var(--blue); }
+  .catalog { display: grid; gap: clamp(18px, 3vw, 56px); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+  .project { display: block; max-width: 680px; overflow-wrap: anywhere; }
+  .project-name { display:flex; align-items:center; gap: .75em; padding-block: 1.25em; border-top: 1px solid var(--line); }
+  .project-index { width: 1.65em; flex: none; color: var(--blue); }
+  .concept { flex: none; color: var(--graphite); }
   .project-name :global(.arrow) { margin-left: auto; width: .95em; color: var(--blue); }
   h3 { font-size: clamp(2rem, 2.8vw, 3.25rem); }
   .project:is(:hover,:focus-visible) h3 { color: var(--blue); }
-  .plate-info { display:flex; justify-content: space-between; margin-block: 1.25em .5em; }
+  .plate-info { display:flex; justify-content: space-between; gap: 1em; margin-block: 1.25em .5em; }
   .plate-details { color: var(--graphite); }
-  .sample { margin-top: 3em; }
   canvas { display:none; position: absolute; inset: 0; width: 100%; height: 100%; }
   :global(body:has(.ascii-toggle[aria-pressed="true"])) canvas { visibility:hidden; }
   @media(prefers-reduced-motion:reduce) { canvas { visibility:hidden; } }
   @media (min-width: 1000px) and (min-height: 680px) and (prefers-reduced-motion:no-preference) {
-    :global(.js) .archive { height: 200svh; }
-    :global(.js) .workroom { height: 100svh; position: sticky; top: 0; padding: var(--head) 0 4svh; }
+    :global(.js) .archive.multiple { height: 200svh; }
+    :global(.js) .multiple .workroom { position: sticky; top: 0; }
+    :global(.js) .workroom { padding: var(--head) 0 4svh; }
     :global(.js) .work-display { padding-left: 2%; }
     :global(.js) h2 { width: 44%; margin-bottom: .75em; font-size: clamp(3.4rem,min(6.15vw,10.5svh),7rem); }
     :global(.js) h2 em { display: block; }
-    :global(.js) .catalog { display: block; width: 38%; }
+    :global(.js) .catalog { display: block; width: 41%; }
     :global(.js) .project-name { padding: min(1.65vw, 3svh) 0; color: var(--graphite); }
-    :global(.js) .project-name .micro { position: relative; text-align: right; width: 2.75em; }
-    :global(.js) .project-name .micro:before { content:''; position:absolute; top: 50%; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); transform: translateY(-50%) scale(0); transition: transform .25s; }
-    :global(.js) .active .project-name .micro:before { transform: translateY(-50%) scale(1); }
+    :global(.js) .project-index { position: relative; text-align: right; width: 2.75em; }
+    :global(.js) .project-index:before { content:''; position:absolute; top: 50%; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); transform: translateY(-50%) scale(0); transition: transform .25s; }
+    :global(.js) .active .project-index:before { transform: translateY(-50%) scale(1); }
     :global(.js) h3 { font-size: clamp(2.2rem,min(3.6vw,6svh),4.2rem); }
     :global(.js) .active h3 { color: var(--ink); font-style: italic; }
     :global(.js) .project-name :global(.arrow) { opacity: 0; }
     :global(.js) .active .project-name :global(.arrow) { opacity: 1; }
     :global(.js) .project:last-child { border-bottom: 1px solid var(--line); }
     :global(.js) .project-plate {
-      position: absolute; width: min(54%, 76svh); right: 2%; top: 50%; transform: translateY(-50%);
-      display:grid; grid-template-columns: 1fr auto; visibility: hidden; pointer-events:none;
+      position: absolute; width: min(52%, 76svh); right: 2%; top: 50%; transform: translateY(-50%);
+      visibility: hidden; pointer-events:none;
     }
-    :global(.js) .project-plate :global(.cover), :global(.js) .plate-info { grid-column: 1/-1; }
-    :global(.js) .project-plate :global(.action) { align-self: end; }
     :global(.js) .active .project-plate { visibility:visible; pointer-events:auto; }
-    :global(.js) .sample { margin-top: 2em; }
   }
   @media(max-width: 999px) {
-    .catalog { grid-template-columns: 1fr; gap: 56px; }
-    .work-display { max-width: 620px; display: flex; flex-direction: column; }
+    .catalog { grid-template-columns: minmax(0,1fr); gap: 56px; }
+    .work-display { max-width: 620px; margin: auto; width: 100%; }
     h2 { margin-bottom: .36em; }
-    .catalog { order: 1; }
-    .sample { margin: 0 0 2em; }
-    .work-display { margin: auto; width: 100%; }
     h3 { font-size: clamp(2rem,7.6vw,3rem); }
-    .workroom { padding-block: var(--section-space); }
   }
 </style>

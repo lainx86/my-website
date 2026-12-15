@@ -6,13 +6,26 @@ import serifUrl from '@fontsource/eb-garamond/files/eb-garamond-latin-400-normal
 import italicUrl from '@fontsource/eb-garamond/files/eb-garamond-latin-400-italic.woff2?url';
 import monoUrl from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url';
 
-interface Props { title?: string; description?: string; sample?: boolean }
-const { title, description = profile.intro, sample } = Astro.props;
+interface Props { title?: string; description?: string; sample?: boolean; article?: boolean }
+const { title, description = profile.description, sample, article = false } = Astro.props;
 const pageTitle = title ? title + ' — ' + fullName : fullName + ' — ' + profile.role;
-const preview = profile.sample || sample;
+const isHome = Astro.url.pathname === '/';
+const preview = (isHome && profile.draft) || sample;
 const domain = process.env.VERCEL_ENV === 'production'
   ? process.env.VERCEL_PROJECT_PRODUCTION_URL : process.env.VERCEL_URL;
-const site = Astro.site ?? (domain && new URL('https://' + domain));
+const site = Astro.site ?? (domain ? new URL('https://' + domain) : undefined);
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: site?.href,
+  mainEntity: {
+    '@type': 'Person',
+    name: fullName,
+    jobTitle: profile.role,
+    url: site?.href,
+    sameAs: profile.links.map(link => link.url),
+  },
+};
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -25,11 +38,12 @@ const site = Astro.site ?? (domain && new URL('https://' + domain));
     {preview && <meta name="robots" content="noindex" />}
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content={title ? 'article' : 'website'} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:image" content={site ? new URL('/images/compass-mark.jpg',site) : '/images/compass-mark.jpg'} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={pageTitle} />
+    <meta property="og:image:alt" content={fullName + ', ' + profile.role + ', alongside a portrait of Socrates'} />
+    {isHome && <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData).replaceAll('<', '\\u003c')} />}
     {site && <link rel="canonical" href={new URL(Astro.url.pathname, site)} />}
     <link rel="icon" href="/favicon.svg?v=vermeer" sizes="any" type="image/svg+xml" />
     {[serifUrl, italicUrl, monoUrl].map(href =>
@@ -44,5 +58,10 @@ const site = Astro.site ?? (domain && new URL('https://' + domain));
     <Header />
     <main id="main"><slot /></main>
     <slot name="end" />
+    <script>
+      import { smoothScroll } from '../scripts/scroll';
+      // The home folio supplies its own GSAP ticker in home.ts.
+      if (!document.querySelector('[data-folio]')) smoothScroll();
+    </script>
   </body>
 </html>

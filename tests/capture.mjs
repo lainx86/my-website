@@ -20,7 +20,7 @@ for (const section of args) {
   if (section === 'social') {
     await page.setViewportSize({width:1200, height:630});
     await page.addStyleTag({content: `
-      .masthead, .hero-intro, .action, .scroll-hint, .folio, figcaption { display:none !important }
+      .masthead, .hero-intro, .scroll-hint, .folio, figcaption { display:none !important }
       .hero { padding:0 !important; }
       .hero-body { height:630px; padding:0 !important; }
       .hero h1 { font-size:152px !important; margin-bottom:0 !important; }

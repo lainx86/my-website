@@ -1,0 +1,26 @@
+---
+import Arrow from './Arrow.astro';
+interface Props { url:string; title:string; summary:string; meta:string; sample:boolean }
+const { url, title, summary, meta, sample } = Astro.props;
+---
+<a href={url} class:list={['entry', { illustrated: Astro.slots.has('default') }]}>
+  <slot />
+  <div>
+    <span class="micro">{meta}{sample && ' · Concept'}</span>
+    <h2>{title}</h2>
+    <p>{summary}</p>
+  </div>
+  <Arrow />
+</a>
+<style>
+  .entry { width:min(100%, 46em); margin:auto; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:6%; border-top:1px solid var(--line); padding:2em 0; }
+  .illustrated { width:100%; grid-template-columns:26% minmax(0,1fr) auto; }
+  h2 { font-size:clamp(2.15rem,3.5vw,3.75rem); margin:.24em 0; line-height:1.08; text-wrap:balance; }
+  .micro, .entry:is(:hover,:focus-visible) h2, .entry :global(.arrow) { color:var(--blue); }
+  p { color:var(--graphite); max-width:32em; }
+  @media(max-width:650px) {
+    .entry { grid-template-columns:minmax(0,1fr) auto; align-items:start; gap:1em .6em; }
+    .illustrated :global(.cover) { grid-column:1/-1; }
+    .entry :global(.arrow) { margin-top:2em; }
+  }
+</style>

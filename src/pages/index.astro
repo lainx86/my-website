@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Page from '../layouts/Page.astro';
 import Hero from '../components/sections/Hero.astro';
 import About from '../components/sections/About.astro';
+import Experience from '../components/sections/Experience.astro';
 import Work from '../components/sections/Work.astro';
 import Skills from '../components/sections/Skills.astro';
 import Journal from '../components/sections/Journal.astro';
@@ -24,13 +25,14 @@ const hasSamples = [...work, ...journal].some(entry => entry.data.sample);
   </script>
   <Hero />
   <About />
+  <Experience />
   <Work />
   <Skills />
   <Journal />
   <Interlude />
   <Contact />
   <div class="folio micro" aria-hidden="true">
-    <span>01</span><i></i>07
+    <span>01</span><i></i>08
   </div>
 </Page>
 <script>

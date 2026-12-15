@@ -11,7 +11,7 @@ export async function getStaticPaths() {
   const entries = (await getCollection('journal')).sort((a,b) => +b.data.published - +a.data.published);
   return entries.map((entry,i) => ({
     params: { slug: entry.id },
-    props: { entry, next: entries[(i+1) % entries.length] },
+    props: { entry, next: entries.length > 1 ? entries[(i+1) % entries.length] : null },
   }));
 }
 const { entry, next } = Astro.props;
@@ -19,9 +19,9 @@ const { data } = entry;
 const { date, minutes } = publication(entry);
 const { Content } = await render(entry);
 ---
-<Page title={data.title} description={data.summary} sample={data.sample}>
+<Page article title={data.title} description={data.summary} sample={data.sample}>
   <article class="page-width reading">
-    <a class="action back" href="/#journal"><Arrow direction="left" />Journal</a>
+    <a class="action back" href="/journal/"><Arrow direction="left" />Journal</a>
     <header class="story-head">
       <p class="micro">{data.category} &nbsp; / &nbsp; {date} &nbsp; / &nbsp; {minutes} min read</p>
       <h1 style={`view-transition-name: title-${entry.id}`}>{data.title}</h1>
@@ -29,13 +29,13 @@ const { Content } = await render(entry);
       <Compass />
     </header>
     <div class="prose"><Content /></div>
-    <ArticleEnd label="Next entry" title={next.data.title} href={`/journal/${next.id}/`} />
+    {next ? <ArticleEnd label="Next entry" title={next.data.title} href={`/journal/${next.id}/`} /> : <ArticleEnd label="Explore" title="Journal" href="/journal/" />}
   </article>
 </Page>
 <style>
   .story-head { text-align: center; max-width: 50em; margin: 0 auto 2.5em; }
   .micro { color: var(--blue); }
-  h1 { font-size: clamp(3.25rem, 6.8vw, 7.25rem); text-wrap: balance; line-height: 1; }
+  h1 { font-size: clamp(2.7rem, 6.8vw, 7.25rem); text-wrap: balance; line-height: 1; }
   .story-head :global(.compass) { margin: 2em auto 0; }
   .prose > :global(p:first-child::first-letter) { float: left; color:var(--blue); font-size: 4.35em; line-height: .79; margin: .07em .08em 0 0; }
 </style>

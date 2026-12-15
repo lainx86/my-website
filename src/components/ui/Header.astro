@@ -1,7 +1,7 @@
 ---
 import { fullName } from '../../profile';
 import Arrow from './Arrow.astro';
-const sections = ['About', 'Work', 'Skills', 'Journal'];
+const sections = ['About', 'Experience', 'Projects', 'Skills', 'Journal'];
 ---
 <header class="masthead">
   <div class="masthead-inner page-width">
@@ -9,7 +9,12 @@ const sections = ['About', 'Work', 'Skills', 'Journal'];
       <span class="portrait" aria-hidden="true"></span>
     </a>
     <nav id="navigation" aria-label="Main">
-      {sections.map((name) => <a href={'/#' + name.toLowerCase()}>{name}</a>)}
+      {sections.map(name => {
+        const id = name.toLowerCase();
+        const path = Astro.url.pathname;
+        const active = path.startsWith('/' + id + '/') || (id === 'projects' && path.startsWith('/work/'));
+        return <a href={'/#' + id} aria-current={active ? 'location' : undefined}>{name}</a>;
+      })}
     </nav>
     {Astro.url.pathname === '/' && (
       <button type="button" class="ascii-toggle" title="Pause ASCII animation" aria-label="Pause ASCII animation" aria-pressed="false" hidden>
@@ -34,6 +39,7 @@ const sections = ['About', 'Work', 'Skills', 'Journal'];
   const nav = header.querySelector('nav')!;
   function menu(open: boolean) {
     header.classList.toggle('open', open);
+    nav.toggleAttribute('data-lenis-prevent', open);
     button.setAttribute('aria-expanded', String(open));
     button.querySelector('span')!.textContent = open ? 'Close' : 'Menu';
     if (open) nav.querySelector('a')?.focus();
@@ -51,6 +57,7 @@ const sections = ['About', 'Work', 'Skills', 'Journal'];
   document.addEventListener('focusin', e => {
     if (!header.contains(e.target as Node)) menu(false);
   });
+  matchMedia('(max-width: 760px)').addEventListener('change', () => menu(false));
   window.addEventListener('pageshow', () => menu(false));
 </script>
 <style>

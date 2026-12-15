@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import { publication } from '../../content-info';
+import Notebook from '../../layouts/Notebook.astro';
+import IndexRow from '../../components/ui/IndexRow.astro';
+const entries = (await getCollection('journal')).sort((a,b) => +b.data.published - +a.data.published);
+---
+<Notebook title="Journal" description="Feby Syarief’s notes on software engineering, debugging and graphics." back="/#journal" backLabel="Recent entries" sample={entries.some(e => e.data.sample)}>
+  {entries.map(entry => {
+    const { id, data } = entry;
+    const { date, minutes } = publication(entry);
+    return <IndexRow url={`/journal/${id}/`} title={data.title} summary={data.summary}
+      meta={`${date} · ${data.category} · ${minutes} min read`} sample={data.sample} />;
+  })}
+</Notebook>

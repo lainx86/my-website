@@ -1,0 +1,105 @@
+---
+// Pitch radius is four drawing units per tooth. Both driven wheels meet
+// a tooth of the large wheel, so start each one half a pitch out of phase.
+const wheels = [
+  { x: 252, y: 428, teeth: 48, spokes: 6, angle: 0, phase: 0 },
+  { x: 404, y: 428 - 152 * Math.sqrt(3), teeth: 28, spokes: 5, angle: 120, phase: .5 },
+  { x: 540, y: 428, teeth: 24, spokes: 4, angle: 180, phase: .5 },
+];
+const hours = ['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];
+
+function polar(radius: number, degrees: number) {
+  const a = degrees * Math.PI / 180;
+  return [radius * Math.cos(a), radius * Math.sin(a)].map(v => +v.toFixed(1)).join(' ');
+}
+
+function wheelPath(radius: number, teeth: number, spokes: number, rim: number) {
+  const tooth = 360 / teeth;
+  const step = 360 / spokes;
+  const edge = Array.from({ length: teeth }, (_, i) => {
+    const tip = i * tooth;
+    return [
+      polar(radius - 9, tip - tooth * .32), polar(radius + 7, tip - tooth * .15),
+      polar(radius + 7, tip + tooth * .15), polar(radius - 9, tip + tooth * .32),
+    ].join('L');
+  }).join('L');
+  // Cut flared openings between the arms, rounding the junctions at the hub.
+  const holes = Array.from({ length: spokes }, (_, i) => {
+    const start = i * step + 6;
+    const end = (i + 1) * step - 6;
+    const hub = radius * .24;
+    return `M${polar(rim, start)}A${rim} ${rim} 0 0 1 ${polar(rim, end)}
+      Q${polar(rim, end + 5)} ${polar(hub, end - 9)}
+      Q${polar(hub * .6, (start + end) / 2)} ${polar(hub, start + 9)}
+      Q${polar(rim, start - 5)} ${polar(rim, start)}Z`;
+  }).join('');
+  return `M${edge}Z${holes}`;
+}
+---
+<svg class="mechanism" viewBox="0 0 720 720" width="100%" aria-hidden="true" fill="none" stroke="var(--ink)" stroke-linejoin="round">
+  <defs>
+    <pattern id="graver" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M1 0V4" stroke-width="1.4" />
+    </pattern>
+    <g id="axle">
+      <circle r="17" fill="var(--paper)" stroke-width="2"/>
+      <circle r="12" fill="var(--blue)" stroke="none"/>
+      <path d="M-8 0H8" stroke="var(--paper)" stroke-width="2.5"/>
+    </g>
+    <g id="dial-arm">
+      <path d="M39 0Q49-7 57-6L124-3 131 0 124 3 57 6Q49 7 39 0Z" fill="var(--paper)"/>
+      <path d="M59 0H124"/>
+      <circle cx="50" r="2.5" fill="var(--ink)"/>
+      <circle cx="27" r="3" fill="var(--ink)"/>
+    </g>
+  </defs>
+  <g stroke="var(--graphite)" stroke-width="1" opacity=".72">
+    <path d="M11 428H702 M252 75V682 M540 245V608 M130 165H619 M111 673L493 11" stroke-dasharray="9 7 2 7"/>
+    <path d="M252 428L404 165 540 428Z"/>
+    <path d="M26 428a226 226 0 1 0 452 0M30 385A226 226 0 0 1 173 216 M277 93A146 146 0 0 1 550 165M540 299a129 129 0 0 1 0 258"/>
+    <path d="M26 417v22M241 654h22 M658 428h23 M550 156v18 M242 86h20 M540 598v20m-10-10h20"/>
+  </g>
+  {wheels.map(({x, y, teeth, spokes, angle, phase}, i) => {
+    const id = `wheel-${teeth}`;
+    const radius = teeth * 4;
+    const rim = radius - (i ? 31 : 56);
+    return (
+      <g transform={`translate(${x} ${y})`}>
+        <defs>
+          <path id={id} d={wheelPath(radius, teeth, spokes, rim)} fill-rule="evenodd"/>
+        </defs>
+        <g data-teeth={teeth}>
+          <g transform={`rotate(${angle + phase * 360 / teeth})`}>
+            <use href={`#${id}`} fill="var(--ink)" y="4" x="2"/>
+            <use href={`#${id}`} fill="var(--parchment)" stroke-width="2"/>
+            <use href={`#${id}`} fill="url(#graver)" opacity=".58"/>
+            <circle r={radius - 14} stroke-width="2.5"/>
+            <circle r={rim + 4} stroke-width="2"/>
+            {i === 0 && <g>
+              <circle r="159" fill="none" stroke="var(--paper)" stroke-width="31"/>
+              <circle r="174"/>
+              <circle r="144"/>
+              {hours.map((hour, n) => (
+                <g transform={`rotate(${30 * n})`}>
+                  <path d="M0-174v5M-18-173v3M18-173v3M-36-170v3M36-170v3" stroke-width="1.5"/>
+                  <text y="-151" text-anchor="middle" stroke="none" fill="var(--ink)" font-family="var(--serif)" font-size="21">{hour}</text>
+                </g>
+              ))}
+            </g>}
+            <circle r={radius * .21} fill="url(#graver)" stroke-width="2"/>
+            <circle r={radius * .17} fill="var(--paper)"/>
+            {i === 0 && Array.from({length: spokes}, (_, n) =>
+              <use href="#dial-arm" transform={`rotate(${n * 360 / spokes})`}/>
+            )}
+          </g>
+        </g>
+        <use href="#axle" transform={`rotate(${30 + i*60}) scale(${i ? .75 : 1.15})`}/>
+      </g>
+    );
+  })}
+  <g stroke="var(--blue)" fill="var(--blue)">
+    <path d="M252 215l-6-16h12Z M673 428l14-5v10Z"/>
+    <circle cx="252" cy="654" r="4"/>
+    <circle cx="550" cy="165" r="4"/>
+  </g>
+</svg>

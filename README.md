@@ -1,25 +1,27 @@
 # The Compass Mark
 
-Static Astro portfolio with an English homepage, three case studies and two articles. Uses GSAP, inline SVG and a Canvas 2D glyph atlas. The artwork uses separate, masked details of paintings. Each canvas samples the local colour and opacity once per size, then recomputes the painted areas, glyphs and their positions as the reader scrolls. The pause button stops the ASCII motion. System reduced motion also disables scroll choreography. HTML and still pictures remain usable without JavaScript.
+Feby Syarief’s English software engineering portfolio. The eight parts of the homepage lead to project case studies, a technical journal, a résumé, and personal notes. Astro generates static HTML. Text, links and still images work without JavaScript.
 
-## Local preview
+Lenis smooths mouse wheel and trackpad scrolling on devices with a fine pointer. On the homepage it shares the GSAP ticker with the scroll animations. Other pages run Lenis independently. Touch gestures, keyboard navigation and anchor links use browser scrolling. The ASCII button pauses the lettering. Reduced motion disables Lenis and the scroll animations.
 
-Use Node 24 or 26 and npm. Install locked dependencies with `npm ci`. Run `npm run dev` for the development URL. Run `npm run check` and `npm run build` to validate and generate `dist/`. Run `npm run preview` for a local preview of that build.
+## Preview and test
 
-Run `npx playwright install chromium firefox webkit` on a supported system, then `npm test` after building. Tests use port 4322 and include axe scans. If using a custom WebKit executable, set `WEBKIT_PATH` to its path. With the dev server on port 4321, `node tests/capture.mjs 1440x900 home about work` saves screenshots under `test-results/`.
+Use Node 24 or 26. Install dependencies with `npm ci` and run `npm run dev`. Use the local URL printed by Astro. Run `npm run check` and `npm run build` to validate and generate `dist/`. Run `npm run preview` to inspect the build.
 
-## Replacing the samples
+Install test browsers with `npx playwright install chromium firefox webkit` on a supported system. Run `npm test` after building. Playwright uses port 4339 and includes axe scans. A custom WebKit executable can be supplied via `WEBKIT_PATH`.
 
-1. The header and contact seal share a detail from Vermeer’s *Girl with a Pearl Earring* in `public/favicon.svg`. Review the bio and contact details in `src/profile.ts` and the skill descriptions in `src/components/sections/Skills.astro`.
-2. Replace Markdown entries under `src/content/work/` and `src/content/journal/`. File names become slugs. Keep the existing frontmatter fields, set `sample: false` for real content, and point each project at a finished 4:3 cover. The three project indices and two journal rows are designed for this edition.
-3. With the updated site running locally, check the name fit at phone and desktop widths. Refresh the Open Graph image via `node tests/capture.mjs 1200x630 social` and rebuild.
+## Replacing the draft content
 
-## Vercel
+1. Edit `src/profile.ts` for identity, bio, links, skills and roles. The résumé and homepage share these values. For LinkedIn add a public URL to `profile.links`. Replace the sample employers, dates and contributions. Check the personal prose in `src/pages/about.astro`, `now.astro` and `uses.astro` before setting `profile.draft` to false.
+2. Replace Relay and Strata in `src/content/work/`. Each Markdown filename produces a route under `/work/`. The homepage and résumé feature the first three by `order`. All entries appear in `/projects/`. Supply a 4:3 cover, its alt text and optional `repo`, `demo` and `docs` links. Set `sample: false` for real projects. Update links in the prose when renaming a slug.
+3. Review `src/content/journal/` for the two articles based on the site implementation. The newest two entries appear on the homepage, and the archive is at `/journal/`. Update the colophon and image credits if artwork changes.
+4. With the local server running, run `npm run export:portfolio` to regenerate the downloadable résumé from the print view and the Compass Mark cover. Inspect the PDF after changing the résumé. Refresh the social image with `REDUCE=1 node tests/capture.mjs 1200x630 social`. These scripts require Playwright Chromium and default to port 4321. For another port, prefix each command with e.g. `BASE_URL=http://127.0.0.1:4322`.
+5. Rebuild before deploying. The PDF and social image are static files under `public/`. They do not refresh during a Vercel build.
 
-Use the Astro preset and static output `dist/`. Preview and production builds both allow sample content. Pages containing samples, including the homepage, retain their labels and a `noindex` directive. Anyone with the URL can still read published samples. Test locally with `VERCEL_ENV=production npm run build`.
+## Publishing
+
+Use the Astro preset and static output `dist/`. Preview and production builds allow draft content. The homepage, résumé and affected pages carry `noindex` until their draft or sample flags are cleared. Anyone with a URL can still read published samples and download the PDF. Test with `VERCEL_ENV=production npm run build`. The site derives its canonical URL from Astro or Vercel environment variables.
 
 ## Artwork and type
 
-The main plates use public-domain works by Jacques Louis David, Michelangelo and Raphael. The column, laurel and Resonance cover use original geometry. See [the image notes](ARTWORK.md) for source links, crops and the two sample project covers.
-
-EB Garamond and IBM Plex Mono are served locally through Fontsource. Their SIL Open Font License files are included under `public/fonts/`.
+The main plates use public-domain art by Jacques Louis David, Michelangelo, Raphael and Vermeer. See [the image notes](ARTWORK.md) for source links and illustrations. EB Garamond and IBM Plex Mono are served locally through Fontsource with their SIL Open Font License files in `public/fonts/`.

@@ -1,16 +1,17 @@
 ---
-const skills = [
-  { name: "Interfaces", layer: "capital", height:190, details:'I build responsive interfaces with HTML, CSS, and TypeScript.' },
-  { name: "Motion", layer: "shaft", height:588, details:'I use Canvas and SVG to draw graphics that respond to input.' },
-  { name: "Performance", layer: "foot", height:164, details:'I measure load times and track down dropped frames.' },
+import { skills } from '../../profile';
+const layers = [
+  { layer: 'capital', height:190 },
+  { layer: 'shaft', height:588 },
+  { layer: 'foot', height:164 },
 ];
 ---
-<section id="skills" class="leaf page-width" data-folio="04" aria-labelledby="skills-title">
+<section id="skills" class="leaf page-width" data-folio="05" aria-labelledby="skills-title">
   <div class="skill-stage">
     <div class="blueprint">
       <div class="skills-title">
         <p class="section-mark">Skills</p>
-        <h2 id="skills-title">How I <em>work.</em></h2>
+        <h2 id="skills-title">Technical <em>expertise.</em></h2>
       </div>
       <i class="axis" aria-hidden="true"></i>
       <svg class="caliper" aria-hidden="true" viewBox="0 0 360 64" fill="none" stroke="var(--blue)">
@@ -19,7 +20,7 @@ const skills = [
         <path d="M0 32H36 M324 32H360 M180 0V14 M180 50V64"/>
         <circle class="index-pin" cx="343" cy="32" r="4" fill="var(--blue)"/>
       </svg>
-      {skills.map(({ name, layer, height, details }) =>
+      {layers.map(({ layer, height }, index) =>
         <div class:list={['discipline', layer]}>
           <div class="print" data-print="column" aria-hidden="true">
             <img src={`/images/${layer}.webp`} width="480" height={height} loading="lazy" alt="" />
@@ -27,12 +28,13 @@ const skills = [
           </div>
           <div class="annotation">
             <i aria-hidden="true"></i>
-            <h3>{name}</h3>
-            <p>{details}</p>
+            <h3>{skills[index].name}</h3>
+            <p>{skills[index].details}</p>
+            <p class="micro">{skills[index].tools}</p>
           </div>
         </div>
       )}
-      <p class="fig-label"><span class="micro">Fig. 03</span><em>The Doric order</em></p>
+      <p class="fig-label"><span class="micro">Fig. 04</span><em>The Doric order</em></p>
     </div>
   </div>
 </section>
@@ -60,11 +62,14 @@ const skills = [
   .annotation i { width: 8vw; position: absolute; top: 1.25em; right: calc(100% + 16px); height: 1px; background: var(--blue); }
   .annotation i::before { content:''; position:absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); top: -3px; }
   .shaft .annotation { left: 2%; top: 67%; }
-  .foot .annotation { top: calc(50% + var(--offset)); }
   .shaft .annotation i { left: calc(100% + 16px); width: 13vw; }
   .shaft .annotation i::before { right: 0; }
   h3 { font-size: clamp(2.25rem, 3.4vw, 4rem); margin-bottom: .3em; transition: color .2s; }
   .annotation p { color: var(--graphite); max-width: 16.5em; }
+  .annotation .micro { margin-top:.6em; max-width:none; color:var(--blue); }
+  @media(min-width:901px) and (max-height:760px) {
+    .annotation p:not(.micro) { font-size:1.075rem; line-height:1.35; }
+  }
   .discipline .print { position: relative; transition: opacity .3s; }
   .blueprint:has(.annotation:hover) .discipline:not(:hover) .print { opacity: .72; }
   .discipline:hover h3 { color: var(--blue); }
@@ -77,7 +82,7 @@ const skills = [
     .discipline .print { width: 100%; inset: auto; }
     .annotation, .shaft .annotation, .foot .annotation { position: static; transform: none; width: 100%; }
     .blueprint .annotation i, .axis { display: none; }
-    h3 { font-size: clamp(1.9rem, 6.7vw, 2.65rem); }
+    h3 { font-size: clamp(1.62rem, 6.7vw, 2.65rem); }
     .fig-label { position: static; margin-top: 2em; }
   }
 </style>
