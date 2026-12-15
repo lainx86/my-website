@@ -2,7 +2,7 @@
 
 ## Header and contact seal
 
-Johannes Vermeer, [Girl with a Pearl Earring](https://commons.wikimedia.org/wiki/File:Meisje_met_de_parel.jpg), ca. 1665, Mauritshuis. The header and contact seal use a circular CSS crop of the [500 × 585 public-domain reproduction](https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Meisje_met_de_parel.jpg/500px-Meisje_met_de_parel.jpg) saved as `public/images/vermeer-pearl.jpg`.
+Johannes Vermeer, [Girl with a Pearl Earring](https://commons.wikimedia.org/wiki/File:Meisje_met_de_parel.jpg), ca. 1665, Mauritshuis. The header and contact seal share the transparent favicon (`public/favicon.svg`), which embeds a clipped copy of the [500 × 585 public-domain reproduction](https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Meisje_met_de_parel.jpg/500px-Meisje_met_de_parel.jpg) saved as `public/images/vermeer-pearl.jpg`.
 
 ## Museum plates
 

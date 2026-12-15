@@ -10,7 +10,7 @@ Run `npx playwright install chromium firefox webkit` on a supported system, then
 
 ## Replacing the samples
 
-1. The header and contact seal share a detail from Vermeer’s *Girl with a Pearl Earring* in `public/images/vermeer-pearl.jpg`. Review the bio and contact details in `src/profile.ts` and the skill descriptions in `src/components/sections/Skills.astro`.
+1. The header and contact seal share a detail from Vermeer’s *Girl with a Pearl Earring* in `public/favicon.svg`. Review the bio and contact details in `src/profile.ts` and the skill descriptions in `src/components/sections/Skills.astro`.
 2. Replace Markdown entries under `src/content/work/` and `src/content/journal/`. File names become slugs. Keep the existing frontmatter fields, set `sample: false` for real content, and point each project at a finished 4:3 cover. The three project indices and two journal rows are designed for this edition.
 3. With the updated site running locally, check the name fit at phone and desktop widths. Refresh the Open Graph image via `node tests/capture.mjs 1200x630 social` and rebuild.
 

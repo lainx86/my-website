@@ -166,6 +166,5 @@ h2 em, h3 em { font-weight: 400; }
 .portrait {
   display: block;
   aspect-ratio: 1;
-  border-radius: 50%;
-  background: url('/images/vermeer-pearl.jpg') 63% 19% / 145% auto no-repeat;
+  background: url("/favicon.svg?v=vermeer") center / contain no-repeat;
 }
