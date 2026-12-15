@@ -1,20 +1,29 @@
-<svg class="laurel" viewBox="0 0 200 132" fill="currentColor" aria-hidden="true">
+---
+const leaves = [
+  [-65, -32, 1], [-55, 24, .73], [-41, -39, 1.1],
+  [-30, 25, .87], [-16, -34, 1.12], [-6, 32, .78],
+  [8, -29, 1], [17, 33, .72], [30, 12, .92],
+];
+---
+<svg class="laurel" viewBox="0 0 200 132" fill="none" aria-hidden="true">
   <defs>
-    <g id="leaf">
-      <path d="M0 0Q-13 -10 0 -26Q11 -10 0 0"/>
-      <path d="M0 0 -1 -18" stroke="var(--paper)" stroke-width=".9"/>
+    <g id="olive-leaf">
+      <path d="M0 0C-4-7-3-14 1-22C2-16 6-9 0 0Z" />
+      <path d="M0 0Q1-7 .6-15" stroke-width=".65"/>
     </g>
-    <g id="sprig">
-      <path d="M111 126C25 98 14 69 52 20" stroke="currentColor" fill="none" stroke-width="1.7"/>
-      {Array.from({length: 9}, (_,i) =>
-        <g transform={`translate(${89 - 56*Math.sin((i+1)/6)} ${118-i*10}) rotate(${i*10-69}) scale(${.74+i*.02})`}>
-          <use href="#leaf" transform="rotate(-42)"/>
-          <use href="#leaf" transform="rotate(27) scale(.82)"/>
-        </g>)}
-      <use href="#leaf" transform="translate(49 25) rotate(42) scale(.94)"/>
+    <g id="sprig" stroke="var(--graphite)" stroke-linejoin="round">
+      <path d="M109 119Q104 116 100 115A57 57 0 0 1 50.64 29.5" stroke-width="1.2"/>
+      {leaves.map(([angle, tilt, size]) =>
+        <use href="#olive-leaf" transform={`rotate(${angle} 100 58) translate(43 58) rotate(${tilt}) scale(${size})`}/>
+      )}
+      <g fill="var(--blue)" stroke="none">
+        <circle cx="56" cy="69" r="2.2"/>
+        <circle cx="36" cy="55" r="1.8"/>
+        <circle cx="62" cy="97" r="2"/>
+      </g>
     </g>
     <mask id="growth">
-      <path d="M115 130C12 98 13 50 72 0" pathLength="1" stroke="white" stroke-width="64" fill="none"/>
+      <path d="M115 119C38 117 20 46 68 3" pathLength="1" stroke="white" stroke-width="64"/>
     </mask>
   </defs>
   <g mask="url(#growth)"><use href="#sprig"/></g>

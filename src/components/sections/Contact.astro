@@ -5,7 +5,7 @@ import { profile, fullName } from '../../profile';
 ---
 <section class="leaf page-width" id="contact" data-folio="07" aria-labelledby="contact-title">
   <div class="closing">
-    <div class="seal" aria-hidden="true"><Laurel /><img src="/monogram.svg" alt="" width="68" height="56" /></div>
+    <div class="seal" aria-hidden="true"><Laurel /><span class="portrait" aria-hidden="true"></span></div>
     <h2 id="contact-title"><span>Tell me what</span><br/><em>you’re building<span class="stop">.<i class="ink-drop"></i></span></em></h2>
     <div class="contact-actions">
       <a class="address" href={`mailto:${profile.email}`}>{profile.email} <Arrow /></a>
@@ -71,7 +71,7 @@ import { profile, fullName } from '../../profile';
   #contact { min-height: 100svh; padding: calc(var(--head) + 3svh) 0 14svh; }
   .closing { text-align: center; }
   .seal { width: clamp(128px, 23svh, 246px); position: relative; margin: 0 auto 3.8svh; }
-  .seal img { position:absolute; inset: 32% auto auto 33%; width: 34%; }
+  .seal .portrait { position:absolute; inset: 19% auto auto 33%; width: 34%; }
   .closing h2 { font-size: clamp(5rem, min(9.6vw,14.5svh), 11rem); line-height: .92; }
   .closing h2 em { letter-spacing: -.05em; }
   .stop { position: relative; font-style:normal; color: transparent; }

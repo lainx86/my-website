@@ -34,6 +34,6 @@ export function closeFolio() {
   });
   gsap.timeline({scrollTrigger:{trigger:'#contact',start:'top 69%',end:'bottom bottom',scrub:.25}})
     .from('#contact-title > span', {clipPath:'inset(0 100% 0 0)', duration:.45, ease:'none'},0)
-    .from('#contact .seal img', {scale:.6, opacity:0, duration:.48},.28)
+    .from('#contact .seal .portrait', {scale:.6, opacity:0, duration:.48},.28)
     .from('#growth path', {strokeDasharray:1,strokeDashoffset:1,duration:.5, ease:'none'},.5);
 }

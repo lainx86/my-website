@@ -6,7 +6,7 @@ const sections = ['About', 'Work', 'Skills', 'Journal'];
 <header class="masthead">
   <div class="masthead-inner page-width">
     <a class="monogram" href="/#home" aria-label={fullName + ', home'}>
-      <img width="55" height="46" src="/monogram.svg" alt="" />
+      <span class="portrait" aria-hidden="true"></span>
     </a>
     <nav id="navigation" aria-label="Main">
       {sections.map((name) => <a href={'/#' + name.toLowerCase()}>{name}</a>)}

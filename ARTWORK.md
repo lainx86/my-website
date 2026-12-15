@@ -1,5 +1,9 @@
 # Artwork notes
 
+## Header and contact seal
+
+Johannes Vermeer, [Girl with a Pearl Earring](https://commons.wikimedia.org/wiki/File:Meisje_met_de_parel.jpg), ca. 1665, Mauritshuis. The header and contact seal use a circular CSS crop of the [500 × 585 public-domain reproduction](https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Meisje_met_de_parel.jpg/500px-Meisje_met_de_parel.jpg) saved as `public/images/vermeer-pearl.jpg`.
+
 ## Museum plates
 
 The plate images under `public/images/` are WebP cutouts from public-domain reproductions. The outline of each detail was traced by hand and exported with a transparent background. No generated replacements or generative enlargement were used for the plates. The site draws its own live ASCII from the transparent pieces. The social image is a browser capture of the hero.
