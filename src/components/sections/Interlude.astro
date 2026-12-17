@@ -1,15 +1,17 @@
 ---
 import { getImage } from 'astro:assets';
 import source from '../../assets/school-of-athens.jpg';
+import stairs from '../../assets/athens-steps.png';
 import { getCollection } from 'astro:content';
 import { fullName } from '../../profile';
 const [hall, compact] = await Promise.all([3840,2560].map(width =>
   getImage({src:source, width, format:'webp', quality:84})));
+const stone = await getImage({src:stairs,width:1086,format:'webp',quality:85});
 const works = (await getCollection('work')).sort((a,b) => a.data.order - b.data.order);
 const legend = [fullName,...works.slice(0, 3).map(p => p.data.title)].join('  /  ');
 ---
 <section id="interlude" class="leaf page-width" aria-label="A study in perspective" data-folio="07">
-  <div class="hall" data-hall={hall.src} data-compact={compact.src} aria-hidden="true"></div>
+  <div class="hall" data-hall={hall.src} data-stairs={stone.src} data-compact={compact.src} aria-hidden="true"></div>
   <figure>
     <div class="measure-stage">
       <svg class="geometry" viewBox="0 0 1000 675" aria-hidden="true" fill="none" stroke="currentColor">

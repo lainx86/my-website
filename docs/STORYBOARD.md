@@ -31,14 +31,15 @@ The desktop hashes land at 25% of Experience, the start of Projects, 40% of Skil
 - Experience 2–9% · Move the marked spoke two teeth to the index. Seat both small wheels by 10.5%. Hold through 13.5% before the train turns together. Keep the four-tooth paper feed at 84–92.5%.
 - Stacked clock · Follow the hub as it enters below the work history. Count from the handoff to the instant the drawing leaves the viewport. Align at 4–18%, engage by 21% and release at 27%.
 
-**After R4 · The conversation** · [Watch the new sequence](evidence/conversation/README.md). Keep the scene names and timings of edition 01 for cross-reference. This version replaces the [R3 floor crossing](evidence/r3/README.md) and R4’s ascent to the sky. It follows the speakers on [study sheet 1](cinematic/After-R4.pdf). The painted gestures become pen strokes in place of the proposed paper fold. See below for sheet 2.
+**After R4 · The conversation** · [Watch the new sequence](evidence/conversation/README.md). Keep the scene names and timings of edition 01 for cross-reference. This version replaces the [R3 floor crossing](evidence/r3/README.md) and R4’s ascent to the sky. It follows the speakers on [study sheet 1](cinematic/After-R4.pdf). The latest cut replaces the proposed fold and the later ink trails with binary lettering and a single moving point. See below for sheet 2.
 
 - Journal 78–100% · Underline “Socrates” and run the line down to his counting hand. At 83.8–98.2% the image takes shape around that hand in broken hatching and colour. On compact screens follow the article in normal flow and take the line around the text. If the last article changes, open directly on the study.
 - Interlude 0–22.5% · Let pigment reach the edges. Hold on Socrates from 15.5%. The article has found the man it names.
-- Interlude 22.5–48.5% · Pull back to see who is listening. Hold the full hall from 41.3%. In portrait use the paper below the painting for the caption.
-- Interlude 48.5–72% · Approach Plato and Aristotle. Let both gestures read together from 68%.
-- Interlude 72–99.4% · Move closer to the hands until 86.4%. Colour recedes into a drawing. The last marks cling to the two speakers. A red stroke rises from the index at 84.1% and a blue one sweeps out from the open palm at 86%.
-- Interlude 96.2% through Contact 54% · The high stroke leads “Let’s get” onto the page by Contact 10%. The low stroke carries the point beneath “in touch” from 10–54%. At 54% it meets the real period on the last line.
+- Interlude 22.5–48.5% · Pull back with a slight sideways drift to see who is listening. The listeners separate in depth while their gestures stay fixed. Hold the gathering from 41.3%. The painting spans the viewport width. Wide screens crop mainly the upper vault to keep the steps visible, refining the framing in edition 01. In portrait use the paper below the painting for the caption.
+- Interlude 48.5–72% · Pass to the right of the writer, look across the reclining reader and rise along the steps. Recenter on Plato and Aristotle by 68%. The painted figures remain motionless. This lateral route refines the direct approach in edition 01.
+- Interlude 72–99.4% · Move closer to the hands until 86.4%. Colour recedes into a drawing. The last marks cling to the two speakers. A blue point leaves the open palm at 86%.
+- Interlude 79–96.2% · A later detail added after the PDF studies. Print 0s and 1s where pigment gives way to hatching. Let them scatter from the same folds of colour, red on Plato’s side and blue on Aristotle’s. Clear the digits before the words appear.
+- Interlude 96.2% through Contact 54% · Reveal “Let’s get” by Contact 10%. The point moves beneath “in touch” from 10–54%. At 54% it meets the real period on the last line.
 - Contact 54–100% · Bring in the portrait and links by 79%. Finish drawing the branches at 88%. A short screen allows ordinary scrolling to the footer after the hold.
 
 Direct `#interlude` entry targets 20% once the room is ready. `#contact` goes straight to the finished invitation. The static and reduced-motion compositions retain the original three prints, perspective drawing and caption without extended travel.
@@ -65,7 +66,7 @@ Each percentage belongs to its own chapter. The start and end columns give cumul
 | [04 Projects](#04-projects) | `#projects` | 6 | 750 vh | 1200 | 1950 | A cell becomes a glyph |
 | [05 Skills](#05-skills) | `#skills` | 7 | 350 vh | 1950 | 2300 | A measuring tool draws a margin |
 | [06 Journal](#06-journal) | `#journal` | 8 | 200 vh | 2300 | 2500 | A name leads to a counting hand |
-| [07 Interlude](#07-interlude) | `#interlude` | 9 | 600 vh | 2500 | 3100 | Two gestures become pen strokes |
+| [07 Interlude](#07-interlude) | `#interlude` | 9 | 600 vh | 2500 | 3100 | The painted figures dissolve into digits |
 | [08 Contact](#08-contact) | `#contact` | 10 | 150 vh | 3100 | 3250 | The point ends the sentence |
 
 **Proposed total** · 3,250 vh, or 32.5 viewport heights of travel. At 900 px tall this is 29,250 px. Direct navigation should land on readable content even when the cinematic entrance precedes it. Shorten or remove the travel when using the static layout.
@@ -152,9 +153,9 @@ Each percentage belongs to its own chapter. The start and end columns give cumul
 | --- | --- | --- |
 | **07.1** Lewati bingkai | 0–25% | Stay on Socrates in green. See the count on his fingers before pulling back. |
 | **07.2** Naiki tangga | 25–71% | Reveal the gathering under the vaults. Pause. Cross the steps toward Plato and Aristotle. |
-| **07.3** Cari langit | 71–100% | Let the room return to hatching and the gestures continue in ink. Follow the high red stroke to the opening words. |
+| **07.3** Cari langit | 71–100% | Let the room return to hatching. The digits scatter and a single blue point leads into the invitation. |
 
-**Continuity check.** Keep the hands legible as the hatching breaks up. Check the start of each stroke against the fingers at every aspect ratio.
+**Continuity check.** Keep the hands legible as the hatching breaks up. Check that the paper clears to all four edges before Contact, including on screens wider than 1440 px.
 
 ## 08 Contact
 

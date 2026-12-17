@@ -8,7 +8,7 @@ The compass opens into David’s room. A Three.js camera follows the gap above t
 
 From Experience through Journal, desktop screens of at least 1000 × 680 use the illustrated sequence. The hands [become the two ends of a delivery route](docs/evidence/delivery/README.md). The point follows a correction from draft to preview. The preview becomes the selected cover. Its center marks line up with the column. Dürer’s dividers measure a character before [the ink forms the Journal heading](docs/evidence/r1/README.md). Jump to `/#experience`, `/#projects` (also `/#work`), `/#skills` or `/#journal` to read directly. Short and narrow screens keep the plates in normal page order.
 
-The [final sequence](docs/evidence/conversation/README.md) follows the name in *When Socrates Disappeared* into Raphael’s hall. Visit `/#interlude` to see Socrates counting on his fingers. Scroll out to the full gathering, then in to Plato and Aristotle. Their gestures carry the invitation onto the page. Both rooms share a Three.js camera. Scroll up to retrace the strokes or use `/#contact` to skip directly to the links.
+The [final sequence](docs/evidence/conversation/README.md) follows the name in *When Socrates Disappeared* into Raphael’s hall. Visit `/#interlude` to see Socrates counting on his fingers. Scroll out to the full gathering, then in to Plato and Aristotle. As the fresco breaks into binary digits, a blue point travels from the open palm to the final period. Both rooms share a Three.js camera. Scroll up to reverse the transition or use `/#contact` to skip directly to the links.
 
 ## Preview and test
 

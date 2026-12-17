@@ -32,7 +32,7 @@ import { profile, fullName } from '../../profile';
         <summary>Image credits</summary>
         <div data-lenis-prevent>
           <p><a href="https://www.metmuseum.org/art/collection/search/436105">The Death of Socrates</a> (painting and details), Jacques Louis David, 1787. The Metropolitan Museum of Art, Open Access. The moving view reconstructs the surfaces behind the cup bearer.</p>
-          <p><a href="https://commons.wikimedia.org/wiki/File:Creation_of_Adam_(Michelangelo)_Detail.jpg">The Creation of Adam</a>, Michelangelo, and <a href="https://commons.wikimedia.org/wiki/File:The_School_of_Athens_by_Raffaello_Sanzio_da_Urbino.jpg">The School of Athens</a>, Raphael, via Wikimedia Commons. Wilfredor’s CC0 reproduction supplies the miniature and hall. The foreground figures uncover reconstructed areas of stone, tile and fabric.</p>
+          <p><a href="https://commons.wikimedia.org/wiki/File:Creation_of_Adam_(Michelangelo)_Detail.jpg">The Creation of Adam</a>, Michelangelo, and <a href="https://commons.wikimedia.org/wiki/File:The_School_of_Athens_by_Raffaello_Sanzio_da_Urbino.jpg">The School of Athens</a>, Raphael, via Wikimedia Commons. Wilfredor’s CC0 reproduction supplies the miniature and hall. The reconstructed steps use an AI-generated stone texture alongside details of the original fresco.</p>
           <p><a href="https://publicdomainreview.org/collection/the-celestial-atlas-of-andreas-cellarius-1660/">Harmonia Macrocosmica</a>, Andreas Cellarius, 1660. Copernican system, Glen McLaughlin collection, Stanford Libraries, via The Public Domain Review.</p>
           <p><a href="https://www.metmuseum.org/art/collection/search/336228">Melencolia I</a>, Albrecht Dürer, 1514. The Metropolitan Museum of Art, public domain.</p>
           <p><a href="https://commons.wikimedia.org/wiki/File:Meisje_met_de_parel.jpg">Girl with a Pearl Earring</a>, Johannes Vermeer, Mauritshuis. Detail via Wikimedia Commons.</p>
@@ -128,8 +128,8 @@ import { profile, fullName } from '../../profile';
     #contact.travel { --arrival:100svh; }
   }
   .travel .contact-page { position:sticky; top:0; }
-  #contact :global(.quill[hidden]) { display:none; }
-  .travel :global(.quill) {
+  #contact :global(.fresco-digits[hidden]) { display:none; }
+  .travel :global(.fresco-digits) {
     position:fixed; left:0; top:var(--head); width:100%; height:calc(100svh - var(--head));
     z-index:2; pointer-events:none;
   }

@@ -4,7 +4,7 @@
 
 **Creative revisions** · [R1](evidence/r1/README.md), [R2](evidence/r2/README.md), [R3](evidence/r3/README.md) and [R4](evidence/r4/README.md) are complete locally. The [R4 handoff](R4_HANDOFF.md) records the earlier pause.
 
-**After R4 · Point 1** · [The conversation](evidence/conversation/README.md) replaces the floor and sky cuts in 06.3–08.2. The [editable storyboard](STORYBOARD.md) records the change from the proposed fold to two pen strokes.
+**After R4 · Point 1** · [The conversation](evidence/conversation/README.md) replaces the floor and sky cuts in 06.3–08.2. The [editable storyboard](STORYBOARD.md) records the current cut from the dissolving fresco to the invitation.
 
 **After R4 · Point 2** · [Delivery and editorial proofs](evidence/delivery/README.md) supersede the axle, train and paper feed in 02.3–04.1. The sample roles, chapter distances, project selection and transition into Skills stay intact.
 
@@ -117,7 +117,7 @@ Keep the [cup and fingertips](evidence/ascii-transition/README.md) as the refere
 
 - [x] **06.3–07.1** · Follow the last article to Socrates with the [Journal trace](../src/scripts/motion/perspective.ts). Keep the detail when the article changes.
 - [x] **07.1–07.3** · Open the [drawing](../src/scripts/scene/fresco.ts) into the full hall. Approach Plato and Aristotle and let the colour return to hatching.
-- [x] **07.3–08.2** · Carry the gestures into the two phrases with the [pen](../src/scripts/motion/quill.ts). Register the point with the HTML period. [Review forward and reverse frames](evidence/conversation/README.md).
+- [x] **07.3–08.2** · Follow the [blue point](../src/scripts/motion/quill.ts). Register the point with the HTML period. [Review forward and reverse frames](evidence/conversation/README.md).
 
 **For each revision** · Run the [local checks](#local-commands) against a fresh build. Save forward and reverse frames at 1440 × 900, 390 × 844 and 844 × 390, including the simpler layouts where applicable. Record observed rendering paths, findings and the next task in the [work log](#work-log).
 
@@ -175,5 +175,9 @@ The helper infers touch from widths below 800 px. Test landscape touch separatel
 | Revision R4 · 02.3 → 03.1 and 07.3 → 08.2 | [Forward and reverse frames, reduced motion and Phase 6 comparison](evidence/r4/README.md). The axle lands before engagement. The sky closes around one point which completes the Contact heading. The desktop map stays at 3,250 vh. Astro checked 64 files and built 13 pages. All 124 Playwright cases passed across Chromium, Firefox and WebKit after a precision fix in the clock test. Chromium exercised WebGPU and WebGL 2 with SwiftShader. | Check desktop Home on a physical GPU, then trackpad and phone pacing, background restoration and WebGPU device loss. Confirm the draft content before release. |
 | After R4 · 06.3 → 08.2 | [Clip, frame comparisons and still layouts](evidence/conversation/README.md). The name leads to Socrates and two painted gestures write the invitation. Astro checked 65 files and built 13 pages. Of 125 cases on the final build across Chromium, Firefox and WebKit, 119 passed together and six Chromium timeouts passed on a single-worker rerun. Chromium exercised WebGPU and WebGL 2 via SwiftShader. | Review pacing and first draw on a physical GPU, trackpad and phone. The Experience proposal is separate. |
 | After R4 · 02.3 → 04.1 | [Hand prints, delivery route and editorial proof](evidence/delivery/README.md). The active cover takes over the preview. Astro checked 66 files and built 13 pages. All 37 targeted Playwright cases passed on the final build across Chromium, Firefox and WebKit. Captures used Chromium with SwiftShader WebGL 2 for the opening and Canvas 2D and SVG for the transfer. | Check the arc with a physical trackpad and phone. Review both drawings when the sample roles change. |
+| Binary lettering · 07.3 | [Forward and reverse](evidence/conversation/binary.mp4). Digits follow the pigment field and clear before the invitation. The point moves without a trail. Ten Chromium tests passed on the production build including WebGPU and WebGL 2 via SwiftShader. A separate 1910 × 953 test verified a fully clear buffer after waiting for the first frame. | Check on a physical phone. |
+| Frozen hall · 07.2 | [Camera pass and captures](evidence/passage/README.md). The camera crosses the steps around three still foreground groups. Generated limestone supplements the original stone patches. Both software rendering paths passed the return check. | Verify on a physical phone and hardware GPU. Repeat the two navigation checks with WebKit dependencies installed. |
+| Full-width gathering · 07.2 | [Wide framing](evidence/passage/wide-hall.jpg). Nine Chromium checks passed, including the two edges at 1910 × 953 and return scroll on WebGPU and WebGL 2. | Check hardware rendering on a phone. |
+| Crowd parallax · 07.2 | [Camera study](evidence/passage/README.md). Ten additional groups share a fixed relief. All 90 frames matched on return. | Check on a physical phone and hardware GPU. |
 
 For future entries include the revision, scenes changed, browsers or devices, graphics backend actually observed, evidence location, remaining issues and the next concrete task.

@@ -1,5 +1,11 @@
 # The conversation · 06.3–08.2
 
+[Watch the binary transition forward and backward](binary.mp4) · [Portrait](binary-390.jpg) · [Landscape](binary-844.jpg)
+
+In the latest 07.3 pass, digits emerge from the same pigment that leaves the fresco. The two mobile strips show 86%, 90% and 94% of Interlude. The digits clear when the heading starts. Only the blue point follows the curve. Check the [clear edges at 1910 × 953](contact-wide.jpg). The original sequence below shows the earlier version with ink trails.
+
+## Earlier version
+
 [Watch Journal through Contact](conversation.mp4) · [Storyboard](../../STORYBOARD.md) · [Study sheets](../../cinematic/After-R4.pdf)
 
 The essay leads to Socrates counting on his fingers. Pull back to see the room, then approach Plato and Aristotle. As the plaster gives way to paper, follow the two gestures to the words of the invitation. The point on the blue stroke becomes the last period.

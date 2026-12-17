@@ -50,7 +50,8 @@ export function closeFolio() {
   const print = journalPrint(journal);
   const caption = section.querySelector('figcaption')!;
   const contact = document.querySelector<HTMLElement>('#contact')!;
-  const pen = quill(contact);
+  const pause = document.querySelector<HTMLButtonElement>('.ascii-toggle')!;
+  const pen = quill(contact,pause);
   const page = contact.querySelector<HTMLElement>('.contact-page')!;
   const title = contact.querySelector<HTMLElement>('h2')!;
   const opening = title.querySelector('span')!;
@@ -89,7 +90,7 @@ export function closeFolio() {
     const ratio = Math.min(devicePixelRatio,1.5,1440/Math.max(stage.clientWidth,innerHeight));
     width = Math.round(stage.clientWidth*ratio);
     height = Math.round((section.clientHeight/6-head.offsetHeight)*ratio);
-    // Register the pen with the title and punctuation after font layout.
+    // Measure the title and punctuation after font layout.
     // Remove the heading's current translation when remeasuring on resize.
     const dot = period.getBoundingClientRect();
     const sheet = page.getBoundingClientRect();
@@ -104,7 +105,7 @@ export function closeFolio() {
     const intro = opening.getBoundingClientRect();
     const wrap = sheetWidth<=760;
     firstPart = wrap ? .5 : intro.width/titleBox.width;
-    pen.register(sheetWidth,sheetHeight,ratio,titleBox.left,intro.right,endX,endY-masthead,wrap);
+    pen.register(sheetWidth,sheetHeight,ratio,titleBox.left,intro.right,endX,endY-masthead,wrap,hall.drawing);
     last = lastView = -1;
     render();
   }
@@ -166,11 +167,11 @@ export function closeFolio() {
     const complete = q >= .54;
     const reveal = ease(q,.54,.79);
     const style = contact.style;
-    // Each phrase is written by its own stroke on the existing HTML.
-    const red = ease(p+q*.25,.962,1.025);
-    const blue = ease(q,.1,.54);
-    const written = firstPart*red + (1-firstPart)*blue;
-    const nib = pen.draw(p,red,blue);
+    // Preserve the two phrase timings on the existing HTML.
+    const first = ease(p+q*.25,.962,1.025);
+    const second = ease(q,.1,.54);
+    const written = firstPart*first + (1-firstPart)*second;
+    const position = pen.draw(p,second);
     style.setProperty('--offset',Math.min(0,scrollY-room.end)+'px');
     style.setProperty('--unwritten',100*(1-written)+'%');
     style.setProperty('--period',complete ? 'visible' : 'hidden');
@@ -178,10 +179,10 @@ export function closeFolio() {
     contact.classList.toggle('waiting',reveal === 0);
     branch.style.strokeDasharray = '1';
     branch.style.strokeDashoffset = String(1-ease(q,.54,.88));
-    point.hidden = !nib || complete;
-    if (!nib || complete) return;
+    point.hidden = !position || complete;
+    if (!position || complete) return;
     const scale = ease(p,.86,.923)*diameter/9;
-    point.style.transform = `translate(${nib[0]}px,${nib[1]+masthead}px) scale(${scale})`;
+    point.style.transform = `translate(${position[0]}px,${position[1]+masthead}px) scale(${scale})`;
   }
 
   function render() {
@@ -202,13 +203,19 @@ export function closeFolio() {
       stage.classList.toggle('spent',p>=poses.closed || (scrollY<room.start && !detail));
       if (p < poses.closed && (scrollY>=room.start || detail)) draw(p,detail);
       document.documentElement.classList.toggle('in-hall',p>=poses.detail && p<.79 && !(portrait.matches && p>.34 && p<.57));
-      if (p >= .81 || last < 0 || last >= room.start + section.offsetHeight*.81) invitation(p,q);
+      if (p >= .79 || last < 0 || last >= room.start + section.offsetHeight*.79) invitation(p,q);
       last = scrollY;
     } catch (error) {
       console.warn('Hall unavailable. Restoring the study.',error);
       stop();
       fallback = gsap.context(printedClosing);
     }
+  }
+
+  function refreshInk() {
+    if (!hall || scrollY < room.start || scrollY >= room.end) return;
+    const p = (scrollY-room.start)/(room.end-room.start);
+    if (p>.79 && p<.962) invitation(p,0);
   }
 
   function read() {
@@ -229,6 +236,7 @@ export function closeFolio() {
     const reading = scrollY >= contact.offsetTop;
     const inside = scrollY >= section.offsetTop;
     if (hall.canvas.parentElement === stage) hall.canvas.remove();
+    pen.release();
     hall.dispose();
     hall = undefined;
     pose = undefined;
@@ -253,14 +261,19 @@ export function closeFolio() {
     // A compact buffer can use a lighter derivative of the same scan.
     const longest = Math.max(innerWidth,innerHeight)*Math.min(devicePixelRatio,1.5);
     image.src = longest <= 960 ? stage.dataset.compact! : stage.dataset.hall!;
+    const stairs = new Image();
+    stairs.src = stage.dataset.stairs!;
     try {
-      const [{createHall}] = await Promise.all([import('../scene/raphael'),image.decode(),document.fonts.ready]);
+      const [{createHall}, stone] = await Promise.all([
+        import('../scene/raphael'), stairs.decode().then(()=>stairs,()=>undefined),
+        image.decode(), document.fonts.ready,
+      ]);
       if (controller.signal.aborted) return;
       const ready = await createHall(image, () => {
         if (controller.signal.aborted) return;
         stop();
         fallback = gsap.context(printedClosing);
-      });
+      }, stone);
       if (controller.signal.aborted || section.getBoundingClientRect().top > innerHeight*3) {
         ready.dispose();
         if (controller === pending) {
@@ -310,11 +323,13 @@ export function closeFolio() {
     if (event.persisted && hall && scrollY >= section.offsetTop) saved = scrollY-section.offsetTop;
     stop();
   }
+  pause.addEventListener('click',refreshInk);
   contact.addEventListener('focusin',read);
   window.addEventListener('pagehide',hide);
   window.addEventListener('pageshow',start);
   if (document.readyState === 'complete') start();
   return () => {
+    pause.removeEventListener('click',refreshInk);
     contact.removeEventListener('focusin',read);
     window.removeEventListener('pagehide',hide);
     window.removeEventListener('pageshow',start);

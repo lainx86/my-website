@@ -368,9 +368,9 @@ test('a different last article keeps the painted entrance independent of its tit
   await expect(page.locator('.thread path')).toHaveAttribute('d','');
   await expect(page.locator('.hall canvas')).toBeInViewport();
   await closing(page,.91);
-  await expect(page.locator('.quill')).toBeVisible();
+  await expect(page.locator('.fresco-digits')).toBeVisible();
   await page.emulateMedia({reducedMotion:'reduce'});
-  await expect(page.locator('.quill,.travel,[data-backend]')).toHaveCount(0);
+  await expect(page.locator('.fresco-digits,.travel,[data-backend]')).toHaveCount(0);
   await expect(page.locator('.measure-stage')).toBeInViewport();
 });
 
@@ -434,8 +434,9 @@ for (const backend of ['webgpu','webgl2']) {
     // Compare the writer’s knees, boots and stone block with the source.
     // A depth-tested foreground can lose this whole strip to the floor.
     const wide = (await canvas.boundingBox())!;
-    const unit = wide.height/2677;
-    const clip = {x:Math.round(wide.width/2-300*unit),y:Math.round(wide.y+2340*unit),
+    const unit = wide.width/3840;
+    const crop = 2677*unit-wide.height;
+    const clip = {x:Math.round(wide.width/2-300*unit),y:Math.round(wide.y+2340*unit-.94*crop),
       width:Math.round(420*unit),height:Math.round(255*unit)};
     const writer = await sharp(await page.screenshot({clip})).removeAlpha().raw().toBuffer();
     const scan = await sharp('src/assets/school-of-athens.jpg')
@@ -443,6 +444,23 @@ for (const backend of ['webgpu','webgl2']) {
     expect(difference(writer,scan)).toBeLessThan(14);
     const pixels = async () => sharp(await page.screenshot({clip:{x:490,y:270,width:386,height:330}})).removeAlpha().raw().toBuffer();
     const steps = await pixels();
+    // Compare the lower stair during the lateral move, where the seated
+    // figures reveal the reconstruction. The camera must retrace this view.
+    const stair = async () => sharp(await page.screenshot({clip:{
+      x:Math.round(cx-310),y:Math.round(cy+80),width:620,height:220,
+    }})).removeAlpha().raw().toBuffer();
+    const originalStair = await stair();
+    // Sample both banks of listeners before they pass out of frame.
+    const listeners = async () => {
+      const frame = await page.screenshot();
+      return Buffer.concat(await Promise.all([120,920].map(left =>
+        sharp(frame).extract({left,top:245,width:310,height:270}).removeAlpha().raw().toBuffer())));
+    };
+    await closing(page,.54);
+    const banks = await listeners();
+    await closing(page,.58);
+    const passage = await stair();
+    expect(difference(originalStair,passage)).toBeGreaterThan(15);
     await closing(page,.69);
     const pair = await pixels();
     expect(difference(steps,pair)).toBeGreaterThan(20);
@@ -452,8 +470,8 @@ for (const backend of ['webgpu','webgl2']) {
     expect(difference(pair,await pixels())).toBeLessThan(2);
     await closing(page,.9);
     const point = page.locator('.sight');
-    const strokes = page.locator('.quill');
-    await expect(strokes).toBeVisible();
+    const digits = page.locator('.fresco-digits');
+    await expect(digits).toBeVisible();
     // Compare composited ink. Reading the live drawing buffer repeatedly
     // can switch Chrome's 2D rasterizer midway through the reverse pass.
     const marks = async () => sharp(await page.screenshot({clip:{
@@ -468,26 +486,23 @@ for (const backend of ['webgpu','webgl2']) {
       }})).stats();
       return channels[0].mean;
     };
+    // Isolate the underlying etching from the type printed over it.
+    const ascii = page.locator('.ascii-toggle');
+    await ascii.click();
+    await expect(digits).toBeHidden();
+    expect(difference(lift,await marks())).toBeGreaterThan(1);
     // The group survives as the surrounding wall becomes paper.
     expect(await paper(-450)).toBeGreaterThan(230);
     expect(await paper(450)).toBeGreaterThan(230);
     expect(await paper(-90)).toBeLessThan(225);
     expect(await paper(125)).toBeLessThan(225);
+    await ascii.click();
+    expect(difference(lift,await marks())).toBeLessThan(2);
     await closing(page,.952);
-    const arcs = await marks();
-    expect(difference(arcs,lift)).toBeGreaterThan(5);
-    const colors = await strokes.evaluate((el:HTMLCanvasElement) => {
-      const rgba = el.getContext('2d')!.getImageData(0,0,el.width,el.height).data;
-      let red=0, blue=0;
-      for(let i=0;i<rgba.length;i+=4) {
-        if (rgba[i+3]<20) continue;
-        if (rgba[i]>rgba[i+2] && i<rgba.length/2) red++;
-        if (rgba[i]<rgba[i+2] && i>rgba.length/2) blue++;
-      }
-      return {red,blue};
-    });
-    expect(Math.min(colors.red,colors.blue)).toBeGreaterThan(500);
+    const etching = await marks();
+    expect(difference(etching,lift)).toBeGreaterThan(5);
     await closing(page,.999);
+    await expect(digits).toBeHidden();
     const before = (await point.boundingBox())!;
     await expect(page.locator('#contact-title')).toBeInViewport();
     await expect(canvas).toBeHidden();
@@ -513,12 +528,16 @@ for (const backend of ['webgpu','webgl2']) {
     await closing(page,.999);
     expect(await point.boundingBox()).toEqual(before);
     await closing(page,.952);
-    expect(difference(arcs,await marks())).toBeLessThan(2);
+    expect(difference(etching,await marks())).toBeLessThan(2);
     await closing(page,.9);
     expect(difference(lift,await marks())).toBeLessThan(2);
     expect(difference(faces,await pixels())).toBeLessThan(2);
     await closing(page,.69);
     expect(difference(pair,await pixels())).toBeLessThan(3);
+    await closing(page,.58);
+    expect(difference(passage,await stair())).toBeLessThan(3);
+    await closing(page,.54);
+    expect(difference(banks,await listeners())).toBeLessThan(3);
     await closing(page,.44);
     expect(difference(steps,await pixels())).toBeLessThan(3);
     await closing(page,.165);
@@ -549,7 +568,7 @@ for (const [width, height] of [[1440,900], [390,844], [844,390]]) {
   });
 }
 
-test('the compact detail clears the caption and the blue stroke ends at the period', async ({page}) => {
+test('the compact detail clears the caption and the blue point lands at the period', async ({page}) => {
   test.slow();
   await page.setViewportSize({width:390,height:844});
   await page.goto('/#interlude');
@@ -568,7 +587,7 @@ test('the compact detail clears the caption and the blue stroke ends at the peri
     await closing(page,.053);
     expect((await threshold(page)).width).toBeGreaterThan(print.width);
     await closing(page,.9);
-    await expect(page.locator('.quill')).toBeVisible();
+    await expect(page.locator('.fresco-digits')).toBeVisible();
     await expect(page.locator('.sight')).toBeInViewport();
     await closing(page,1,.536);
     const dot = (await page.locator('.sight').boundingBox())!;
@@ -607,7 +626,7 @@ test('the shared camera survives rotation, native touch, contact focus and Back 
     expect(Math.hypot(point.x-dot.x,point.y-dot.y)).toBeLessThan(1);
   }
   await closing(page,.97);
-  await expect(page.locator('.quill')).toBeVisible();
+  await expect(page.locator('.fresco-digits')).toBeHidden();
   const shared = await canvas.elementHandle();
   await page.locator('.address').focus();
   await expect(page.locator('.address')).toBeInViewport();
@@ -616,13 +635,23 @@ test('the shared camera survives rotation, native touch, contact focus and Back 
   await expect(page.locator(selector)).toBeInViewport({timeout:15000});
   await expect(page.locator('[data-backend]')).toHaveCount(1);
   await expect(page.locator(selector)).toHaveCSS('clip-path','none');
-  await expect(page.locator('.quill')).toBeHidden();
+  await expect(page.locator('.fresco-digits')).toBeHidden();
   expect(await page.locator(selector).evaluate((el,original)=>el===original,shared)).toBe(true);
   await expect(page.locator('.sight')).toBeHidden();
   await page.locator('.contact-link').click();
   await expect(page.locator('.address')).toBeInViewport();
   await expect(page.locator('.seal')).toHaveCSS('opacity','1');
   await page.close();
+});
+
+test('the original stone patches still work without the generated steps', async ({page}) => {
+  await page.route('**/athens-steps*.webp',route=>route.abort());
+  await page.goto('/#interlude');
+  await expect(page.locator('#interlude')).toHaveClass(/travel/,{timeout:15000});
+  await closing(page,.58);
+  await expect(page.locator('.hall canvas')).toBeInViewport();
+  await closing(page,.9);
+  await expect(page.locator('.fresco-digits')).toBeVisible();
 });
 
 test('a missing fresco keeps the original perspective study and contact links', async ({page}) => {
@@ -670,4 +699,44 @@ test('a late hall module cannot move Contact after motion is disabled', async ({
   await page.waitForTimeout(350);
   await expect(page.locator('.travel, [data-backend]')).toHaveCount(0);
   await expect(page.locator('.address')).toBeInViewport();
+});
+
+test('the binary layer clears the entire capped buffer before Contact on wide screens', async ({page},info) => {
+  test.slow();
+  await page.setViewportSize({width:1910,height:953});
+  await page.goto('/#interlude');
+  await expect(page.locator('#interlude')).toHaveClass(/travel/,{timeout:15000});
+  const layer = page.locator('.fresco-digits');
+  await closing(page,.44);
+  await page.screenshot({path:info.outputPath('wide-hall.jpg'),quality:92});
+  for (const x of [0,1910-32]) {
+    const edge = await sharp(await page.screenshot({clip:{
+      x,y:400,width:32,height:180,
+    }})).stats();
+    expect(edge.channels[0].stdev).toBeGreaterThan(10);
+  }
+  const coverage = () => layer.evaluate((el:HTMLCanvasElement) => {
+    const {width,height} = el;
+    const pixels = el.getContext('2d')!.getImageData(0,0,width,height).data;
+    let total = 0, outer = 0;
+    for (let i=0;i<width*height;i++) {
+      if (!pixels[i*4+3]) continue;
+      total++;
+      if (i%width > width*.8 || i > width*height*.8) outer++;
+    }
+    return {total,outer};
+  });
+  await closing(page,.86);
+  await expect(layer).toBeVisible();
+  await expect.poll(async () => (await coverage()).outer).toBeGreaterThan(100);
+  const first = await coverage();
+  await closing(page,.9);
+  await closing(page,.94);
+  await closing(page,1,.23);
+  await expect(layer).toBeHidden();
+  expect((await coverage()).total).toBe(0);
+  await expect(page.locator('.sight')).toBeInViewport();
+  await closing(page,.86);
+  await expect(layer).toBeVisible();
+  await expect.poll(async () => Math.abs((await coverage()).outer-first.outer)).toBeLessThan(first.outer*.05);
 });
