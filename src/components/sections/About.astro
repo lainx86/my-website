@@ -2,15 +2,16 @@
 import { profile } from '../../profile';
 ---
 <section class="leaf page-width" id="about" data-folio="02" aria-labelledby="about-title">
+  <div class="study-stage">
   <div class="study">
     <figure>
       <div class="hands">
         <div class="print adam" data-print="adam">
-          <img src="/images/adam.webp" srcset="/images/adam-382.webp 382w, /images/adam.webp 670w" sizes="(max-width:900px) 43vw, 22vw" alt="Adam’s hand reaches towards the outstretched finger of the Creator." width="670" height="460" loading="lazy" />
+          <img src="/images/adam.webp" srcset="/images/adam-382.webp 382w, /images/adam.webp 670w" sizes="100vw" alt="Adam’s hand reaches towards the outstretched finger of the Creator." width="670" height="460" loading="lazy" />
           <canvas aria-hidden="true"></canvas>
         </div>
         <div class="print creator" data-print="creator" aria-hidden="true">
-          <img src="/images/creator.webp" srcset="/images/creator-418.webp 418w, /images/creator.webp 730w" sizes="(max-width:900px) 48vw, 24vw" alt="" width="730" height="460" loading="lazy" />
+          <img src="/images/creator.webp" srcset="/images/creator-418.webp 418w, /images/creator.webp 730w" sizes="100vw" alt="" width="730" height="460" loading="lazy" />
           <canvas></canvas>
         </div>
         <svg viewBox="0 0 700 580" aria-hidden="true" fill="none" stroke="currentColor">
@@ -39,6 +40,8 @@ import { profile } from '../../profile';
       {profile.bio.map(text => <p>{text}</p>)}
     </div>
   </div>
+  </div>
+  <i class="pivot" hidden aria-hidden="true"></i>
 </section>
 <style>
   .study { display: grid; grid-template-columns: 50% 41%; gap: 7%; align-items: center; }
@@ -62,5 +65,56 @@ import { profile } from '../../profile';
     .note:nth-of-type(2) { top: 2%; }
     .note:nth-of-type(3) { display: none; }
     .callouts path:last-child { display: none; }
+  }
+  #about.journey {
+    display: block; align-content: start; height: 350svh; padding: 0;
+    scroll-margin-top: calc(-1 * var(--head) - 91svh);
+  }
+  .journey .study-stage { position: sticky; top: var(--head); height: 0; z-index: 2; }
+  .journey .study {
+    min-height: calc(100svh - var(--head)); padding-block: 2svh;
+    justify-content: center; translate: 0 var(--reading);
+  }
+  .journey .hands { pointer-events: none; transform-origin: 47.8571% 46.8966%; overflow: visible; }
+  .journey .hands .print { opacity: var(--gesture); }
+  .journey .hands .ready img { opacity: var(--detail); }
+  .journey .hands :global(.letter-flight) { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .journey .hands :global(.letter-flight[hidden]) { display:none; }
+  .journey .hands .print canvas { opacity: calc(1 - var(--detail)); }
+  .journey .adam {
+    translate: calc(-1 * var(--spread)) 0;
+    mask-image: linear-gradient(to right, transparent, black 15%),
+      linear-gradient(to left, black var(--edge,100%), transparent calc(var(--edge,100%) + 18%));
+    mask-composite: intersect;
+  }
+  .journey .creator {
+    translate: var(--spread) 0;
+    mask-image: linear-gradient(to left, transparent, black 15%),
+      linear-gradient(to right, black var(--edge,100%), transparent calc(var(--edge,100%) + 18%));
+    mask-composite: intersect;
+  }
+  .journey :is(.study-copy, figcaption, .note, .hands svg) { opacity: var(--bio); }
+  .pivot {
+    position: fixed; top: 0; left: 0; width: 1em; height: 1em; z-index: 2;
+    border-radius: 50%; background: var(--blue); pointer-events: none; translate: -50% -50%;
+  }
+  .pivot::before, .pivot::after {
+    content: ''; position: absolute; inset: calc(-1 * var(--radius));
+    border: 1px solid var(--blue); border-radius: 50%; opacity: var(--rings);
+  }
+  .pivot::after { inset: calc(-3 * var(--radius)); }
+  @media (max-width: 900px) {
+    .journey .study { gap: 2.5svh; }
+    .journey figure { width: min(100%, 34svh); }
+    .journey .study-copy p { margin-bottom: .65em; }
+    .journey h2 { margin-bottom: .25em; }
+  }
+  @media (min-width: 690px) and (max-height: 560px) {
+    .journey .study { display: grid; grid-template-columns: 36% 58%; gap: 6%; }
+    .journey figure { width: 100%; }
+    .journey h2 { font-size: 2.4rem; }
+    .journey h2 em { display: inline; }
+    .journey .study-copy { font-size: 1rem; line-height: 1.3; max-width: none; }
+    .journey .fig-label { font-size: .85rem; }
   }
 </style>

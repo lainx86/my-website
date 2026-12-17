@@ -130,6 +130,10 @@ h2 em, h3 em { font-weight: 400; }
 }
 @media (prefers-reduced-motion:no-preference) {
   html { scroll-behavior: smooth; }
+  /* Jump directly to reading holds across the long desktop chapters. */
+  @media (min-width:1000px) and (min-height:680px) {
+    html.js:has(#projects) { scroll-behavior:auto !important; }
+  }
   /* ScrollTrigger can restore inline smooth behavior after refreshing. */
   html.lenis-smooth { scroll-behavior: auto !important; }
   @view-transition { navigation: auto; }
@@ -171,3 +175,8 @@ h2 em, h3 em { font-weight: 400; }
   aspect-ratio: 1;
   background: url("/favicon.svg?v=vermeer") center / contain no-repeat;
 }
+
+.opening { overflow-x: clip; }
+.opening:has(.journey) { overflow-anchor: none; }
+:is(.immersed,.in-hall) .folio, :is(.immersed,.in-hall) .folio span { color: var(--paper); text-shadow: 0 1px 3px var(--ink); }
+:is(.immersed,.in-hall) .folio i::before { background: var(--paper); }

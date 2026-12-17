@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home and About landmarks · The Compass Mark</title>
+<style>
+  body { max-width: 1520px; margin: 4vw auto; padding: 0 3vw; color: #252625; background: #faf9f4; font: 18px/1.45 Georgia, serif }
+  h1, h2 { font-weight: normal }
+  h2 { font: 16px monospace; margin: 3em 0 1em }
+  section { display: flex; gap: 1em; justify-content: center }
+  svg { display: block; width: calc(50% - .5em); height: auto; max-width: 100%; outline: 1px solid #ddd6c9 }
+  .portrait svg { max-width: 390px }
+  circle { fill: none; stroke: #c03c16; stroke-width: 2; filter: drop-shadow(0 0 1px white) }
+  .point { stroke: #163e97 }
+  @media(max-width: 760px) { section { flex-direction: column; align-items: center } svg { width: 100% } }
+</style>
+<h1>From the cup to the fingertips</h1>
+<p>Read each pair from Home to About. Vermilion circles mark the rim and fingertips. Blue circles mark the compass point and the center of the focus ring. The two frames show the original resting positions.</p>
+<h2>1440 × 900</h2>
+<section>
+  <svg viewBox="0 0 1440 900" role="img" aria-label="Desktop Home">
+    <image href="before-1440-home.jpg" width="1440" height="900"/>
+    <circle cx="818" cy="357" r="9"/><circle cx="770" cy="358" r="9"/><circle class="point" cx="992" cy="174" r="10"/>
+  </svg>
+  <svg viewBox="0 0 1440 900" role="img" aria-label="Desktop About">
+    <image href="before-1440-about.jpg" width="1440" height="900"/>
+    <circle cx="385" cy="441" r="5"/><circle cx="394" cy="431" r="5"/><circle class="point" cx="390" cy="434" r="16"/>
+  </svg>
+</section>
+<h2>390 × 844</h2>
+<section class="portrait">
+  <svg viewBox="0 0 390 844" role="img" aria-label="Portrait Home">
+    <image href="before-390-home.jpg" width="390" height="844"/>
+    <circle cx="106" cy="530" r="5"/><circle cx="81" cy="530" r="5"/><circle class="point" cx="195" cy="436" r="7"/>
+  </svg>
+  <svg viewBox="0 0 390 844" role="img" aria-label="Portrait About">
+    <image href="before-390-about.jpg" width="390" height="844"/>
+    <circle cx="178" cy="223" r="5"/><circle cx="198" cy="218" r="5"/><circle class="point" cx="188" cy="219" r="4"/>
+  </svg>
+</section>
+<h2>844 × 390</h2>
+<section>
+  <svg viewBox="0 0 844 390" role="img" aria-label="Landscape Home">
+    <image href="before-844-home.jpg" width="844" height="390"/>
+    <circle cx="506" cy="191" r="5"/><circle cx="485" cy="192" r="5"/><circle class="point" cx="581" cy="112" r="7"/>
+  </svg>
+  <svg viewBox="0 0 844 390" role="img" aria-label="Landscape About">
+    <image href="before-844-about.jpg" width="844" height="390"/>
+    <circle cx="391" cy="310" r="5"/><circle cx="430" cy="301" r="5"/><circle class="point" cx="410" cy="303" r="5"/>
+  </svg>
+</section>
+</html>

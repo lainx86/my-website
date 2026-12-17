@@ -4,39 +4,45 @@ import Laurel from '../ui/Laurel.astro';
 import { profile, fullName } from '../../profile';
 ---
 <section class="leaf page-width" id="contact" data-folio="08" aria-labelledby="contact-title">
-  <div class="closing">
-    <div class="seal" aria-hidden="true"><Laurel /><span class="portrait" aria-hidden="true"></span></div>
-    <h2 id="contact-title"><span>Let’s get </span><em>in touch<span class="stop">.<i class="ink-drop"></i></span></em></h2>
-    <p class="invitation">Write to me about a role, a collaboration, or a software problem you’re curious about.</p>
-    <div class="contact-actions">
-      <a class="address" href={`mailto:${profile.email}`}>{profile.email} <Arrow /></a>
-      <button type="button" class="copy micro" aria-live="polite">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true">
-          <rect x="5" y="5" width="9" height="10"/><path d="M3 11H1V1H10V3"/>
-        </svg>
-        <span>Copy email</span>
-      </button>
-    </div>
-    <div class="socials mono">{profile.links.map(item =>
-      <a href={item.url}>{item.name}</a>
-    )}
-      <a href="/resume/">Résumé</a>
-    </div>
-  </div>
-  <footer class="micro">
-    <span class="rule" aria-hidden="true"></span>
-    <span>© {new Date().getFullYear()} {fullName}</span>
-    <a href="/colophon/">Colophon</a>
-    <details>
-      <summary>Image credits</summary>
-      <div data-lenis-prevent>
-        <p><a href="https://www.metmuseum.org/art/collection/search/436105">The Death of Socrates</a>, Jacques Louis David, 1787. The Metropolitan Museum of Art, Open Access.</p>
-        <p><a href="https://commons.wikimedia.org/wiki/File:Creation_of_Adam_(Michelangelo)_Detail.jpg">The Creation of Adam</a>, Michelangelo, and <a href="https://commons.wikimedia.org/wiki/File:The_School_of_Athens_by_Raffaello_Sanzio_da_Urbino.jpg">The School of Athens</a>, Raphael. Details via Wikimedia Commons.</p>
-        <p><a href="https://commons.wikimedia.org/wiki/File:Meisje_met_de_parel.jpg">Girl with a Pearl Earring</a>, Johannes Vermeer, Mauritshuis. Detail via Wikimedia Commons.</p>
+  <div class="contact-page">
+    <div class="closing">
+      <div class="seal" aria-hidden="true"><Laurel /><span class="portrait" aria-hidden="true"></span></div>
+      <h2 id="contact-title"><span>Let’s get </span><em>in touch<span class="stop">.<i class="ink-drop"></i></span></em></h2>
+      <p class="invitation">Write to me about a role, a collaboration, or a software problem you’re curious about.</p>
+      <div class="contact-actions">
+        <a class="address" href={`mailto:${profile.email}`}>{profile.email} <Arrow /></a>
+        <button type="button" class="copy micro" aria-live="polite">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true">
+            <rect x="5" y="5" width="9" height="10"/><path d="M3 11H1V1H10V3"/>
+          </svg>
+          <span>Copy email</span>
+        </button>
       </div>
-    </details>
-    <a href="#home">Back to top <Arrow direction="up" /></a>
-  </footer>
+      <div class="socials mono">{profile.links.map(item =>
+        <a href={item.url}>{item.name}</a>
+      )}
+        <a href="/resume/">Résumé</a>
+      </div>
+    </div>
+    <footer class="micro">
+      <span class="rule" aria-hidden="true"></span>
+      <span>© {new Date().getFullYear()} {fullName}</span>
+      <a href="/colophon/">Colophon</a>
+      <details>
+        <summary>Image credits</summary>
+        <div data-lenis-prevent>
+          <p><a href="https://www.metmuseum.org/art/collection/search/436105">The Death of Socrates</a> (painting and details), Jacques Louis David, 1787. The Metropolitan Museum of Art, Open Access. The moving view reconstructs the surfaces behind the cup bearer.</p>
+          <p><a href="https://commons.wikimedia.org/wiki/File:Creation_of_Adam_(Michelangelo)_Detail.jpg">The Creation of Adam</a>, Michelangelo, and <a href="https://commons.wikimedia.org/wiki/File:The_School_of_Athens_by_Raffaello_Sanzio_da_Urbino.jpg">The School of Athens</a>, Raphael, via Wikimedia Commons. Wilfredor’s CC0 reproduction supplies the miniature and hall. The foreground figures uncover reconstructed areas of stone, tile and fabric.</p>
+          <p><a href="https://publicdomainreview.org/collection/the-celestial-atlas-of-andreas-cellarius-1660/">Harmonia Macrocosmica</a>, Andreas Cellarius, 1660. Copernican system, Glen McLaughlin collection, Stanford Libraries, via The Public Domain Review.</p>
+          <p><a href="https://www.metmuseum.org/art/collection/search/336228">Melencolia I</a>, Albrecht Dürer, 1514. The Metropolitan Museum of Art, public domain.</p>
+          <p><a href="https://commons.wikimedia.org/wiki/File:Meisje_met_de_parel.jpg">Girl with a Pearl Earring</a>, Johannes Vermeer, Mauritshuis. Detail via Wikimedia Commons.</p>
+          <p>Relay uses coastlines from <a href="https://www.naturalearthdata.com/">Natural Earth</a>. The street, manuscript, column, project diagrams and branches were drawn for this site.</p>
+        </div>
+      </details>
+      <a href="#home">Back to top <Arrow direction="up" /></a>
+    </footer>
+  </div>
+  <i class="sight" aria-hidden="true" hidden></i>
 </section>
 
 <script>
@@ -71,7 +77,8 @@ import { profile, fullName } from '../../profile';
   });
 </script>
 <style>
-  #contact { min-height: 100svh; padding: calc(var(--head) + 3svh) 0 max(140px, 16svh); }
+  #contact { display:block; padding:0; }
+  .contact-page { position:relative; display:grid; align-content:center; min-height:100svh; padding: calc(var(--head) + 3svh) 0 max(140px, 16svh); }
   .closing { text-align: center; }
   .seal { width: clamp(128px, 23svh, 246px); position: relative; margin: 0 auto 3.8svh; }
   .seal .portrait { position:absolute; inset: 19% auto auto 33%; width: 34%; }
@@ -97,11 +104,11 @@ import { profile, fullName } from '../../profile';
   footer > a {display:inline-flex; align-items:center; gap:10px; min-height:44px;}
   footer > a:last-child {margin-left:auto;}
   summary {cursor:pointer; line-height:44px;}
-  details div { max-height: 55svh; overflow: auto; position:absolute; left:min(20vw,340px); bottom:100%; padding: 24px; background: var(--paper); border:1px solid var(--line); width: min(420px,80vw); font: 1.1rem/1.42 var(--serif); }
+  details div { max-height: min(55svh, 100svh - var(--head) - 120px); overflow: auto; position:absolute; left:min(20vw,340px); bottom:100%; padding: 24px; background: var(--paper); border:1px solid var(--line); width: min(420px,80vw); font: 1.1rem/1.42 var(--serif); }
   details div p+p { margin-top:.5em; }
   details a {text-decoration: underline; text-underline-offset:.2em;}
   @media(max-width:760px) {
-    #contact {padding: calc(var(--head) + 4svh) 0 178px;}
+    .contact-page {padding: calc(var(--head) + 4svh) 0 178px;}
     .closing {text-align:left;}
     .seal {margin:0 0 32px -14px; width:126px;}
     .closing h2 {font-size: clamp(3.25rem,17vw,6rem);}
@@ -113,5 +120,45 @@ import { profile, fullName } from '../../profile';
     footer > span:nth-child(2) {width:100%;}
     details div { left:0; width:100%; }
     .socials {justify-content: flex-start;}
+  }
+
+  #contact.travel { --arrival:150svh; scroll-margin-top:calc(-1 * var(--arrival) - var(--head)); }
+  #contact.travel::after { display:block; content:""; height:var(--arrival); }
+  @media(max-width:999px), (max-height:679px) {
+    #contact.travel { --arrival:100svh; }
+  }
+  .travel .contact-page { position:sticky; top:0; }
+  #contact :global(.quill[hidden]) { display:none; }
+  .travel :global(.quill) {
+    position:fixed; left:0; top:var(--head); width:100%; height:calc(100svh - var(--head));
+    z-index:2; pointer-events:none;
+  }
+  .sight { width:9px; position:fixed; top:0; left:0; border-radius:50%; background:var(--blue); aspect-ratio:1; pointer-events:none; translate:-50% -50%; }
+  .travel h2 {
+    translate:0 var(--offset,0px);
+    width:fit-content;
+    margin-inline:auto;
+    clip-path:inset(-.16em var(--unwritten,100%) -.25em 0);
+  }
+  @media(max-width:760px) {
+    /* Reveal each line in reading order as the paper closes. */
+    .travel h2 { margin-inline:0; clip-path:none; }
+    .travel h2 > span, .travel h2 em {
+      display:block;
+      width:fit-content;
+      clip-path:inset(-.16em clamp(0%, 2 * var(--unwritten,100%) - 100%, 100%) -.25em 0);
+    }
+    .travel h2 em { clip-path:inset(-.16em min(100%, 2 * var(--unwritten,100%)) -.25em 0); }
+  }
+  .travel .ink-drop { visibility:var(--period,hidden); }
+  .travel .seal, .travel .invitation, .travel .contact-actions, .travel .socials, .travel footer { opacity:var(--return); }
+  .travel.waiting :is(.contact-actions,.socials,footer) { pointer-events:none; }
+  @media(min-width:761px) and (max-height:520px) {
+    .contact-page { padding:calc(var(--head) + 12px) 0 96px; }
+    .seal { width:88px; margin-bottom:8px; }
+    .closing h2 { font-size:clamp(3rem,14svh,4.5rem); }
+    .invitation { margin-top:12px; font-size:1rem; }
+    .contact-actions,.socials { margin-top:4px; }
+    .address { font-size:1.55rem; }
   }
 </style>

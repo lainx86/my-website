@@ -1,41 +1,127 @@
 ---
+import { Image } from 'astro:assets';
+import engraving from '../../assets/melencolia.jpg';
+import hall from '../../assets/school-of-athens.jpg';
 import { getCollection } from 'astro:content';
 import { publication } from '../../content-info';
 import Arrow from '../ui/Arrow.astro';
 const entries = (await getCollection('journal')).sort((a,b) => +b.data.published - +a.data.published).slice(0, 2);
 ---
 <section class="leaf page-width" data-folio="06" id="journal" aria-labelledby="journal-title">
-  <div class="journal-heading">
-    <h2 id="journal-title">Journal<span class="lapis">.</span></h2>
-    <p>Notes on software engineering</p>
-  </div>
-  <div class="marginalia">
-    <div class="print manicule" data-print="hand" aria-hidden="true">
-      <img src="/images/creator-418.webp" alt="" width="418" height="263" loading="lazy" />
-      <canvas></canvas>
+  <canvas class="ink-study" width="1" height="1" hidden aria-hidden="true"></canvas>
+  <div class="journal-stage">
+    <div class="journal-page">
+      <div class="journal-heading">
+        <Image class="engraving" src={engraving} width={1800} format="webp" quality={87} alt="" />
+        <div class="ink-detail" aria-hidden="true">
+          <i><Image src={engraving} width={512} format="webp" alt="" /></i>
+          <span>x*</span>
+        </div>
+        <h2 id="journal-title">Journal<span class="lapis">.</span><i class="baseline" aria-hidden="true"></i></h2>
+        <p>Notes on software engineering</p>
+      </div>
+      <div class="marginalia">
+        <div class="print manicule" data-print="hand" aria-hidden="true">
+          <img src="/images/creator-418.webp" alt="" width="418" height="263" loading="lazy" />
+          <canvas></canvas>
+        </div>
+        <i class="margin-axis"></i>
+        {entries.map(entry => {
+          const {date,minutes} = publication(entry);
+          return (
+            <a href={`/journal/${entry.id}/`} class="article-link">
+              <div class="article-title">
+                <span class="micro">{entry.data.category}</span>
+                <h3 style={`view-transition-name: title-${entry.id}`}>{entry === entries.at(-1) && entry.id === 'when-socrates-disappeared'
+                  ? entry.data.title.split(/(Socrates)/).map(word => word === 'Socrates' ? <span class="socrates">{word}</span> : word)
+                  : entry.data.title}</h3>
+              </div>
+              <div class="abstract">
+                <p>{entry.data.summary}</p>
+                <span class="micro">{date} &nbsp; / &nbsp; {minutes} min read</span>
+              </div>
+              <Arrow />
+            </a>
+          );
+        })}
+      </div>
+      {entries.some(e => e.data.sample) && <p class="sample">Sample writing</p>}
     </div>
-    <i class="margin-axis"></i>
-    {entries.map(entry => {
-      const {date,minutes} = publication(entry);
-      return (
-        <a href={`/journal/${entry.id}/`} class="article-link">
-          <div class="article-title">
-            <span class="micro">{entry.data.category}</span>
-            <h3 style={`view-transition-name: title-${entry.id}`}>{entry.data.title}</h3>
-          </div>
-          <div class="abstract">
-            <p>{entry.data.summary}</p>
-            <span class="micro">{date} &nbsp; / &nbsp; {minutes} min read</span>
-          </div>
-          <Arrow />
-        </a>
-      );
-    })}
+    <div class="miniature" aria-hidden="true">
+      <Image src={hall} width={900} format="webp" quality={87} alt="" />
+    </div>
   </div>
-  {entries.some(e => e.data.sample) && <p class="sample">Sample writing</p>}
+  <svg class="thread" aria-hidden="true" fill="none" stroke="var(--blue)">
+    <path />
+    <circle r="3.5" fill="var(--blue)" stroke="none"/>
+  </svg>
 </section>
 <style>
+  .ink-study, .ink-detail, .engraving, .miniature { display:none; }
+  .thread { display:none; }
+  @media(max-width:999px), (max-height:679px) {
+    #journal.tracing .journal-stage { position:relative; z-index:1; }
+  }
+  #journal.tracing .thread {
+    display:block; position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:3;
+  }
+  .miniature { overflow:hidden; pointer-events:none; }
+  .miniature img { width:100%; }
+  #journal.tracing .miniature {
+    position:fixed; display:block; translate:none; overflow:hidden; clip-path:none; z-index:2;
+  }
+  #journal.tracing .miniature img { position:absolute; max-width:none; }
+  #journal.tracing .miniature { mask-image:radial-gradient(ellipse closest-side,#000 55%,transparent); }
+  #journal.transferred .miniature { visibility:hidden; }
+  .baseline { display:inline-block; width:0; height:0; }
+  @media(min-width:1000px) and (min-height:680px) and (prefers-reduced-motion:no-preference) {
+    .ink-study:not([hidden]) {
+      display:block; position:fixed; inset:0; width:100%; height:100svh;
+      pointer-events:none; z-index:3;
+    }
+    .ink-study:not([hidden]) ~ .journal-stage .article-link { pointer-events:none; }
+    :global(.js) .engraving[hidden] { display:none; }
+    :global(.js) #journal { display:block; align-content:start; padding:0; min-height:200svh; scroll-margin-top:calc(-50svh - var(--head)); }
+    :global(.js) .journal-stage { position:sticky; top:0; height:0; z-index:1; }
+    :global(.js) .journal-page { position:relative; min-height:100svh; display:grid; align-content:center; padding:var(--head) 0 4svh; }
+    :global(.js) .journal-heading { position:relative; }
+    :global(.js) .engraving {
+      display:block; position:absolute; left:7.5%; top:50%; translate:-50% -50%;
+      width:round(down,min(11%,14svh),1px); pointer-events:none;
+      filter:grayscale(1); mix-blend-mode:multiply; z-index:2;
+    }
+    :global(.js) .miniature {
+      display:block; position:absolute; width:min(31%,48svh); top:31svh; left:16%;
+      translate:-50% var(--lift-print,0svh); pointer-events:none;
+      clip-path:inset(var(--close,0%) 0 var(--crop,100%) 0);
+    }
+    #journal.tracing .margin-axis::after { display:none; }
+    :global(.js) .margin-axis { transform-origin:top; background:var(--blue); }
+    :global(.js) .margin-axis::after { content:''; position:absolute; top:100%; width:1px; height:var(--tail,0); background:inherit; }
+    :global(.js) h3 { font-size:clamp(2.15rem,min(3.4vw,5.3svh),4rem); }
+    :global(.js) .article-link { padding-block:min(1.45em,3.3svh); }
+    :global(.js) .abstract { font-size:clamp(1.035rem,min(1.4vw,2.42svh),1.36rem); }
+  }
   .journal-heading { padding-left: 19%; display:flex; align-items:baseline; gap: 5%; margin-bottom: min(7svh, 80px); }
+  @media(max-width:999px), (max-height:679px), (prefers-reduced-motion:reduce) {
+    .journal-heading { position:relative; }
+    .ink-detail {
+      display:block; position:absolute; width:min(12%,96px); aspect-ratio:1;
+      left:1%; top:50%; translate:0 -50%; pointer-events:none; mix-blend-mode:multiply;
+    }
+    .ink-detail i { display:block; position:absolute; inset:0; overflow:hidden; border-radius:50%; }
+    .ink-detail img {
+      position:absolute; width:360%; max-width:none; height:auto; top:-201%; left:-158%;
+    }
+    .ink-detail::after {
+      content:''; position:absolute; left:44.7%; top:74.4%; translate:-50% -50%;
+      background:var(--blue); width:5px; height:5px; border:1px solid var(--paper); border-radius:50%;
+    }
+    .ink-detail span {
+      position:absolute; right:-6%; bottom:-2%; color:var(--blue); padding:1px 4px;
+      background:var(--paper); font:16px/1 var(--mono);
+    }
+  }
   .journal-heading p { color:var(--graphite); font-style: italic; font-size:1.32em; }
   .marginalia { position: relative; padding-left: 19%; }
   .manicule { position: absolute; width: 13%; left: 1%; top: 25%; translate: 0 -30%; pointer-events: none; }
@@ -52,14 +138,15 @@ const entries = (await getCollection('journal')).sort((a,b) => +b.data.published
   .sample { margin: 2em 0 0 19%; }
   @media (max-width:900px) {
     .journal-heading { padding-left: 0; display:block; margin-bottom: 34px; }
-    .journal-heading p { margin-top: .38em; }
+    .journal-heading p { margin-top: .38em; padding-right:min(26%,100px); }
     .marginalia { padding-left: 0; }
     .margin-axis { display:none; }
     .article-link { grid-template-columns: 1fr auto; gap: 16px; align-items: start; padding: 1.5em 0; }
     h3 { font-size: clamp(2rem,7.75vw,3rem); }
     .abstract { grid-row: 2; grid-column: 1/-1; }
     .article-link :global(.arrow) { margin-top: .3em; }
-    .manicule { width: 21%; max-width: 96px; top: -105px; right: 0; left: auto; }
+    .manicule { display:none; }
+    .ink-detail { left:auto; right:1%; width:min(22%,84px); }
     .sample { margin-left: 0; }
     .journal-heading p { font-size:1.12em; }
   }

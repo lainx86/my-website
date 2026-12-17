@@ -1,0 +1,150 @@
+{
+  "browser": "160.0.8195.19",
+  "views": [
+    {
+      "width": 1440,
+      "height": 900,
+      "load": 107,
+      "fcp": 352,
+      "ready": 635,
+      "initialJS": 171780,
+      "wheel": [
+        [
+          16,
+          40
+        ],
+        [
+          651,
+          250
+        ]
+      ],
+      "home": {
+        "median": 83.4,
+        "p95": 433.4,
+        "layouts": 17
+      },
+      "hall": {
+        "median": 16.7,
+        "p95": 116.7,
+        "layouts": 5
+      },
+      "contact": {
+        "median": 16.7,
+        "p95": 16.7,
+        "layouts": 74
+      },
+      "travel": 29250,
+      "resources": {
+        "decodedJS": 1018510,
+        "images": 6363572
+      },
+      "roundTrips": [
+        {
+          "Texture": 7,
+          "Buffer": 23,
+          "Program": 5
+        },
+        {
+          "Texture": 7,
+          "Buffer": 23,
+          "Program": 5
+        }
+      ],
+      "released": {
+        "Texture": 0,
+        "Buffer": 0,
+        "Program": 0
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "load": 90,
+      "fcp": 56,
+      "ready": 444,
+      "initialJS": 171780,
+      "home": {
+        "median": 16.7,
+        "p95": 16.7,
+        "layouts": 13
+      },
+      "hall": {
+        "median": 16.7,
+        "p95": 16.8,
+        "layouts": 3
+      },
+      "contact": {
+        "median": 16.7,
+        "p95": 16.8,
+        "layouts": 74
+      },
+      "travel": 17895,
+      "resources": {
+        "decodedJS": 1018510,
+        "images": 3950326
+      },
+      "roundTrips": [
+        {
+          "Texture": 7,
+          "Buffer": 23,
+          "Program": 5
+        },
+        {
+          "Texture": 7,
+          "Buffer": 23,
+          "Program": 5
+        }
+      ],
+      "released": {
+        "Texture": 0,
+        "Buffer": 0,
+        "Program": 0
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "load": 69,
+      "fcp": 84,
+      "ready": 432,
+      "initialJS": 171780,
+      "home": {
+        "median": 16.7,
+        "p95": 16.7,
+        "layouts": 13
+      },
+      "hall": {
+        "median": 16.7,
+        "p95": 16.8,
+        "layouts": 3
+      },
+      "contact": {
+        "median": 16.7,
+        "p95": 16.8,
+        "layouts": 74
+      },
+      "travel": 11463,
+      "resources": {
+        "decodedJS": 1018510,
+        "images": 3981446
+      },
+      "roundTrips": [
+        {
+          "Texture": 7,
+          "Buffer": 23,
+          "Program": 5
+        },
+        {
+          "Texture": 7,
+          "Buffer": 23,
+          "Program": 5
+        }
+      ],
+      "released": {
+        "Texture": 0,
+        "Buffer": 0,
+        "Program": 0
+      }
+    }
+  ]
+}

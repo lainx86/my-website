@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import atlas from '../../assets/cellarius.jpg';
+interface Props { id: string }
+const { id } = Astro.props;
+---
+{id === 'relay' && (
+  <Image class="relay-atlas" src={atlas} width={740} alt="" format="webp" quality={86} />
+  <svg class="study" aria-hidden="true" viewBox="0 0 1440 1080" fill="none">
+    <g transform="translate(720 540) scale(.95)">
+      <path class="route" d="M-551 78 A624 167 0 0 0 506 97.7" transform="rotate(-25)" stroke="#ff9e56" stroke-width="13" pathLength="1"/>
+      <circle class="destination" cx="506" cy="97.7" transform="rotate(-25)" r="38" fill="#fff3cf" stroke="#ff9e56" stroke-width="10"/>
+      <circle class="packet" r="19" fill="#fff3cf" stroke="#b5511b" stroke-width="7"/>
+    </g>
+    <path class="leader" d="M1195 421H1320V894H1240" stroke="#ffbb78" stroke-width="4" pathLength="1"/>
+  </svg>
+)}
+{(id === 'relay' || id === 'strata') && (
+  <svg class="study record" aria-hidden="true" viewBox="0 0 1440 1080">
+    {id === 'relay' && <g class="table">
+      <rect x="180" y="835" width="1080" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/>
+      <path d="M570 835V953 M932 835V953" stroke="var(--line)" stroke-width="3"/>
+      <text x="224" y="909">2 attempts</text>
+      <text x="618" y="909">1 request</text>
+      <text x="985" y="909" fill="var(--blue)">accepted</text>
+    </g>}
+    {id === 'strata' && (
+      <g class="schema">
+        <rect x="180" y="682" width="1080" height="271" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/>
+        <path d="M180 817H1260 M480 682V953 M700 682V953 M974 682V953" stroke="var(--line)" stroke-width="3"/>
+        <rect class="removed" x="975" y="683" width="284" height="133" fill="#b7371b"/>
+        <text x="224" y="763">Before</text>
+        <text x="224" y="898">After</text>
+        <text x="544" y="763">id</text>
+        <text x="544" y="898">id</text>
+        <text x="758" y="763">event</text>
+        <text x="758" y="898">event</text>
+        <text x="1025" y="763" fill="white">status</text>
+        <g class="deleted">
+          <rect x="975" y="818" width="284" height="134" fill="#b7371b"/>
+          <text x="1025" y="898" fill="white">status</text>
+        </g>
+        <path class="registration" d="M1091 850L1143 920M1091 920L1143 850" stroke="var(--blue)" stroke-width="8"/>
+        <rect class="cell" x="974" y="817" width="286" height="136" fill="none" stroke="var(--blue)" stroke-width="4"/>
+      </g>
+    )}
+  </svg>
+)}
+<style>
+  .relay-atlas {
+    display:none; position:absolute; top:50%; left:50%; translate:-50% -50%; width:65.5%;
+    pointer-events:none; clip-path:circle(39.4%);
+  }
+  .study { display:none; pointer-events:none; position:absolute; inset:0; width:100%; height:100%; font:42px var(--mono); fill:var(--ink); }
+  .route, .leader { fill:none; stroke-dasharray:1; }
+  @media (min-width:1000px) and (min-height:680px) and (prefers-reduced-motion:no-preference) {
+    :global(.js .multiple .active) :is(.study,.relay-atlas) { display:block; }
+  }
+</style>

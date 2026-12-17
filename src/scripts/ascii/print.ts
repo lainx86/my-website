@@ -35,32 +35,37 @@ async function prepare(element: HTMLElement) {
   const mode = element.dataset.print!;
   const hero = mode === 'hero';
   const tableau = !!element.closest('.tableau');
+  const closing = element.closest('#interlude');
+  const about = element.closest<HTMLElement>('#about');
+  const stage = () => about?.classList.contains('journey') || mode === 'hand' ? still : trigger.progress;
+  const instrument = element.closest<HTMLElement>('.instrument');
   const fadeTarget = tableau ? element.parentElement! : element;
   const still = tableau ? 0 : .53;
   const trigger = ScrollTrigger.create({
     trigger: tableau ? '#home' : mode === 'column' ? '#skills' : element.parentElement!,
     start: tableau ? 'top top' : 'top bottom',
-    end: tableau ? '70% top' : 'bottom top',
+    end: tableau ? () => '+=' + innerHeight * .7 : 'bottom top',
   });
   const layer = element.parentElement!.classList;
   const level = layer.contains('capital') ? 0 : layer.contains('foot') ? 2 : 1;
   const lens = hero ? loupe(ctx, element) : null;
   let draw: ReturnType<typeof renderer>;
   let visible = false, frame = 0, last = 0, time = 0;
-  let progress = trigger.progress;
+  let progress = stage();
   let opening = tableau && document.documentElement.classList.contains('calibrating') ? 1 : 0;
 
   function render(now: number) {
     frame = requestAnimationFrame(render);
     const dt = Math.min(80, now - last);
-    const delta = trigger.progress - progress;
+    const delta = stage() - progress;
     if (Math.abs(delta) < .0001 && !opening && !lens?.active() && dt < 48) return;
     time += dt / 1000;
     last = now;
     progress += delta * (1 - Math.exp(-dt / 78));
     opening = Math.max(0, opening - dt / 1250);
     // A fully faded plate can still intersect the viewport.
-    if (fadeTarget.style.opacity === '0') return;
+    if (closing?.classList.contains('travel')) return;
+    if (fadeTarget.style.opacity === '0' || instrument?.style.getPropertyValue('--cutouts') === '0') return;
     const scan = mode === 'column' ? 3 * (.595 - progress) / .19 - level : 0;
     draw(progress, time, opening, scan);
     lens?.draw();
@@ -74,20 +79,22 @@ async function prepare(element: HTMLElement) {
       draw(still, 0);
     } else if (visible && !document.hidden) {
       last = performance.now();
-      progress = trigger.progress;
+      progress = stage();
+      // Refresh the paused frame once, even if the painting now covers it.
+      if (tableau) draw(progress, time, opening);
       frame = requestAnimationFrame(render);
     }
   }
   function resize(force = false) {
     const width = element.clientWidth;
-    if (!width || !source.complete) return;
+    if (!width || !element.clientHeight || !source.complete) return;
     const dpr = Math.min(devicePixelRatio, width < 440 ? 1.25 : 1.5, 1440 / width);
     const pixels = Math.round(width * dpr);
     if (!force && pixels === canvas.width && element.classList.contains('ready')) return;
     canvas.width = pixels;
     canvas.height = Math.round(element.clientHeight * dpr);
     draw = renderer(source, ctx!, mode, dpr * (mode === 'column' || mode === 'hand' ? 3.8 : width < 440 ? 4.4 : 5.6));
-    if (moving()) draw(trigger.progress, time, opening);
+    if (moving()) draw(stage(), time, opening);
     else draw(still, 0);
     element.classList.add('ready');
   }

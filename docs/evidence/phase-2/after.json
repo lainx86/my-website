@@ -1,0 +1,169 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "metrics": [
+      142,
+      76,
+      "js lenis",
+      "webgl2",
+      [
+        [
+          "Page.astro_astro_type_script_index_0_lang.5zemhZ1X.js",
+          85
+        ],
+        [
+          "index.astro_astro_type_script_index_0_lang.B5M0lQm3.js",
+          133131
+        ],
+        [
+          "scroll.DjIRHMDO.js",
+          22711
+        ],
+        [
+          "david.BFreVTeS.js",
+          813649
+        ]
+      ]
+    ],
+    "cup": [
+      818,
+      357
+    ],
+    "hand": [
+      770,
+      358
+    ],
+    "dot": [
+      992,
+      174
+    ],
+    "wheel": [
+      [
+        22,
+        40
+      ],
+      [
+        649,
+        250
+      ],
+      20
+    ],
+    "adam": [
+      385,
+      441
+    ],
+    "creator": [
+      394,
+      431
+    ],
+    "focus": [
+      390,
+      434
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "metrics": [
+      71,
+      88,
+      "js",
+      "webgl2",
+      [
+        [
+          "Page.astro_astro_type_script_index_0_lang.5zemhZ1X.js",
+          85
+        ],
+        [
+          "index.astro_astro_type_script_index_0_lang.B5M0lQm3.js",
+          133131
+        ],
+        [
+          "scroll.DjIRHMDO.js",
+          22711
+        ],
+        [
+          "david.BFreVTeS.js",
+          813649
+        ]
+      ]
+    ],
+    "cup": [
+      106,
+      530
+    ],
+    "hand": [
+      81,
+      530
+    ],
+    "dot": [
+      195,
+      436
+    ],
+    "adam": [
+      178,
+      223
+    ],
+    "creator": [
+      198,
+      218
+    ],
+    "focus": [
+      188,
+      219
+    ]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "metrics": [
+      84,
+      52,
+      "js",
+      "webgl2",
+      [
+        [
+          "Page.astro_astro_type_script_index_0_lang.5zemhZ1X.js",
+          85
+        ],
+        [
+          "index.astro_astro_type_script_index_0_lang.B5M0lQm3.js",
+          133131
+        ],
+        [
+          "scroll.DjIRHMDO.js",
+          22711
+        ],
+        [
+          "david.BFreVTeS.js",
+          813649
+        ]
+      ]
+    ],
+    "cup": [
+      506,
+      191
+    ],
+    "hand": [
+      485,
+      192
+    ],
+    "dot": [
+      581,
+      112
+    ],
+    "adam": [
+      391,
+      310
+    ],
+    "creator": [
+      430,
+      301
+    ],
+    "focus": [
+      410,
+      303
+    ]
+  }
+]

@@ -1,10 +1,15 @@
 ---
+import { getImage } from 'astro:assets';
+import source from '../../assets/school-of-athens.jpg';
 import { getCollection } from 'astro:content';
 import { fullName } from '../../profile';
+const [hall, compact] = await Promise.all([3840,2560].map(width =>
+  getImage({src:source, width, format:'webp', quality:84})));
 const works = (await getCollection('work')).sort((a,b) => a.data.order - b.data.order);
 const legend = [fullName,...works.slice(0, 3).map(p => p.data.title)].join('  /  ');
 ---
 <section id="interlude" class="leaf page-width" aria-label="A study in perspective" data-folio="07">
+  <div class="hall" data-hall={hall.src} data-compact={compact.src} aria-hidden="true"></div>
   <figure>
     <div class="measure-stage">
       <svg class="geometry" viewBox="0 0 1000 675" aria-hidden="true" fill="none" stroke="currentColor">
@@ -67,5 +72,33 @@ const legend = [fullName,...works.slice(0, 3).map(p => p.data.title)].join('  / 
     .measure-stage { width: min(104%, 96svh); left: -2%; }
     .orbit-text { font-size: 24px; letter-spacing: 2px; }
     figcaption { text-wrap: balance; }
+  }
+
+  .hall { display:none; }
+  #interlude.awaiting-scan figure { visibility:hidden; }
+  #interlude.travel { display:block; align-content:start; width:100%; height:600svh; padding:0; overflow:visible; scroll-margin-top:calc(-120svh - var(--head)); }
+  .travel .hall { display:block; position:sticky; top:0; height:0; pointer-events:none; }
+  #interlude.travel.illustrating { opacity:1 !important; }
+  .illustrating .hall { position:fixed; inset:0 0 auto; }
+  .hall :global(canvas) { width:100%; height:calc(100svh - var(--head)); position:absolute; top:var(--head); }
+  .travel .hall.spent { visibility:hidden; }
+
+  .travel figure { position:sticky; top:0; height:0; }
+  .travel .measure-stage { position:absolute; left:0; width:min(88%,96svh); visibility:hidden; }
+  .travel figcaption {
+    position:absolute; width:100%; padding:0 var(--gutter); font-size:clamp(1.25rem,3.5svh,2.5rem);
+    /* Keep the caption below the Socrates detail on short screens. */
+    --view:calc(100svh - var(--head));
+    top:max(64svh,calc(var(--head) + .35 * var(--view) + min(23vw,.325 * var(--view)) + 12px));
+  }
+  @media(min-width:1000px) and (min-height:680px) {
+    .travel figcaption { top:42svh; left:55%; width:42%; padding:0 3vw; text-wrap:balance; }
+  }
+  @media(max-aspect-ratio:3/4) {
+    .travel .hall.full ~ figure figcaption { top:calc(50svh + var(--head)/2 + 35vw + 2svh); }
+  }
+  @media(max-height:500px) {
+    .travel figcaption { font-size:1.15rem; top:71svh; }
+    .travel .fig-label { margin:0 0 .5em; }
   }
 </style>

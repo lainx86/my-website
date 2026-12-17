@@ -1,0 +1,162 @@
+{
+  "browser": "160.0.8195.19",
+  "views": [
+    {
+      "width": 1440,
+      "height": 900,
+      "load": 99,
+      "fcp": 344,
+      "ready": 647,
+      "initialJS": 172452,
+      "wheel": [
+        [
+          16,
+          38
+        ],
+        [
+          661,
+          250
+        ]
+      ],
+      "home": {
+        "median": 83.4,
+        "p95": 516.6,
+        "layouts": 17,
+        "buffer": [
+          1440,
+          801
+        ]
+      },
+      "hall": {
+        "median": 16.7,
+        "p95": 100,
+        "layouts": 6
+      },
+      "contact": {
+        "median": 16.7,
+        "p95": 16.8,
+        "layouts": 48
+      },
+      "travel": 29250,
+      "resources": {
+        "decodedJS": 1019182,
+        "images": 6363014
+      },
+      "roundTrips": [
+        {
+          "Texture": 7,
+          "Buffer": 23,
+          "Program": 5
+        },
+        {
+          "Texture": 7,
+          "Buffer": 23,
+          "Program": 5
+        }
+      ],
+      "released": {
+        "Texture": 0,
+        "Buffer": 0,
+        "Program": 0
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "load": 88,
+      "fcp": 108,
+      "ready": 434,
+      "initialJS": 172452,
+      "home": {
+        "median": 16.7,
+        "p95": 16.7,
+        "layouts": 13,
+        "buffer": [
+          390,
+          772
+        ]
+      },
+      "hall": {
+        "median": 16.7,
+        "p95": 16.8,
+        "layouts": 4
+      },
+      "contact": {
+        "median": 16.7,
+        "p95": 16.7,
+        "layouts": 48
+      },
+      "travel": 17473,
+      "resources": {
+        "decodedJS": 1019182,
+        "images": 2445416
+      },
+      "roundTrips": [
+        {
+          "Texture": 7,
+          "Buffer": 23,
+          "Program": 5
+        },
+        {
+          "Texture": 7,
+          "Buffer": 23,
+          "Program": 5
+        }
+      ],
+      "released": {
+        "Texture": 0,
+        "Buffer": 0,
+        "Program": 0
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "load": 66,
+      "fcp": 44,
+      "ready": 425,
+      "initialJS": 172452,
+      "home": {
+        "median": 16.7,
+        "p95": 16.8,
+        "layouts": 13,
+        "buffer": [
+          844,
+          310
+        ]
+      },
+      "hall": {
+        "median": 16.7,
+        "p95": 16.7,
+        "layouts": 4
+      },
+      "contact": {
+        "median": 16.7,
+        "p95": 16.7,
+        "layouts": 48
+      },
+      "travel": 11268,
+      "resources": {
+        "decodedJS": 1019182,
+        "images": 2476536
+      },
+      "roundTrips": [
+        {
+          "Texture": 7,
+          "Buffer": 23,
+          "Program": 5
+        },
+        {
+          "Texture": 7,
+          "Buffer": 23,
+          "Program": 5
+        }
+      ],
+      "released": {
+        "Texture": 0,
+        "Buffer": 0,
+        "Program": 0
+      }
+    }
+  ]
+}

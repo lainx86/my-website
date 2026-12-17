@@ -1,17 +1,24 @@
 ---
 import { getCollection } from 'astro:content';
+import ProjectStudy from '../ui/ProjectStudy.astro';
 import Cover from '../ui/Cover.astro';
+import { flutes } from '../../scripts/motion/flutes';
 import Arrow from '../ui/Arrow.astro';
 const projects = (await getCollection('work')).sort((a,b) => a.data.order - b.data.order).slice(0, 3);
 ---
-<section id="projects" class:list={['archive page-width', { multiple: projects.length > 1 }]} data-folio="04" aria-labelledby="projects-title">
+<section id="projects" style={`--travel:${projects.length * 250}svh`} class:list={['archive', { multiple: projects.length > 1 }]} data-folio="04" aria-labelledby="projects-title">
   <span id="work" aria-hidden="true"></span>
-  <div class="workroom">
+  <svg class="press-guides" aria-hidden="true" fill="none" stroke="var(--blue)">
+    <circle class="index" stroke-width="2" />
+    <path class="flutes" stroke="var(--graphite)" stroke-width=".85" />
+    <line class="spine" stroke-dasharray="5 5" />
+  </svg>
+  <div class="workroom page-width">
     <div class="work-display">
       <h2 id="projects-title">Selected <em>projects.</em></h2>
       <div class="catalog">
         {projects.map((project, i) => (
-          <a href={`/work/${project.id}/`} class:list={['project', { active: i === 0 }]}>
+          <a href={`/work/${project.id}/`} data-study={project.id} class:list={['project', { active: i === 0 }]}>
             <div class="project-name">
               <span class="project-index micro" aria-hidden="true">{['I','II','III'][i]}</span>
               <h3>{project.data.title}</h3>
@@ -19,9 +26,23 @@ const projects = (await getCollection('work')).sort((a,b) => a.data.order - b.da
               <Arrow />
             </div>
             <div class="project-plate">
-              <Cover project={project}><canvas aria-hidden="true"></canvas></Cover>
-              <p class="plate-info micro"><span>{project.data.category}</span><span>{project.data.year}</span></p>
-              <p class="plate-details micro">{project.data.role}<br/>{project.data.tools}</p>
+              <div class="plate-slot">
+                <div class="plate-frame">
+                  <Cover project={project}>
+                    <ProjectStudy id={project.id} />
+                    <canvas aria-hidden="true"></canvas>
+                  </Cover>
+                  <svg class="edge-ticks" aria-hidden="true" viewBox="0 0 480 8" preserveAspectRatio="none">
+                    <path stroke="var(--blue)" vector-effect="non-scaling-stroke" d={flutes.map(x => 'M'+x+' 0v5').join('')} />
+                  </svg>
+                  <i class="register" aria-hidden="true"></i>
+                </div>
+              </div>
+              <div class="plate-caption">
+                <p class="summary">{project.data.summary}</p>
+                <p class="plate-info micro"><span>{project.data.category}</span><span>{project.data.year}</span></p>
+                <p class="plate-details micro">{project.data.role}<br/>{project.data.tools}</p>
+              </div>
             </div>
           </a>
         ))}
@@ -30,9 +51,21 @@ const projects = (await getCollection('work')).sort((a,b) => a.data.order - b.da
   </div>
 </section>
 <style>
-  .archive { position: relative; scroll-margin-top: calc(-1 * var(--head)); }
+  .archive { position: relative; overflow-x:clip; scroll-margin-top: calc(-1 * var(--head)); }
   /* Keep existing links to the former Work section valid. */
   #work { position:absolute; top:0; scroll-margin-top:inherit; }
+  .press-guides, .edge-ticks, .register { display:none; }
+  .archive:not(:has(.project)) .workroom { display:none; }
+  .plate-slot, .plate-frame { position:relative; }
+  .plate-frame { transform-origin:0 50%; }
+  .plate-frame :global(.cover[data-missing]) {
+    display:grid; place-items:center; background:var(--parchment);
+  }
+  .plate-frame :global(.cover[data-missing])::before {
+    content:attr(data-missing); font:italic clamp(1.7rem,3vw,3rem)/1.1 var(--serif);
+    padding:10%; text-align:center;
+  }
+  .plate-frame :global(.cover[data-missing] > *) { display:none !important; }
   .workroom { min-height: 100svh; display: grid; align-content: center; padding: var(--section-space) 0; }
   .work-display { position: relative; }
   h2 { margin-bottom: .8em; }
@@ -44,13 +77,31 @@ const projects = (await getCollection('work')).sort((a,b) => a.data.order - b.da
   .project-name :global(.arrow) { margin-left: auto; width: .95em; color: var(--blue); }
   h3 { font-size: clamp(2rem, 2.8vw, 3.25rem); }
   .project:is(:hover,:focus-visible) h3 { color: var(--blue); }
+  .summary { margin-top:.8em; max-width:32em; line-height:1.32; }
   .plate-info { display:flex; justify-content: space-between; gap: 1em; margin-block: 1.25em .5em; }
   .plate-details { color: var(--graphite); }
   canvas { display:none; position: absolute; inset: 0; width: 100%; height: 100%; }
   :global(body:has(.ascii-toggle[aria-pressed="true"])) canvas { visibility:hidden; }
   @media(prefers-reduced-motion:reduce) { canvas { visibility:hidden; } }
   @media (min-width: 1000px) and (min-height: 680px) and (prefers-reduced-motion:no-preference) {
-    :global(.js) .archive.multiple { height: 200svh; }
+    .press-guides.engaged { display:block; position:fixed; inset:0; width:100%; height:100svh; z-index:3; pointer-events:none; }
+    :global(.js) .workroom { position:relative; z-index:2; }
+    :global(.js) .plate-caption { clip-path:inset(0 0 var(--trim,0%)); }
+    :global(.js) .edge-ticks { display:block; position:absolute; top:100%; width:100%; height:8px; }
+    :global(.js) .plate-frame { background:var(--paper); outline:1px solid var(--line); }
+    :global(.js) .plate-frame::before, :global(.js) .plate-frame::after {
+      content:''; position:absolute; left:50%; width:1px; height:10px; background:var(--blue); z-index:1;
+    }
+    :global(.js) .plate-frame::before { bottom:100%; }
+    :global(.js) .plate-frame::after { top:100%; }
+    :global(.js) .register {
+      display:block; position:absolute; left:0; top:50%; translate:-50% -50%;
+      width:9px; height:9px; border-radius:50%; background:var(--blue); outline:2px solid var(--paper);
+    }
+    :global(.js) .register::before {
+      content:''; position:absolute; top:4px; right:100%; width:14px; height:1px; background:var(--blue);
+    }
+    :global(.js) .archive.multiple { height:var(--travel); }
     :global(.js) .multiple .workroom { position: sticky; top: 0; }
     :global(.js) .workroom { padding: var(--head) 0 4svh; }
     :global(.js) .work-display { padding-left: 2%; }
@@ -67,9 +118,11 @@ const projects = (await getCollection('work')).sort((a,b) => a.data.order - b.da
     :global(.js) .active .project-name :global(.arrow) { opacity: 1; }
     :global(.js) .project:last-child { border-bottom: 1px solid var(--line); }
     :global(.js) .project-plate {
-      position: absolute; width: min(52%, 76svh); right: 2%; top: 50%; transform: translateY(-50%);
+      position: absolute; width: min(52%, 69svh); right: 2%; top: 50%; transform: translateY(-50%);
       visibility: hidden; pointer-events:none;
     }
+    :global(.js) .summary { font-size:clamp(1.05rem,min(1.5vw,2.48svh),1.4rem); }
+    :global(.js) .plate-info { margin-top:.85em; }
     :global(.js) .active .project-plate { visibility:visible; pointer-events:auto; }
   }
   @media(max-width: 999px) {

@@ -1,5 +1,5 @@
 ---
-import { skills } from '../../profile';
+import { profile, skills } from '../../profile';
 const layers = [
   { layer: 'capital', height:190 },
   { layer: 'shaft', height:588 },
@@ -10,7 +10,7 @@ const layers = [
   <div class="skill-stage">
     <div class="blueprint">
       <div class="skills-title">
-        <p class="section-mark">Skills</p>
+        <p class="section-mark">Skills{profile.draft && ' · Draft'}</p>
         <h2 id="skills-title">Technical <em>expertise.</em></h2>
       </div>
       <i class="axis" aria-hidden="true"></i>
@@ -49,9 +49,9 @@ const layers = [
   .axis:before, .axis:after { content:''; position:absolute; background: var(--blue); left: -7px; width: 15px; height: 1px; }
   .axis:after { bottom: 0; }
   .caliper { display: none; }
-  @media(min-width:901px) and (min-height:640px) and (prefers-reduced-motion:no-preference) {
-    :global(.js) #skills { display:block; align-content:start; min-height:148svh; padding:0; }
-    :global(.js) .skill-stage { position:sticky; top:0; min-height:100svh; display:grid; align-content:center; padding-top:3svh; }
+  @media(min-width:1000px) and (min-height:680px) and (prefers-reduced-motion:no-preference) {
+    :global(.js) #skills { display:block; align-content:start; min-height:350svh; padding:0; scroll-margin-top:calc(-140svh - var(--head)); }
+    :global(.js) .skill-stage { position:sticky; top:0; min-height:100svh; display:grid; align-content:center; padding-top:7svh; }
     :global(.js) .caliper { display: block; position: absolute; width: calc(var(--width) * 1.28); top: 50%; left: 50%; translate: -50% -50%; pointer-events: none; z-index: 1; }
   }
   .discipline { position: relative; }
@@ -74,7 +74,7 @@ const layers = [
   .blueprint:has(.annotation:hover) .discipline:not(:hover) .print { opacity: .72; }
   .discipline:hover h3 { color: var(--blue); }
   .fig-label { position:absolute; left:2%; bottom: .5em; }
-  @media(max-width: 900px), (max-height: 639px) {
+  @media(max-width: 999px), (max-height: 679px) {
     .blueprint { width: min(100%, 600px); margin: auto; padding: 0; }
     .skills-title { position: static; margin-bottom: 2.25em; }
     h2 em { display: inline; }

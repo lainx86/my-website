@@ -21,7 +21,7 @@ for (const section of args) {
     await page.setViewportSize({width:1200, height:630});
     await page.addStyleTag({content: `
       .masthead, .hero-intro, .scroll-hint, .folio, figcaption { display:none !important }
-      .hero { padding:0 !important; }
+      .hero-stage { padding:0 !important; }
       .hero-body { height:630px; padding:0 !important; }
       .hero h1 { font-size:152px !important; margin-bottom:0 !important; }
       .hero .plate { width:584px !important; }
@@ -33,8 +33,10 @@ for (const section of args) {
   }
   if (section !== 'home' && section !== 'full') {
     const [name,offset] = section.split('+');
-    const y = await page.locator('#'+name).evaluate(el=>el.getBoundingClientRect().top + scrollY);
-    await page.evaluate(y=>window.scrollTo({top:y, behavior:'instant'}), y + Number(offset||0));
+    await page.locator('#'+name).evaluate((el,offset) => {
+      if (offset === undefined) el.scrollIntoView({behavior:'instant'});
+      else window.scrollTo({top:el.getBoundingClientRect().top + scrollY + Number(offset), behavior:'instant'});
+    }, offset);
     await page.waitForTimeout(1600);
   }
   const path = 'test-results/' + (process.env.URL_PATH?.split('/')[2] || '')+section+'-'+width+'.png';

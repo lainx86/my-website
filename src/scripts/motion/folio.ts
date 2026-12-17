@@ -27,13 +27,12 @@ export function introduce() {
     .from('.tableau', { yPercent:6, duration: 1.14, ease: 'power2.out' }, .09)
     .from('.bearer', { xPercent:-24, duration:.94 }, .06)
     .from('.pupil', { xPercent:18, duration:1.15 }, .13)
-    .from('#name span span, #name em', { yPercent: 129, duration: .88, stagger: .105 }, .02)
     .from('.hero figcaption', { clipPath: 'inset(0 100% 0 0)', duration: .7, clearProps: 'clipPath' }, .75);
   if (window.innerWidth <= 760) intro.timeScale(1.6);
   try { sessionStorage.setItem('calibrated', '1'); } catch { /* Storage is optional. */ }
 }
 
-export function illustrate() {
+export function printedOpening() {
   const exit = gsap.timeline({
     defaults: { ease: 'none' },
     scrollTrigger: { trigger: '#home', start: 'top top', end: '65% top', scrub: .2 },
@@ -60,9 +59,9 @@ export function illustrate() {
   hands.from('.focus-ring', {scale: 6.4, transformOrigin:'50% 50%', duration:.86}, 0)
     .from('.callouts path', {strokeDasharray:1, strokeDashoffset:1, stagger:.1, duration:.5},.19)
     .fromTo('.note', {clipPath:'inset(0 100% 0 0)'}, {clipPath:'inset(0 0% 0 0)', duration:.36, stagger:.09}, .45);
+}
 
-  gsap.from('.margin-axis', {scaleY:0, transformOrigin: 'top center', duration:.9,
-    scrollTrigger:{trigger:'.marginalia', start:'top 82%', once:true}});
+export function illustrate() {
   const marker = document.querySelector<HTMLElement>('.manicule')!;
   const point = gsap.quickTo(marker, 'y', {duration: .48, ease: 'power3.out'});
   const events = new AbortController();
@@ -73,6 +72,11 @@ export function illustrate() {
     link.addEventListener('focus', follow, { signal: events.signal });
     link.addEventListener('pointerenter', follow, { signal: events.signal });
   });
-  window.addEventListener('resize', () => point(0), { signal: events.signal });
+  const align = () => {
+    const focused = document.querySelector<HTMLElement>('.article-link:is(:focus,:hover)');
+    point(focused && innerWidth > 900 ? focused.offsetTop + focused.offsetHeight/2 - marker.offsetTop : 0);
+  };
+  align();
+  window.addEventListener('resize', align, { signal: events.signal });
   return () => events.abort();
 }

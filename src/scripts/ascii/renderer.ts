@@ -8,7 +8,7 @@ function surface(width: number, height: number, read = false) {
 }
 
 // Measure actual ink coverage rather than relying on the order of a particular font's glyphs.
-function alphabet(w: number, h: number) {
+export function measureInk(w: number, h: number) {
   const atlas = surface(w * ramp.length, h * 2, true);
   atlas.fillStyle = '#13140f';
   atlas.font = `${Math.ceil(w / .6)}px "IBM Plex Mono", monospace`;
@@ -19,13 +19,22 @@ function alphabet(w: number, h: number) {
     const pixels = atlas.getImageData(i * w, 0, w, h).data;
     let area = 0;
     for (let j = 3; j < pixels.length; j += 4) area += pixels[j];
-    return { x: i * w, area };
+    return { letter, x: i * w, area };
   }).sort((a,b) => a.area - b.area);
+  return { atlas, order };
+}
+
+export function alphabet(w: number, h: number) {
+  const { atlas, order } = measureInk(w, h);
   atlas.drawImage(atlas.canvas, 0, h);
   atlas.globalCompositeOperation = 'source-atop';
   atlas.fillStyle = '#263f83';
   atlas.fillRect(0, h, atlas.canvas.width, h);
-  return { image: atlas.canvas, offsets: order.map(glyph => glyph.x) };
+  const sorted = surface(w * ramp.length, h * 2);
+  order.forEach(({x}, i) => {
+    sorted.drawImage(atlas.canvas, x,0,w,h*2, i*w,0,w,h*2);
+  });
+  return sorted.canvas;
 }
 
 const unit = (n: number) => Math.max(0, Math.min(1, n));
@@ -125,7 +134,7 @@ export function renderer(source: HTMLImageElement, ctx: CanvasRenderingContext2D
       const glyph = Math.round(ink * (ramp.length - 1));
       const blue = Math.abs(front) < .065 || scanning > .38 || (column && wave > .65);
       glyphs[count++] = alpha;
-      glyphs[count++] = atlas.offsets[glyph];
+      glyphs[count++] = glyph * w;
       glyphs[count++] = blue ? h : 0;
       glyphs[count++] = c.px + dx;
       glyphs[count++] = c.py + dy;
@@ -144,8 +153,53 @@ export function renderer(source: HTMLImageElement, ctx: CanvasRenderingContext2D
     ctx.globalCompositeOperation = 'source-over';
     for (let i = 0; i < count; i += 5) {
       ctx.globalAlpha = glyphs[i];
-      ctx.drawImage(atlas.image, glyphs[i+1], glyphs[i+2], w, h, glyphs[i+3], glyphs[i+4], w, h);
+      ctx.drawImage(atlas, glyphs[i+1], glyphs[i+2], w, h, glyphs[i+3], glyphs[i+4], w, h);
     }
     ctx.globalAlpha = 1;
+  };
+}
+
+// One stable grid for the pull back from the fold in the portfolio cover.
+// Reprint the central cell at display resolution while it fills the plate.
+export function robe(source: HTMLImageElement, ctx: CanvasRenderingContext2D) {
+  const cols = 96, rows = 45, w = 15, h = 24;
+  const sample = surface(cols, rows, true);
+  sample.imageSmoothingQuality = 'high';
+  sample.drawImage(source, 0, 0, cols, rows);
+  const pixels = sample.getImageData(0, 0, cols, rows).data;
+  const atlas = alphabet(w, h);
+  const grid = surface(cols * w, rows * h);
+  const col = 46, row = 27;
+  const center: number[] = [];
+  for (let y = 0; y < rows; y++) {
+    for (let x = 0; x < cols; x++) {
+      const i = (y * cols + x) * 4;
+      const tone = 1 - (pixels[i] * .213 + pixels[i+1] * .715 + pixels[i+2] * .072) / 255;
+      const glyph = Math.round(tone * (ramp.length - 1));
+      if (Math.abs(x - col) <= 2 && Math.abs(y - row) <= 2) {
+        center.push(glyph);
+        continue;
+      }
+      grid.drawImage(atlas, glyph * w, 0, w, h, x * w, y * h, w, h);
+    }
+  }
+  ctx.canvas.width = grid.canvas.width;
+  ctx.canvas.height = grid.canvas.height;
+  const detail = alphabet(180, 288);
+  return (zoom: number) => {
+    ctx.fillStyle = '#faf9f4';
+    ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+    ctx.save();
+    ctx.translate(ctx.canvas.width / 2, ctx.canvas.height / 2);
+    ctx.scale(zoom, zoom);
+    const shift = 1 - 1 / zoom;
+    ctx.translate(-((cols / 2) + (col + .5 - cols / 2) * shift) * w,
+      -((rows / 2) + (row + .5 - rows / 2) * shift) * h);
+    ctx.drawImage(grid.canvas, 0, 0);
+    center.forEach((glyph, i) => {
+      const x = col + i % 5 - 2, y = row + Math.floor(i / 5) - 2;
+      ctx.drawImage(detail, glyph * 180, i === 12 ? 288 : 0, 180, 288, x * w, y * h, w, h);
+    });
+    ctx.restore();
   };
 }

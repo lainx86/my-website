@@ -1,8 +1,12 @@
 ---
+import { getImage } from 'astro:assets';
+import room from '../../assets/death-of-socrates.jpg';
 import { profile } from '../../profile';
 import Compass from '../ui/Compass.astro';
+const painting = await getImage({ src: room, width: 4000, format: 'webp', quality: 86 });
 ---
 <section id="home" class="hero page-width" aria-labelledby="name" data-folio="01">
+  <div class="hero-stage">
   <div class="hero-body">
     <div class="hero-copy">
       <p class="profession mono"><Compass />{profile.role}</p>
@@ -39,6 +43,7 @@ import Compass from '../ui/Compass.astro';
             </g>
           </g>
         </svg>
+        <div class="aperture" aria-hidden="true" data-painting={painting.src}></div>
         <div class="tableau">
           <div class="print bearer" data-print="cup" aria-hidden="true">
             <img src="/images/cup.webp" srcset="/images/cup-196.webp 196w, /images/cup.webp 392w" sizes="(max-width:760px) 24vw, min(14vw,20svh)" width="392" height="348" alt="" />
@@ -63,10 +68,17 @@ import Compass from '../ui/Compass.astro';
   <a href="#about" class="scroll-hint" aria-label="Scroll to About">
     <svg viewBox="0 0 18 36" fill="none" stroke="currentColor" aria-hidden="true"><path d="M9 1v33M2 26l7 8 7-8"/></svg>
   </a>
+  </div>
 </section>
 
 <style>
-  .hero { position: relative; min-height: 100svh; padding-top: var(--head); }
+  .hero-stage { position: relative; min-height: 100svh; padding-top: var(--head); }
+  .journey .hero-stage { position: sticky; top: 0; }
+  .hero.journey { height: 450svh; overflow: visible; }
+  .journey :is(.hero-copy, figcaption, .scroll-hint) { opacity: var(--identity); }
+  .journey .scroll-hint:focus-visible { opacity: 1; z-index: 2; background: var(--paper); }
+  .journey .construction { opacity: var(--compass); }
+  .journey .dial { rotate: var(--turn); }
   .hero-body {
     min-height: calc(100svh - var(--head)); display: grid; grid-template-columns: 43% 57%;
     align-items: center; padding-block: 4svh 9svh;
@@ -91,20 +103,26 @@ import Compass from '../ui/Compass.astro';
   .pins { stroke: var(--ink); stroke-width: 1.25; }
   .letters { font: italic 26px var(--serif); }
   .lapis { stroke: none; fill: var(--blue); }
+  /* Inscribed just inside the compass's 406-unit radius. */
+  .aperture {
+    position: fixed; inset: var(--head) 0 0; z-index: 1;
+    pointer-events: none; opacity: var(--paint, 0);
+    mask-image: var(--iris);
+  }
+  .aperture :global(canvas) { width: 100%; height: 100%; display: block; }
   .tableau { position: absolute; inset: 0; mix-blend-mode: multiply; }
-  .tableau .print { position: absolute; mix-blend-mode: normal; }
+  .tableau .print { position: absolute; mix-blend-mode: normal; opacity: var(--cutouts, 1); }
   .muse { width: 92%; left: 0; top: 0; }
   .bearer { left: 5.04%; width: 25.326%; top: 26.12%; mask-image: linear-gradient(to right, transparent, black 31%); }
   .pupil { left: 49.36%; width: 50.39%; top: 33.99%; mask-image: radial-gradient(ellipse 80% 88% at 25% 28%, black 64%, transparent 98%); pointer-events:none; }
   .preparing { position: absolute; top: 78%; width: 100%; text-align: center; }
-  :global(.calibrating) :is(.construction,.tableau,figcaption,h1) { visibility: hidden; }
+  :global(.calibrating) :is(.construction,.tableau,figcaption) { visibility: hidden; }
   :global(.calibrating) .preparing { display: block; animation: prepare .3s .3s both; }
   :global(.calibrating) .instrument:after {
     content: ''; position: absolute; top: 5.87%; left: 50%; width: 9px; height: 9px; border-radius: 50%;
     background: var(--blue); translate: -50% -50%; animation: prepare .22s both;
   }
   @keyframes prepare { from { opacity: 0; } to { opacity: 1; } }
-  :global(.introducing) h1 > span { overflow: clip; overflow-clip-margin: .16em; padding-left: .1em; margin-left: -.1em; }
   figcaption { margin-top: .6em; font-size: clamp(.94rem, 1.19vw, 1.27rem); text-align: center; }
   figcaption .micro { color: var(--blue); }
   figcaption i { display: inline-block; width: 2.1em; height: 1px; background: #898a7e; vertical-align: middle; margin: 0 .8em; }
@@ -128,5 +146,11 @@ import Compass from '../ui/Compass.astro';
     .scroll-hint { display: none; }
     figcaption { font-size: clamp(.83rem,3.6vw,1rem); text-wrap: balance; }
     figcaption i { width: 1.2em; margin-inline: .5em; }
+  }
+  @media (min-width: 761px) and (max-height: 480px) {
+    .journey .hero-body { padding-block: 1svh; }
+    .journey h1 { font-size: min(10vw, 20svh); }
+    .journey .plate { width: min(100%, 70svh); }
+    .journey figcaption { font-size: .8rem; }
   }
 </style>

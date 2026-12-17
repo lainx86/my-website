@@ -4,7 +4,7 @@ category: Interactive graphics
 order: 3
 year: 2026
 role: Front-end engineering
-tools: Astro, TypeScript, Canvas, GSAP
+tools: Astro, TypeScript, Canvas, Three.js, GSAP
 image: /images/compass-plate.webp
 alt: A study of Socrates in paint and type, framed by the compass on this site.
 summary: An interactive portfolio that turns fragments of classical paintings into moving type as you scroll.
@@ -21,9 +21,15 @@ I chose the paintings and the details to isolate, then worked with an AI coding 
 
 ## Separate the parts that move
 
-Astro builds the text and links as static HTML. Each hand is a separate transparent image with a canvas over it. ScrollTrigger moves the two hands towards a shared point. Inside each canvas a second process decides which parts still look like paint and which have dissolved into letters.
+Astro builds the text and links as static HTML. Each hand is a separate transparent image with a canvas over it. I measured the gap between the fingers and used it to line up the hands with the space above Socrates’ cup. When the camera pulls back, the two canvases take over from the detailed cutouts.
 
 The renderer measures the ink coverage of a small alphabet and stores those letters in a strip of pixels. Each frame copies from that strip. [The rendering notes](/journal/rendering-renaissance-paintings-with-ascii/) walk through the sampling step.
+
+## Entering the hall
+
+The print at the foot of the Journal and the hall behind it come from the same scan. I wanted the first step inside the frame to feel continuous. The camera starts with the print’s proportions, then shifts sideways as it climbs.
+
+That move exposed a problem. A sloping floor could cut straight through the seated writer’s boots. I kept the writer on a shallow layer and drew it after the floor. A browser test now compares that part of the scene with the original painting.
 
 ## Spend the frame budget where it shows
 

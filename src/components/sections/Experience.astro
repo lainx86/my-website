@@ -13,19 +13,30 @@ import Mechanism from '../ui/Mechanism.astro';
             <p class="period mono">{job.period}</p>
             <h3>{job.role}</h3>
             <p class="employer"><em>{job.company}</em> · {job.location}</p>
-            <p>{job.contribution}</p>
+            <p class="contribution">{job.contribution}</p>
           </li>
         ))}
       </ol>
     </div>
     <figure>
-      <Mechanism />
-      <figcaption class="fig-label"><span class="micro">Fig. 03</span><em>A clock train</em></figcaption>
+      <div class="dial-study">
+        <Mechanism />
+      </div>
+      <figcaption class="fig-label"><span class="micro">Fig. 03</span><em>Delivery and editorial proofs</em></figcaption>
     </figure>
   </div>
 </section>
 <style>
   .chronicle { display:grid; grid-template-columns: 47% 48%; gap:5%; align-items:center; padding-inline: 2%; }
+  .dial-study { position:relative; }
+
+  @media(min-width:1000px) and (min-height:680px) and (prefers-reduced-motion:no-preference) {
+    :global(.js) #experience { display:block; align-content:start; padding:0; min-height:400svh; scroll-margin-top:calc(-100svh - var(--head)); }
+    :global(.js) .chronicle { position:sticky; top:0; min-height:100svh; padding-block:var(--head) 4svh; z-index:1; }
+    li.reading::before { transform:scale(1.5); }
+    li.reading .contribution { color:var(--blue); }
+    :global(.js) h3 { font-size:clamp(2rem,min(2.8vw,4.6svh),3.2rem); }
+  }
   .sample { margin-top: .75em; }
   ol { padding: 0; list-style: none; }
   li { position:relative; padding: 0 0 0 1.25em; margin-top:clamp(26px, 4svh, 54px); max-width: 29em; }
@@ -42,6 +53,13 @@ import Mechanism from '../ui/Mechanism.astro';
   }
   @media(max-width: 900px) {
     .chronicle { grid-template-columns: minmax(0,1fr); gap: 2.5em; width:min(100%,550px); margin:auto; padding:0; }
-    figure { width:min(100%,430px); }
+    .chronicle { gap:0; }
+    .chronicle > div, ol, figure, .dial-study { display:contents; }
+    .dial-study :global(svg) { max-width:430px; margin:1.5em auto 0; }
+    .dial-study :global(.mechanism) { order:1; }
+    li:nth-child(2) { order:2; }
+    .dial-study :global(.proof) { order:3; }
+    figcaption { order:4; }
+    li::after { display:none; }
   }
 </style>
