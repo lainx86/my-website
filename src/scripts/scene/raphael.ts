@@ -1,5 +1,5 @@
 import {
-  CanvasTexture, Color, MathUtils, Mesh, MeshBasicNodeMaterial, PlaneGeometry, Scene,
+  CanvasTexture, Color, DataTexture, RedFormat, MathUtils, Mesh, MeshBasicNodeMaterial, PlaneGeometry, Scene,
   Shape, ShapeGeometry, SRGBColorSpace, Texture, Vector2,
 } from 'three/webgpu';
 import { mix, positionLocal, smoothstep as ramp, texture, uniform, vec2 } from 'three/tsl';
@@ -45,6 +45,59 @@ const reader = [
   [766,756],[764,766],[760,767],[753,748],[755,738],[742,741],
   [726,742],[718,739],[712,726],[711,714],[696,713],
 ];
+
+// One rigid plane for the two speakers. Trace the pointing finger, books,
+// robes and sandals in a 660 × 600 crop of the original scan.
+const speakers = [
+  [146,173],[151,146],[152,110],[157,99],[162,100],[162,122],[171,126],
+  [173,138],[165,155],[169,182],[182,166],[205,155],[214,129],[216,106],
+  [224,95],[240,88],[257,90],[269,100],[278,148],[296,154],[328,181],
+  [329,185],[348,158],[376,146],[378,125],[371,112],[374,87],[385,81],
+  [407,81],[425,90],[432,111],[433,133],[421,139],[424,151],[440,154],
+  [462,177],[474,194],[477,214],[486,226],[488,237],[500,246],[513,278],
+  [516,308],[523,315],[521,325],[510,330],[503,352],[505,380],[490,452],
+  [481,463],[494,543],[480,545],[498,566],[500,578],[487,580],[442,566],
+  [439,546],[420,542],[419,573],[389,574],[387,564],[399,547],[399,537],
+  [363,539],[369,508],[358,478],[361,466],[348,426],[340,373],[326,350],
+  [319,355],[313,409],[315,456],[295,514],[280,528],[295,545],[290,556],
+  [264,557],[265,577],[239,576],[230,567],[189,568],[191,562],[217,553],
+  [205,516],[196,431],[177,327],[178,297],[178,258],[160,265],
+  [150,231],[144,199],
+].map(([x,y]) => new Vector2(568+x/3,-480-y/3));
+
+// When the camera looks past a shoulder, continue the adjacent wall or
+// robe under its outline. Store signed horizontal offsets in scan pixels
+// so pigment and engraved lines can both use the original textures.
+function speakerOffsets() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 660;
+  canvas.height = 600;
+  const ctx = canvas.getContext('2d')!;
+  ctx.setTransform(3,0,0,-3,-568*3,-480*3);
+  for (const p of speakers) ctx.lineTo(p.x,p.y);
+  ctx.closePath();
+  ctx.fill();
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  const {data} = ctx.getImageData(0,0,canvas.width,canvas.height);
+  const offsets = new Uint8Array(canvas.width*canvas.height).fill(128);
+  for (let row=0;row<offsets.length;row+=canvas.width) {
+    let i = row;
+    while (i < row+canvas.width) {
+      if (!data[4*i+3]) { i++; continue; }
+      const start = i;
+      while (i < row+canvas.width && data[4*i+3]) i++;
+      for (let j=start;j<i;j++) {
+        const left = j-start < i-j;
+        const distance = Math.min(124,Math.round(1.3*(left ? j-start : i-j)));
+        offsets[j] = 128 + (left ? -1 : 1)*(distance+3);
+      }
+    }
+  }
+  const field = new DataTexture(offsets,canvas.width,canvas.height,RedFormat);
+  field.needsUpdate = true;
+  return field;
+}
 
 // Constant depth on each riser, constant world height across each tread.
 const steps = [[670,0],[685,0],[705,0],[711,0],[734,0],[743,0],[768,0],[778,0],[810,0],[h,0]];
@@ -94,7 +147,11 @@ const contour = Array.from({length:w/spacing+1}, (_,i) => {
 
 function gathering(x:number, y:number, base:number) {
   const edge = contour[Math.round(x/spacing)];
-  if (y < edge-8) return base;
+  // The column shafts behind the inner listeners recede with them.
+  // Changing depth at their hairline would bend the straight fluting.
+  const recess = smoothstep(x,558,604)*(1-smoothstep(x,761,817))
+    * smoothstep(y,280,428)*(1-smoothstep(y,611,661));
+  if (y < edge-8) return lerp(base,-84,recess);
   let z = base;
   for (const [left,top,right,bottom,level,margin] of benches) {
     const dx = Math.max(left-x,x-right,0);
@@ -102,7 +159,7 @@ function gathering(x:number, y:number, base:number) {
     if (dx >= margin || dy >= margin) continue;
     z = lerp(z,level,1-smoothstep(Math.hypot(dx,dy),0,margin));
   }
-  return lerp(base,z,smoothstep(y,edge-8,edge+2));
+  return lerp(lerp(base,z,smoothstep(y,edge-8,edge+2)),-84,recess);
 }
 
 function depth(x:number, y:number) {
@@ -203,7 +260,10 @@ export async function createHall(image:HTMLImageElement, onLoss:() => void, stai
   const scale = positionLocal.z.div(eye).oneMinus();
   const x = positionLocal.x.div(scale).add(cx);
   const y = positionLocal.y.div(scale).negate().add(cy);
-  const original = texture(map, vec2(x.div(w), y.div(h).oneMinus()));
+  const offsets = speakerOffsets();
+  const shift = texture(offsets,vec2(x.sub(568).div(220),y.sub(480).div(200))).r;
+  const backdropX = x.add(shift.mul(255).sub(128).div(3));
+  const original = texture(map, vec2(backdropX.div(w), y.div(h).oneMinus()));
   const cover = texture(mask, vec2(x.sub(480).div(800), y.sub(600).div(300).oneMinus()));
   // The narrow strip between the two seats is clear at every step.
   const donor = mix(x.mul(.016).add(674), x.mul(.25).add(550), ramp(778,792,y));
@@ -217,24 +277,27 @@ export async function createHall(image:HTMLImageElement, onLoss:() => void, stai
   const robe = texture(map,vec2(x.div(w),y.mul(-.24).add(806).div(h).oneMinus()));
   const behind = mix(stairsPatch,robe.rgb,ramp(736,750,x).mul(ramp(670,676,y).oneMinus()));
   const hem = ramp(875,882,x).mul(ramp(697,726,y).oneMinus());
-  // Both upright cutouts and the relief sample the same drawing. Return
+  // The rigid groups and the relief sample the same drawing. Return
   // through the etched state before the pigment leaves the plaster.
   const study = frescoStudy(image);
   const drawing = {field:study.image.data!, stride:study.image.width, x:cx, y:cy, view:h, lift:1.32};
   const lay = uniform(1.32);
   const lift = uniform(1.32);
-  const marks = texture(study, vec2(x.div(w),y.div(h)));
-  const wet = lay.sub(marks.r).min(lift.sub(marks.g));
-  const hatch = marks.b.mul(1.22).add(marks.a.sub(.5).mul(.19)).clamp(0,1);
-  const line = mix(new Color(0x773922),new Color(0x203967),ramp(632,719,x));
-  const paper = new Color(0xfaf9f4);
-  const etching = mix(paper,line,hatch.mul(ramp(-.08,.06,wet)));
-  const water = ramp(.08,.255,wet);
-  near.colorNode = mix(etching,texture(map).rgb,water);
-  stone.colorNode = mix(etching,mix(original,mix(behind,fabric,hem),cover.a).rgb,water);
+  function pigment(u:typeof x, colour:typeof original.rgb) {
+    const marks = texture(study,vec2(u.div(w),y.div(h)));
+    const wet = lay.sub(marks.r).min(lift.sub(marks.g));
+    const hatch = marks.b.mul(1.22).add(marks.a.sub(.5).mul(.19)).clamp(0,1);
+    const line = mix(new Color(0x773922),new Color(0x203967),ramp(632,719,u));
+    const paper = new Color(0xfaf9f4);
+    const etching = mix(paper,line,hatch.mul(ramp(-.08,.06,wet)));
+    return mix(etching,colour,ramp(.08,.255,wet));
+  }
+  near.colorNode = pigment(x,texture(map).rgb);
+  stone.colorNode = pigment(backdropX,mix(original,mix(behind,fabric,hem),cover.a).rgb);
+  groups.unshift(project(new ShapeGeometry(new Shape(speakers)),0));
   const scene = new Scene();
   const meshes = [new Mesh(project(floor),stone), ...groups.map(group => new Mesh(group,near))];
-  meshes[0].renderOrder = -1;
+  meshes.forEach((mesh,index) => { mesh.renderOrder = index; });
   scene.add(...meshes);
   const {renderer, camera, canvas, release} = await studio(onLoss);
 
@@ -295,6 +358,7 @@ export async function createHall(image:HTMLImageElement, onLoss:() => void, stai
     stone.dispose();
     map.dispose();
     mask.dispose();
+    offsets.dispose();
     study.dispose();
     release();
   }

@@ -342,6 +342,8 @@ test('content and direct navigation survive without JavaScript', async ({browser
   const page = await browser.newPage({javaScriptEnabled:false, baseURL, viewport:{width:375,height:812}});
   await page.goto('/');
   await expect(page.locator('.muse img')).toBeVisible();
+  await expect(page.locator('.chronicle image:visible')).toHaveCount(2);
+  await expect(page.locator('.chronicle figcaption:visible')).toHaveCount(2);
   await expect(page.locator('.project-plate:visible')).toHaveCount(3);
   await page.goto('/#contact');
   await expect(page.locator('.address')).toBeInViewport();
@@ -365,7 +367,7 @@ test('the missing parcel follows the retry and reduced motion keeps both finishe
   const record = page.locator('.mechanism .record');
   await chapter(page,'experience',.20);
   await expect(record).toHaveAttribute('cx','360');
-  await expect(page.locator('.log')).toBeVisible();
+  await expect(page.locator('.delivery figcaption')).toBeVisible();
   await chapter(page,'experience',.41);
   await expect.poll(async()=>Number(await record.getAttribute('cx'))).toBeCloseTo(578,0);
   await chapter(page,'experience',.20);
@@ -373,6 +375,8 @@ test('the missing parcel follows the retry and reduced motion keeps both finishe
   await page.emulateMedia({ reducedMotion:'reduce' });
   await expect(record).toHaveAttribute('cx','578');
   await expect(page.locator('.proof .preview')).toHaveCSS('clip-path','none');
+  await expect(page.locator('.proof')).toHaveCSS('clip-path','none');
+  await expect(page.locator('.chronicle figcaption:visible')).toHaveCount(2);
   await expect(page.locator('.mechanism .retry')).toHaveCSS('stroke-dasharray','none');
 });
 
@@ -419,7 +423,7 @@ async function registration(page: Page) {
   });
 }
 
-test('the preview registers with the chosen cover and its ticks lead into the shaft', async ({page}) => {
+test('the preview registers with the chosen cover and the book tears into the column', async ({page}) => {
   await page.goto('/#experience');
   const overlay = page.locator('.press-guides');
   await chapter(page,'experience',.78);
@@ -436,26 +440,51 @@ test('the preview registers with the chosen cover and its ticks lead into the sh
   await expect(overlay).toBeHidden();
   await expect(page.locator('.active .plate-frame')).toBeInViewport({ratio:.99});
   await expect(page.locator('.active .summary')).toBeInViewport();
-  await chapter(page,'projects',.95);
-  await expect(overlay).toBeVisible();
-  const alignment = () => page.evaluate(() => {
-    const frame = document.querySelector('.active .plate-frame')!.getBoundingClientRect();
-    const shaft = document.querySelector('.shaft img')!.getBoundingClientRect();
-    const axis = document.querySelector('.axis')!.getBoundingClientRect();
-    const guides = document.querySelector<SVGPathElement>('.press-guides .flutes')!;
-    const edge = guides.getPointAtLength(0);
-    const spine = document.querySelector('.press-guides .spine')!.getBoundingClientRect();
-    return Math.max(Math.abs(spine.x-axis.x),Math.abs(frame.left+frame.width/2-spine.x),
-      Math.abs(edge.x-(shaft.left+shaft.width*126/480)),Math.abs(edge.y-frame.bottom));
+  const passage=page.locator('.binding-cut canvas');
+  const seekCut=async (value:number)=>{
+    await page.locator('.binding-cut').evaluate((el,t)=>{
+      scrollTo({top:el.getBoundingClientRect().top+scrollY-innerHeight+t*(innerHeight+el.clientHeight),behavior:'instant'});
+    },value);
+    await expect(passage).toBeVisible();
+    await page.waitForTimeout(150);
+  };
+  const sample=()=>passage.evaluate((canvas:HTMLCanvasElement)=>{
+    const ctx=canvas.getContext('2d')!;
+    const {width:w,height:h}=canvas;
+    const data=ctx.getImageData(0,0,w,h).data;
+    let middle=0,sides=0;
+    for(let y=0;y<h;y+=2) for(let x=0;x<w;x+=2){
+      const i=4*(w*y+x);
+      if (data[i+3]>80 && data[i]<190){
+        if(Math.abs(x/w-.5)<.12) middle++;
+        else sides++;
+      }
+    }
+    return {middle,sides};
   });
-  await expect.poll(alignment).toBeLessThan(1);
-  await chapter(page,'skills',.3);
+  await seekCut(.18);
   await expect(overlay).toBeHidden();
-  await chapter(page,'projects',.95);
-  await expect.poll(alignment).toBeLessThan(1);
+  await expect(page.locator('#projects')).toHaveClass(/departing/);
+  await seekCut(.68);
+  const torn=await sample();
+  expect(torn.sides).toBeGreaterThan(1000);
+  await page.locator('.ascii-toggle').click();
+  expect(await sample()).not.toEqual(torn);
+  await page.locator('.ascii-toggle').click();
+  await seekCut(.88);
+  const pillar=await sample();
+  expect(pillar.middle).toBeGreaterThan(1000);
+  expect(pillar.sides).toBeLessThan(torn.sides*.1);
+  await chapter(page,'skills',.3);
+  await expect(passage).toHaveCount(0);
+  await seekCut(.68);
+  expect(await sample()).toEqual(torn);
   await chapter(page,'experience',.78);
   await expect.poll(async()=> (await registration(page)).error).toBeLessThan(2);
+  await seekCut(.55);
   await page.emulateMedia({reducedMotion:'reduce'});
+  await expect(passage).toHaveCount(0);
+  await expect(page.locator('#projects')).not.toHaveClass(/departing/);
   await expect(overlay).toBeHidden();
   await expect(page.locator('.mechanism')).toHaveCSS('transform','none');
 });

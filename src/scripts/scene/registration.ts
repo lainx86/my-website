@@ -13,7 +13,7 @@ export const poses = {
   release: .72, trace: .864, closed: .994,
 };
 
-// The central pair remains on the flat part of the mesh. The blue point
+// The speakers share a dedicated plane at z = 0. The blue point
 // uses this projection when it leaves the open palm.
 export const gesture = { x: 665, y: 541 };
 export const gestureHeight = (aspect:number) => Math.max(151/aspect,Math.min(169,297/aspect));

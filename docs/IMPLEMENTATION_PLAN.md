@@ -6,6 +6,12 @@
 
 **After R4 · Point 1** · [The conversation](evidence/conversation/README.md) replaces the floor and sky cuts in 06.3–08.2. The [editable storyboard](STORYBOARD.md) records the current cut from the dissolving fresco to the invitation.
 
+**Selected works → Skills** · [Binding preview and checks](evidence/binding/README.md). Twelve turning leaves, a torn seam and a column assembled from characters replace the R2 exit. The original entrance remains. Check pacing on a physical phone and trackpad.
+
+**Selected works · Book** · [Preview and checks](evidence/book/README.md) for the scroll-driven volume. The collection controls the selection, page order and length. The résumé keeps its separate limit. Check the page turns on physical phones and other browser engines.
+
+**Experience · Vermeer** · [The harbour and the pen](evidence/vermeer/README.md) replace the drawn street and manuscript in 02.3–04.1. The two roles share one picture area during desktop scroll. The original 400 svh timeline and the 4∶3 project opening remain in place.
+
 **After R4 · Point 2** · [Delivery and editorial proofs](evidence/delivery/README.md) supersede the axle, train and paper feed in 02.3–04.1. The sample roles, chapter distances, project selection and transition into Skills stay intact.
 
 The checkboxes below record progress. Mark a task complete when its output can be inspected. Record the evidence in the [work log](#work-log). Adjust the sequence if a prototype changes an assumption.
@@ -178,6 +184,7 @@ The helper infers touch from widths below 800 px. Test landscape touch separatel
 | Binary lettering · 07.3 | [Forward and reverse](evidence/conversation/binary.mp4). Digits follow the pigment field and clear before the invitation. The point moves without a trail. Ten Chromium tests passed on the production build including WebGPU and WebGL 2 via SwiftShader. A separate 1910 × 953 test verified a fully clear buffer after waiting for the first frame. | Check on a physical phone. |
 | Frozen hall · 07.2 | [Camera pass and captures](evidence/passage/README.md). The camera crosses the steps around three still foreground groups. Generated limestone supplements the original stone patches. Both software rendering paths passed the return check. | Verify on a physical phone and hardware GPU. Repeat the two navigation checks with WebKit dependencies installed. |
 | Full-width gathering · 07.2 | [Wide framing](evidence/passage/wide-hall.jpg). Nine Chromium checks passed, including the two edges at 1910 × 953 and return scroll on WebGPU and WebGL 2. | Check hardware rendering on a phone. |
+| Speakers · 07.2 | [Isolated central pair](evidence/passage/README.md). The inner listeners pass behind the shared silhouette. All 76 pairs of source frames matched on return. | Inspect the shoulder edges on a physical phone. |
 | Crowd parallax · 07.2 | [Camera study](evidence/passage/README.md). Ten additional groups share a fixed relief. All 90 frames matched on return. | Check on a physical phone and hardware GPU. |
 
 For future entries include the revision, scenes changed, browsers or devices, graphics backend actually observed, evidence location, remaining issues and the next concrete task.

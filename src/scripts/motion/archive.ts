@@ -2,6 +2,8 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { renderer, robe } from '../ascii/renderer';
 import { printingPress } from './press';
+import { ease } from './perspective';
+import type { bindBook } from '../scene/book';
 
 const plates = Array.from(document.querySelectorAll<HTMLElement>('#projects .project'));
 // Keep an explicit choice across layout changes. The scroll slot only
@@ -164,7 +166,28 @@ export function archive() {
     if (plate.dataset.study === 'compass-mark' && plate.querySelector('img')) return portrait(plate, signal);
   });
   const section = document.querySelector<HTMLElement>('#projects')!;
-  const bounds = plates.length === 3 ? [0, 0.34, 0.67, 1] : plates.length === 2 ? [0, 0.5, 1] : [0, 1];
+  const book = section.querySelector<HTMLElement>('.work-display')!;
+  let leaf: ReturnType<typeof bindBook> | undefined;
+  if (plates.length > 1) {
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        near.disconnect();
+        void import('../scene/book')
+          .then(({ bindBook }) => {
+            if (signal.aborted) return;
+            leaf = bindBook(book);
+            sync();
+          })
+          .catch(() => {
+            /* The HTML spreads still switch without 3D support. */
+          });
+      },
+      { rootMargin: '1200px' },
+    );
+    near.observe(section);
+    signal.addEventListener('abort', () => near.disconnect());
+  }
   let current = plates.findIndex((p) => p.classList.contains('active'));
   const focused = plates.find((p) => p === document.activeElement);
   if (focused) selected = focused;
@@ -172,20 +195,37 @@ export function archive() {
   function sync() {
     if (!plates.length) return press.draw();
     const progress = gsap.utils.clamp(0, 1, -section.getBoundingClientRect().top / section.offsetHeight);
-    const index =
-      choice >= 0
-        ? choice
-        : Math.min(
-            plates.length - 1,
-            bounds.findLastIndex((p) => progress >= p),
-          );
+    const position = progress * plates.length;
+    const index = choice >= 0 ? choice : Math.min(plates.length - 1, Math.floor(position));
+    const boundary = Math.round(position);
+    const turn =
+      choice < 0 && boundary > 0 && boundary < plates.length
+        ? ease(position, boundary - 0.16, boundary + 0.16)
+        : 0;
+    if (turn > 0 && turn < 1) leaf?.draw(plates[boundary - 1], plates[boundary], turn);
+    else leaf?.close();
     if (index !== current) {
       plates[current]?.classList.remove('active');
       plates[index].classList.add('active');
       current = index;
+      const catalog = plates[index].parentElement!;
+      if (catalog.scrollWidth > catalog.clientWidth) {
+        const tab = plates[index].getBoundingClientRect();
+        const box = catalog.getBoundingClientRect();
+        catalog.scrollLeft += tab.left + tab.width / 2 - box.left - box.width / 2;
+      }
     }
     // A manual choice has a complete reading pose even outside its scroll slot.
-    const local = (progress - bounds[index]) / (bounds[index + 1] - bounds[index]);
+    const local = position - index;
+    // Return the live annotations to the printed plate before it lifts.
+    const erase =
+      choice >= 0
+        ? 0
+        : Math.max(
+            index > 0 ? 1 - ease(local, 0, 0.06) : 0,
+            index < plates.length - 1 ? ease(local, 0.77, 0.84) : 0,
+          );
+    plates[index].style.setProperty('--erase', erase * 100 + '%');
     scenes[index]?.(choice < 0 ? local : 0.55);
     press.draw(plates[index]);
   }
@@ -197,6 +237,21 @@ export function archive() {
     onUpdate: sync,
     onRefresh: sync,
   });
+  // Keep an explicit choice across reflow and history restoration. Wheel,
+  // touch and keyboard travel return control to the scroll position.
+  function resume() {
+    selected = undefined;
+    choice = -1;
+  }
+  window.addEventListener('wheel', resume, { signal, passive: true });
+  window.addEventListener('touchmove', resume, { signal, passive: true });
+  window.addEventListener(
+    'keydown',
+    (e) => {
+      if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(e.key)) resume();
+    },
+    { signal },
+  );
   plates.forEach((plate, i) => {
     const choose = () => {
       selected = plate;
@@ -241,27 +296,100 @@ export function archive() {
   sync();
   return () => {
     events.abort();
+    leaf?.dispose();
     press.release();
     plates.forEach((p, i) => {
       p.classList.toggle('active', i === 0);
       p.querySelector('canvas')?.removeAttribute('style');
+      p.style.removeProperty('--erase');
     });
   };
 }
 
 export function stackedArchive() {
   const events = new AbortController();
-  watchCovers(events.signal);
-  plates.forEach((plate) =>
+  const { signal } = events;
+  watchCovers(signal);
+  const section = document.querySelector<HTMLElement>('#projects')!;
+  const book = section.querySelector<HTMLElement>('.work-display')!;
+  const head = document.querySelector<HTMLElement>('.masthead')!;
+  let pocket = false;
+  let reading = -1;
+  function clear() {
+    section.classList.remove('pocket');
+    plates.forEach((plate) => {
+      for (const key of ['transform', 'z-index', 'pointer-events']) plate.style.removeProperty(key);
+    });
+    reading = -1;
+  }
+  // Measure the tallest entry before pinning. A short screen or a long
+  // description must be able to scroll past the bottom of every page.
+  function fit() {
+    const available = innerHeight * 0.96 - head.offsetHeight;
+    const fits =
+      plates.length > 1 &&
+      innerWidth < 1000 &&
+      book.querySelector('h2')!.offsetHeight + 30 + Math.max(...plates.map((p) => p.offsetHeight)) <=
+        available;
+    if (pocket === fits) return;
+    pocket = fits;
+    clear();
+    if (pocket) {
+      section.classList.add('pocket');
+      plates.forEach((plate, i) => (plate.style.zIndex = String(plates.length - i)));
+    }
+  }
+  function turn(progress: number) {
+    if (!pocket) return;
+    const at = progress * (plates.length - 1);
+    const active = Math.round(at);
+    plates.forEach((plate, i) => {
+      const angle = ease(at - i, 0.27, 0.73);
+      plate.style.transform = 'rotateY(' + -102 * angle + 'deg)';
+      plate.style.pointerEvents = i === active ? 'auto' : 'none';
+    });
+    if (reading !== active && section.getBoundingClientRect().top < innerHeight) {
+      reading = active;
+      void uncover(plates[active], signal);
+    }
+  }
+  fit();
+  ScrollTrigger.create({
+    trigger: section,
+    start: 'top top',
+    end: 'bottom bottom',
+    onRefreshInit: fit,
+    onEnter: (s) => turn(s.progress),
+    onRefresh: (s) => turn(s.progress),
+    onUpdate: (s) => turn(s.progress),
+  });
+  plates.forEach((plate, i) => {
+    plate.addEventListener(
+      'focus',
+      () => {
+        if (!pocket) return;
+        scrollTo({
+          top:
+            scrollY +
+            section.getBoundingClientRect().top +
+            (i * (section.offsetHeight - innerHeight)) / (plates.length - 1),
+          behavior: 'instant',
+        });
+      },
+      { signal },
+    );
     ScrollTrigger.create({
       trigger: plate,
       start: 'top 85%',
       once: true,
-      onEnter: () => uncover(plate, events.signal),
-    }),
-  );
+      onEnter: () => {
+        if (!pocket) void uncover(plate, signal);
+      },
+    });
+  });
   return () => {
     events.abort();
+    clear();
     plates.forEach(stopPreview);
   };
 }

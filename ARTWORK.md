@@ -16,7 +16,7 @@ The plate images under `public/images/` are WebP cutouts from public-domain repr
 
 ## Portfolio plates
 
-The street, parcel and editorial proof are original SVG drawings in `src/components/ui/Mechanism.astro`. The moving ink uses the two existing Michelangelo hand cutouts and the new street drawing.
+Johannes Vermeer, [View of Delft](https://commons.wikimedia.org/wiki/File:View_of_Delft,_by_Johannes_Vermeer.jpg), c. 1660–61, Mauritshuis, public domain, and [A Lady Writing](https://commons.wikimedia.org/wiki/File:Johannes_Vermeer,_A_Lady_Writing,_c._1665,_NGA_46437.jpg), c. 1665, National Gallery of Art, Washington, CC0. Both reproductions come from Wikimedia Commons. The local JPEGs are 1,800 pixels wide. Astro delivers 1,440 px WebPs. The second painting is cropped vertically around the sitter and her pen. The route, correction and registration marks are original SVG overlays.
 
 - Relay uses an original SVG with public-domain coastlines from [Natural Earth](https://www.naturalearthdata.com/), from the world map bundled with QGIS.
 - Strata is an original SVG drawing of database layers.

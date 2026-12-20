@@ -15,11 +15,11 @@ export function mechanism() {
   const rows = document.querySelectorAll<HTMLElement>('.chronicle li');
   const get = (selector:string) => document.querySelector<SVGElement>('.chronicle '+selector)!;
   const parcel = get('.parcel'), record = get('.record');
-  const log = get('.log'), again = get('.again'), descent = get('.descent');
+  const study = document.querySelector<HTMLElement>('.dial-study')!;
   const retry = plate.querySelector<SVGPathElement>('.retry')!;
-  const attempt = get('.attempt'), edit = get('.correction') as SVGPathElement;
-  const editor = get('.editor'), preview = get('.preview'), draft = get('.draft');
-  const length = retry.getTotalLength(), correction = edit.getTotalLength();
+  const attempt = get('.attempt') as SVGPathElement, edit = get('.correction') as SVGPathElement;
+  const editor = get('.editor'), preview = get('.preview');
+  const crossing = attempt.getTotalLength(), length = retry.getTotalLength(), correction = edit.getTotalLength();
   function trace(path:SVGElement, value:number) {
     path.style.strokeDasharray = '1';
     path.style.strokeDashoffset = String(1-value);
@@ -29,38 +29,35 @@ export function mechanism() {
     point.setAttribute('cy',String(y));
   }
   function drawProof(p:number) {
-    const check = ease(p,.54,.67);
+    const check = ease(p,.565,.67);
     const tip = edit.getPointAtLength(check*correction);
     trace(edit,check);
-    preview.style.clipPath = 'inset(-5% '+(100-ease(p,.62,.735)*100)+'% -5% 0)';
-    draft.style.clipPath = 'inset(0 0 '+(100-ease(p,.39,.53)*100)+'% 0)';
-    editor.style.visibility = p>=.54 ? 'visible' : 'hidden';
+    preview.style.clipPath = 'inset(-5% '+(100-ease(p,.64,.735)*100)+'% -5% 0)';
+    editor.style.visibility = !desktop || p>=.50 ? 'visible' : 'hidden';
     mark(editor,tip.x,tip.y);
   }
   function draw(p:number) {
     const drop = ease(p,0,.12);
     const t = ease(p,.26,.395);
-    const tip = retry.getPointAtLength(length*t);
-    const parcelX = t ? tip.x : mix(134,360,drop);
-    const parcelY = t ? tip.y : 234;
-    const turn = desktop ? ease(p,.435,.54) : 0;
-    // The delivery ends on the same sheet as the proof below it.
-    const unit = plate.clientWidth/720;
-    const offset = (proof.getBoundingClientRect().top-plate.getBoundingClientRect().top)/unit;
-    const x = mix(tip.x,309,turn)+105*Math.sin(Math.PI*turn);
-    const y = mix(mix(84,tip.y,drop),offset+107,turn);
+    const tip = t ? retry.getPointAtLength(length*t) : attempt.getPointAtLength(crossing*drop);
+    // The point meets the boat on the water, then crosses to the pen.
+    const turn = desktop ? ease(p,.435,.50) : 0;
+    const x = mix(t ? tip.x : 360,183,turn);
+    const y = mix(mix(600*origin.y,tip.y,drop),425,turn)-54*Math.sin(Math.PI*turn);
     mark(record,x,y);
-    record.style.visibility = turn===1 ? 'hidden' : '';
-    parcel.setAttribute('transform',`translate(${parcelX} ${parcelY})`);
+    record.style.visibility = p>=.565 ? 'hidden' : '';
+    parcel.setAttribute('transform',`translate(${tip.x} ${tip.y})`);
     trace(attempt,drop);
     trace(retry,t);
-    descent.style.clipPath = 'inset(0 0 '+100*(1-drop)+'% 0)';
-    log.style.visibility = p>.095 && p<.26 ? 'visible' : 'hidden';
-    again.style.visibility = p>=.26 ? 'visible' : 'hidden';
 
     if (!desktop) return;
+    // Open the second painting from the nib. The same aperture closes
+    // onto the point when scrolling back towards the harbour.
+    const open = ease(p,.50,.565);
+    proof.style.clipPath = open===1 ? 'none' : `circle(${open*106}% at 25.417% 70.833%)`;
+    study.classList.toggle('writing',open>.5);
     drawProof(p);
-    rows.forEach((row,i)=>row.classList.toggle('reading',i ? p>=.48 && p<.76 : p>=.1 && p<.465));
+    rows.forEach((row,i)=>row.classList.toggle('reading',i ? p>=.5325 && p<.76 : p>=.1 && p<.50));
   }
   function track(trigger:Element, start:string|(()=>string), end:string, render:(p:number)=>void) {
     ScrollTrigger.create({trigger,start,end,onUpdate:s=>render(s.progress),onRefresh:s=>render(s.progress)});
@@ -72,10 +69,11 @@ export function mechanism() {
     track(proof,'top bottom','bottom top',p=>drawProof(.39+p*.66));
   }
   return () => {
-    for (const node of [record,log,again,descent,attempt,retry,edit,editor,preview,draft]) node.removeAttribute('style');
+    for (const node of [record,proof,attempt,retry,edit,editor,preview]) node.removeAttribute('style');
     rows.forEach(row=>row.classList.remove('reading'));
-    mark(record,578,234);
-    mark(editor,374,165);
-    parcel.setAttribute('transform','translate(578 234)');
+    study.classList.remove('writing');
+    mark(record,578,467);
+    mark(editor,374,429);
+    parcel.setAttribute('transform','translate(578 467)');
   };
 }

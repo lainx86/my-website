@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 
 // Use the built HTML, including Astro's scoped attributes. Change the collection
 // before the homepage module runs, including on a fresh request after Back.
-async function selection(page: Page, variant: 'reordered' | 'replaced' | 'single' | 'empty') {
+async function selection(page: Page, variant: 'reordered' | 'replaced' | 'single' | 'empty' | 'five') {
   const response = await page.request.get('/');
   const body = await page.evaluate(
     ({ html, variant }) => {
@@ -10,13 +10,15 @@ async function selection(page: Page, variant: 'reordered' | 'replaced' | 'single
       const archive = doc.querySelector<HTMLElement>('#projects')!;
       const rows = Array.from(archive.querySelectorAll<HTMLAnchorElement>('.project'));
       if (variant === 'reordered') rows.push(rows.shift()!);
+      if (variant === 'five')
+        rows.push(rows[0].cloneNode(true) as HTMLAnchorElement, rows[1].cloneNode(true) as HTMLAnchorElement);
       if (variant === 'single') rows.length = 1;
       if (variant === 'empty') rows.length = 0;
       rows.forEach((row, i) => {
         row.classList.toggle('active', i === 0);
-        row.querySelector('.project-index')!.textContent = ['I', 'II', 'III'][i];
+        row.querySelector('.project-index')!.textContent = String(i + 1).padStart(2, '0');
         if (variant === 'reordered') return;
-        const title = ['Tide', 'Grove', 'Loom'][i];
+        const title = ['Tide', 'Grove', 'Loom', 'Atlas', 'North'][i];
         const id = title.toLowerCase();
         row.dataset.study = id;
         row.href = '/work/' + id + '/';
@@ -104,8 +106,10 @@ test('ordinary covers keep the selected print through both cuts and a missing im
   await page.locator('.project-name').first().hover();
   await expect(active.locator('h3')).toHaveText('Tide');
   await page.mouse.move(0, 0);
+  await seek(page, 'projects', .95);
+  await expect(page.locator('.binding-cut canvas')).toBeVisible();
   await seek(page, 'skills', 0.05);
-  await expect(guides).toBeVisible();
+  await expect(guides).toBeHidden();
   await seek(page, 'skills', 0.4);
   await expect(guides).toBeHidden();
   await seek(page, 'projects', 0.76);
@@ -129,8 +133,10 @@ test('one unrecognized entry retains both cuts without adding a sticky reading i
   await expect(page.locator('.project .summary')).toBeInViewport();
   await seek(page, 'experience', 0.89);
   await expect(page.locator('.press-guides')).toBeVisible();
+  await seek(page, 'projects', .5);
+  await expect(page.locator('.binding-cut canvas')).toBeVisible();
   await seek(page, 'skills', 0.05);
-  await expect(page.locator('.press-guides')).toBeVisible();
+  await expect(page.locator('.binding-cut canvas')).toHaveCount(0);
   await seek(page, 'projects', 0);
   await expect(page.locator('.project.active .plate-frame')).toBeInViewport();
   await expect(page.locator('.project.active')).toHaveAttribute('href', '/work/tide/');
@@ -145,7 +151,7 @@ test('an empty selection keeps the legacy anchor beside the column', async ({ pa
   await seek(page, 'experience', 0.89);
   await expect(page.locator('.press-guides')).toBeVisible();
   await seek(page, 'skills', 0.05);
-  await expect(page.locator('.press-guides .flutes')).toBeVisible();
+  await expect(page.locator('.binding-cut')).toBeHidden();
   await seek(page, 'skills', 0.4);
   await expect(page.locator('.press-guides')).toBeHidden();
 });
@@ -179,4 +185,52 @@ test('a late cover cannot displace a manual choice after resize or ASCII pause',
   await expect(page.locator('.press-guides')).toBeHidden();
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await expect(chosen).toHaveClass(/active/);
+});
+
+test('five entries turn four leaves, retrace the last fold and release on motion changes', async ({
+  page,
+}) => {
+  await selection(page, 'five');
+  await page.goto('/#projects');
+  const sheet = page.locator('.turn-layer canvas');
+  await expect(page.locator('.project')).toHaveCount(5);
+  for (let i = 1; i < 5; i++) {
+    await seek(page, 'projects', (i - 0.04) / 5);
+    await expect(sheet).toBeVisible();
+    await expect(page.locator('.verso')).toHaveCount(1);
+    await expect(page.locator('.recto')).toHaveCount(1);
+  }
+  const edge = () => sheet.evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL());
+  const before = await edge();
+  await seek(page, 'projects', 0.87);
+  await expect(page.locator('.active h3')).toHaveText('North');
+  await expect(sheet).toHaveCount(0);
+  await seek(page, 'projects', 0.792);
+  await expect.poll(edge).toBe(before);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(sheet).toHaveCount(0);
+  await expect(page.locator('.project-plate:visible')).toHaveCount(5);
+});
+
+test('the narrow book turns on its left edge and releases on a short screen', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#projects');
+  const section = page.locator('#projects');
+  await expect(section).toHaveClass(/pocket/);
+  await seek(page, 'projects', 0.17);
+  const angle = () =>
+    page
+      .locator('.project')
+      .first()
+      .evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m11);
+  const start = await angle();
+  expect(start).toBeGreaterThan(0);
+  expect(start).toBeLessThan(1);
+  await seek(page, 'projects', 0.36);
+  await expect(page.locator('.project').nth(1)).toHaveCSS('pointer-events', 'auto');
+  await seek(page, 'projects', 0.17);
+  expect(await angle()).toBeCloseTo(start);
+  await page.setViewportSize({ width: 844, height: 390 });
+  await expect(section).not.toHaveClass(/pocket/);
+  await expect(page.locator('.project').first()).toHaveCSS('transform', 'none');
 });

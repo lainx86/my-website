@@ -1,3 +1,4 @@
+import { binding } from './motion/binding';
 import { diagram } from './motion/diagram';
 import { mechanism } from './motion/mechanism';
 import { gsap } from 'gsap';
@@ -109,6 +110,7 @@ media.add(compact, () => {
 });
 media.add(wide, archive);
 media.add(compact, stackedArchive);
+media.add("(prefers-reduced-motion: no-preference)", binding);
 document.fonts.ready.then(() => ScrollTrigger.refresh());
 window.addEventListener('pageshow', event => {
   if (event.persisted) ScrollTrigger.refresh();

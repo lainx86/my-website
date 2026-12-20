@@ -1,5 +1,13 @@
 # 07.2 · The frozen hall
 
+[Watch Plato and Aristotle pass in front of the listeners](speakers.mp4). This crop follows the centre of a 1440 × 900 Chromium WebGL 2 recording from 48% to 72% and back. All 76 pairs of source frames matched before encoding. The clip runs at 24 fps. The site itself uses scroll position.
+
+After aligning the two speakers in the 44% and 60% captures, the median horizontal displacement of nearby features measured 13 px on the left and 6 px on the right. Features on each speaker stayed within 0.1 px of alignment by the same measure. These measurements describe this viewport only.
+
+The production build passed 11 Chromium checks. WebGPU and WebGL 2 both retraced the shoulder boundaries at 60%. The suite also exercised simulated touch, rotation, keyboard controls, reduced motion, direct Contact access, missing artwork and the binary transition. Physical mobile hardware remains untested.
+
+## Earlier crowd study
+
 [Current wide framing at 1910 × 953](wide-hall.jpg) shows the hold at 44%. The still sheets below predate the full-width crop and the additional depth in the crowd.
 
 [Watch the camera pass](hall.mp4) from Socrates to the gathering, then to the two philosophers and back. Watch the listeners cross the fluted columns on both sides. The recording samples 180 browser frames at 24 fps. Scroll position controls the live scene. The site loads no movie.

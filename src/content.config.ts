@@ -13,6 +13,7 @@ export const collections = {
     loader: glob({ base: './src/content/work', pattern: '*.md' }),
     schema: entry.extend({
       order: z.number(),
+      selected: z.boolean().default(true),
       year: z.number(),
       category: z.string(),
       role: z.string(),

@@ -24,7 +24,7 @@ export function painting() {
   const hands = about.querySelector<HTMLElement>('.hands')!;
   const copy = about.querySelector<HTMLElement>('.study')!;
   const pivot = about.querySelector<HTMLElement>('.pivot')!;
-  const street = experience.querySelector<SVGSVGElement>('.mechanism')!;
+  const harbour = experience.querySelector<SVGSVGElement>('.mechanism')!;
   let marks:Awaited<ReturnType<typeof etching>> | undefined;
   const pinnedStudy = matchMedia(origin.layout);
   const chapter = (trigger: HTMLElement) => ScrollTrigger.create({trigger, start:'top top', end:'bottom top'});
@@ -78,7 +78,7 @@ export function painting() {
     for (const key of ['--reading','--bio','--gesture','--spread','--detail']) about.style.removeProperty(key);
     hands.style.removeProperty('transform');
     pivot.hidden = true;
-    street.classList.remove('receiving');
+    harbour.classList.remove('receiving');
     hint.inert = false;
     experience.style.removeProperty('opacity');
     if (study?.canvas.parentElement === aperture) study.canvas.remove();
@@ -148,7 +148,7 @@ export function painting() {
     const dy = (head + space / 2 - gapY) * (1 - reach);
     // Keep the actual two hand prints around the point as it arcs across
     // the vacant page. On narrow layouts leave the text column clear.
-    const rect = street.getBoundingClientRect();
+    const rect = harbour.getBoundingClientRect();
     const originX = rect.left + rect.width * origin.x;
     const originY = rect.top + rect.height * origin.y;
     const arrival = origin.arrival(innerHeight - head);
@@ -163,7 +163,7 @@ export function painting() {
     if (marks && q>.81) {
       hands.style.setProperty('--edge', (100-118*ease(q,.818,.917))+'%');
       // On stacked layouts the ink clears the text before it becomes
-      // readable, even if the street is still below the viewport.
+      // readable, even if the harbour is still below the viewport.
       marks.draw(sticky ? q : .81+(q-.81)*1.15,gapX+(x-gapX)*move,gapY+(y-gapY)*move,box.width*size/700,rect);
     } else {
       if (!flying) hands.style.removeProperty('--edge');
@@ -176,7 +176,7 @@ export function painting() {
     landedAt = Math.round(sticky ? second.end : scrollY + originY - innerHeight + arrival);
     pivot.hidden = scrollY >= landedAt;
     landedAt = Math.max(landedAt,Math.ceil(second.end));
-    street.classList.toggle('receiving', !pivot.hidden);
+    harbour.classList.toggle('receiving', !pivot.hidden);
     pivot.style.transform = `translate(${x}px,${y}px)`;
     pivot.style.fontSize = mix(Math.min(8,box.width * .012) * ease(q,.75,.79),rect.width * origin.diameter,landing) + 'px';
     pivot.style.setProperty('--radius', radius * (1 + exit * 4) * (1 - exit) + 'px');
@@ -239,11 +239,11 @@ export function painting() {
       const images = Array.from(hands.querySelectorAll('img'));
       Promise.all(images.map(image => image.decode())).then(() => {
         if (controller.signal.aborted) return;
-        void etching(images,street).then(layer=>{
+        void etching(images,harbour).then(layer=>{
           if (controller.signal.aborted) return;
           marks = layer;
           invalidate();
-        }).catch(()=>{ /* Keep the two prints when SVG sampling is unavailable. */ });
+        }).catch(()=>{ /* Keep the two prints when painting sampling is unavailable. */ });
         letters = ready.letters(hands);
         invalidate();
       }).catch(() => { /* The printed transition works without the extra layer. */ });

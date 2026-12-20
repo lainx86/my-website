@@ -1,99 +1,53 @@
 ---
-const rows = Array.from({length:12},(_,i)=>i);
+import { getImage } from 'astro:assets';
+import harbour from '../../assets/vermeer-delft.jpg';
+import letter from '../../assets/vermeer-writing.jpg';
+
+const [delft,writing] = await Promise.all([harbour,letter].map(src =>
+  getImage({src,width:1440,format:'webp',quality:86})));
 ---
-<svg class="mechanism" viewBox="0 0 720 370" aria-hidden="true" fill="none" stroke="#40392c" stroke-width="1.6" stroke-linejoin="round">
-  <defs>
-    <pattern id="burin" width="5" height="5" patternUnits="userSpaceOnUse">
-      <path d="M-1 1L1 -1M0 5L5 0M4 6L6 4" stroke-width="1.1"/>
-    </pattern>
-    <pattern id="ashlar" width="32" height="14" patternUnits="userSpaceOnUse">
-      <path d="M0 0H32M0 7H32M7 0V7M23 7V14" stroke-width=".7"/>
-    </pattern>
-    <g id="lancet" fill="url(#burin)">
-      <path d="M0 0V-24Q8 -43 16 -24V0ZM8 0V-32M-3 2H19"/>
+<figure class="delivery">
+  <svg class="mechanism" viewBox="0 0 720 600" aria-hidden="true" fill="none">
+    <image href={delft.src} width="720" height="600" preserveAspectRatio="xMidYMid slice"/>
+    <g stroke="#fff6d9" stroke-linecap="round" stroke-width="2.2">
+      <path class="attempt" d="M134 503Q246 481 360 493" pathLength="1"/>
+      <path class="retry" d="M360 493C398 486 362 448 334 473S377 487 460 475Q526 465 578 467" pathLength="1"/>
+      <circle cx="134" cy="503" r="4" fill="#fff6d9"/>
+      <circle class="parcel" cx="0" cy="0" r="12" transform="translate(578 467)"/>
     </g>
-    <g id="tower">
-      <path fill="#faf9f4" d="M0 0V-100H-4V-107H2L14 -146L27 -107H32V-100H28V0Z"/>
-      <path fill="url(#burin)" d="M14 -146L15 -107H27ZM17 -100H28V0H17Z"/>
-      <path d="M14 -156V-145M10 -152H18M0 -100H28M2 -107H26M0 -68H28M0 -64H28"/>
-      <use href="#lancet" transform="translate(4 -73) scale(.58)"/>
+    <circle class="record" cx="578" cy="467" r="8" fill="#263f83"/>
+  </svg>
+  <figcaption class="fig-label"><span class="micro">Fig. 03a</span><em>View of Delft</em></figcaption>
+</figure>
+<figure class="letter">
+  <svg class="proof" viewBox="0 0 720 600" aria-hidden="true" fill="none">
+    <image href={writing.src} width="720" height="600" preserveAspectRatio="xMidYMid slice"/>
+    <path class="correction" d="M183 425Q238 423 263 432C306 447 264 470 259 449S327 426 374 429" stroke="#fff6d9" stroke-width="2.2" pathLength="1"/>
+    <g class="preview">
+      <rect class="proof-frame" x="374" y="309" width="320" height="240" stroke="none"/>
+      <path d="M374 334V309H399M669 309H694V334M694 524V549H669M399 549H374V524" stroke="#fff6d9" stroke-width="2"/>
     </g>
-    <g id="arcade">
-      <path fill="#faf9f4" d="M0 0V-81H42V0Z"/>
-      <path fill="url(#burin)" d="M4 0V-47A17 17 0 0 1 38 -47V0Z"/>
-      <path d="M9 0V-43Q10 -58 25 -62M0 -75H42M0 -70H42M0 -46H9M33 -46H42M0 -7H9M33 -7H42"/>
-      <path fill="#40392c" d="M11 0V-35H27V0Z"/>
-    </g>
-    <g id="cypress">
-      <path d="M0 0V-92M0 -10Q-20 -12 0 -113Q19 -11 0 -10" fill="url(#burin)"/>
-    </g>
-  </defs>
-  <g class="town">
-    <g opacity=".6">
-      {rows.map(i=><path d={`M${60+i*4} ${217+i*5} Q214 ${120+i*7} 282 ${177+i*4} T455 ${172+i*5} T${690-i*6} ${190+i*6}`} stroke-width=".9"/>)}
-      <use href="#tower" transform="translate(248 227) scale(.62)"/>
-      <use href="#tower" transform="translate(430 218) scale(.47)"/>
-      <use href="#tower" transform="translate(457 222) scale(.72)"/>
-      {rows.map(i=><path fill="#faf9f4" d={`M${180+i*29} 228v-${30+11*Math.sin(i*4)}l16 -10 16 10v45Z`}/>)}
-    </g>
-    <use href="#cypress" transform="translate(38 232) scale(.82)"/>
-    <use href="#cypress" transform="translate(56 235)"/>
-    <use href="#cypress" transform="translate(669 228) scale(1.16)"/>
-    <use href="#cypress" transform="translate(689 226) scale(.76)"/>
-    <use href="#tower" transform="translate(167 225)"/>
-    <path d="M73 229V140L101 112H185L210 140V229Z" fill="#faf9f4"/>
-    <path d="M68 140L99 110H188L214 140Z" fill="url(#burin)"/>
-    {rows.slice(0,5).map(i=><use href="#lancet" x={82+i*25} y="179"/>)}
-    <path d="M66 188H211L223 203H53Z" fill="#faf9f4"/>
-    {rows.slice(0,8).map(i=><path d={`M${66+18*i} 188l${i*3-12} 15h11l${11-i*3} -15Z`} fill="url(#burin)"/>)}
-    <path d="M69 204V233H211V204M82 206V230M197 206V230M120 230V207H151V230" fill="url(#burin)"/>
-    <path d="M499 151L578 99L657 151ZM494 154H661M507 144H649" fill="#faf9f4"/>
-    <path d="M519 140L578 107L637 140Z" fill="url(#burin)"/>
-    {[0,1,2,3].map(i=><use href="#arcade" x={494+i*42} y="236"/>)}
-    <path fill="#faf9f4" d="M18 234H701L660 280H519Q503 260 470 260Q437 260 426 281H402C383 241 337 241 318 281H294Q272 241 203 280H65Z"/>
-    <path fill="url(#ashlar)" d="M41 239H683L649 275H522Q468 227 423 277H406Q360 215 314 277H298Q250 235 202 275H69Z"/>
-    {rows.map(i=><path d={`M${82+i*16} ${284+i*3}h${86+4*i}m14 0h${32+i*4}m50 0h${61-i*3}m19 0h${181-i*16}`} opacity=".55" stroke-width=".85"/>)}
-    <g class="labels"><text x="136" y="346">Shop</text><text x="579" y="346">Warehouse</text></g>
-  </g>
-  <g stroke="#263f83" stroke-width="4">
-    <path class="descent" d="M360 84V234" stroke-dasharray="3 6" stroke-width="2"/>
-    <path class="attempt" d="M134 234H360" pathLength="1"/>
-    <path class="retry" d="M360 234C360 124 280 176 327 199C393 231 419 97 498 166L578 234" pathLength="1"/>
-    <circle cx="134" cy="234" r="6" fill="#263f83"/>
-  </g>
-  <g class="parcel" transform="translate(578 234)">
-    <path d="M-17 -16V-36L0 -43L17 -36V-16L0 -9Z" fill="#faf9f4"/>
-    <path d="M-17 -36L0 -29L17 -36V-16L0 -9V-29" fill="url(#burin)"/>
-    <path d="M-8 -39L9 -32V-13M-9 -33V-13" stroke="#963c26" stroke-width="3"/>
-  </g>
-  <g class="labels" transform="translate(360 57)">
-    <text class="log">Delivery log</text><text class="again">Retry</text>
-  </g>
-  <circle class="record" cx="578" cy="234" r="8" fill="#263f83" stroke="none"/>
-</svg>
-<svg class="proof" viewBox="0 0 720 348" aria-hidden="true" fill="none" stroke="#40392c" stroke-width="1.6">
-  <g class="draft">
-    <path d="M88 39L314 13L344 282L118 306Z" fill="url(#burin)"/>
-    <path d="M110 20H336V289H110Z" fill="#faf9f4"/>
-    <path d="M122 24V282M126 24V282" stroke="#963c26"/>
-    {rows.map(i=><path d={`M142 ${53+i*18}h${i===4?89:147+18*Math.sin(8*i)}`} stroke-width="4"/>)}
-    <text class="labels" x="224" y="335">Draft</text>
-  </g>
-  <path class="correction" d="M309 107Q268 128 236 145L235 156L243 146L228 145M239 145Q332 118 374 165" stroke="#263f83" stroke-width="3" pathLength="1"/>
-  <g class="preview">
-    <rect class="proof-frame" x="374" y="39" width="336" height="252" fill="#faf9f4"/>
-    <path d="M385 51H699V279H385Z M390 56H694V274H390Z"/>
-    <path fill="url(#burin)" d="M409 77H478V146H409Z"/>
-    <circle cx="443" cy="111" r="29" fill="#faf9f4"/>
-    <text x="443" y="130" font-size="58" font-style="italic" text-anchor="middle" fill="#963c26" stroke="none">A</text>
-    {rows.slice(0,9).map(i=><path d={`M${i<4?494:i===4?445:410} ${82+i*20}H${i===3?610:653+18*Math.cos(i)}`} stroke-width="4"/>)}
-    <path d="M421 157V179M428 157V179M436 157H413Q400 168 421 169" stroke="#263f83" stroke-width="3"/>
-    <text class="labels" x="541" y="335">Preview</text>
-  </g>
-  <circle class="editor" cx="374" cy="165" r="8" fill="#263f83" stroke="none"/>
-</svg>
+    <circle class="editor" cx="374" cy="429" r="8" fill="#263f83" stroke="#fff6d9" stroke-width="2"/>
+  </svg>
+  <figcaption class="fig-label"><span class="micro">Fig. 03b</span><em>A Lady Writing</em></figcaption>
+</figure>
 <style>
-  svg { display:block; width:100%; overflow:visible; }
-  .labels { text-anchor:middle; fill:var(--blue); stroke:none; font:22px var(--mono); letter-spacing:2px; text-transform:uppercase; }
-  .log, .receiving .record { visibility:hidden; }
+  svg { display:block; width:100%; }
+  figcaption { margin-top:.75em; }
+  .preview { visibility:hidden; }
+  .receiving .record { visibility:hidden; }
+  .letter { margin-top:2em; }
+  @media(min-width:1000px) and (min-height:680px) and (prefers-reduced-motion:no-preference) {
+    :global(.js) .preview { visibility:visible; }
+    :global(.js) .letter { position:absolute; inset:0; margin:0; }
+    :global(.js) .proof { clip-path:circle(0 at 25.417% 70.833%); }
+    :global(.js) .letter figcaption { visibility:hidden; }
+    :global(.js) :global(.writing) .letter figcaption { visibility:visible; }
+    :global(.js) :global(.writing) .delivery figcaption { visibility:hidden; }
+  }
+  @media(max-width:900px) {
+    figure { width:min(100%,430px); margin:1.5em auto 0; }
+    .delivery { order:1; }
+    .letter { order:3; }
+  }
 </style>

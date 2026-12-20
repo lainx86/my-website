@@ -67,7 +67,9 @@ async function prepare(element: HTMLElement) {
     if (closing?.classList.contains('travel')) return;
     if (fadeTarget.style.opacity === '0' || instrument?.style.getPropertyValue('--cutouts') === '0') return;
     const scan = mode === 'column' ? 3 * (.595 - progress) / .19 - level : 0;
-    draw(progress, time, opening, scan);
+    // The book hands over a complete column. Keep the print assembled
+    // until the caliper reaches it, then retain the existing exit scatter.
+    draw(mode === 'column' ? Math.max(.39,progress) : progress, time, opening, scan);
     lens?.draw();
   }
   function sync() {

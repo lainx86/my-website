@@ -18,17 +18,14 @@ import Mechanism from '../ui/Mechanism.astro';
         ))}
       </ol>
     </div>
-    <figure>
-      <div class="dial-study">
-        <Mechanism />
-      </div>
-      <figcaption class="fig-label"><span class="micro">Fig. 03</span><em>Delivery and editorial proofs</em></figcaption>
-    </figure>
+    <div class="dial-study">
+      <Mechanism />
+    </div>
   </div>
 </section>
 <style>
   .chronicle { display:grid; grid-template-columns: 47% 48%; gap:5%; align-items:center; padding-inline: 2%; }
-  .dial-study { position:relative; }
+  .dial-study { position:relative; width:min(100%, 74svh); justify-self:center; }
 
   @media(min-width:1000px) and (min-height:680px) and (prefers-reduced-motion:no-preference) {
     :global(.js) #experience { display:block; align-content:start; padding:0; min-height:400svh; scroll-margin-top:calc(-100svh - var(--head)); }
@@ -45,8 +42,6 @@ import Mechanism from '../ui/Mechanism.astro';
   .period { color:var(--blue); }
   h3 { margin:.25em 0 .1em; font-size:clamp(2rem,2.8vw,3.2rem); line-height:1.1; }
   .employer { color:var(--graphite); margin-bottom:.4em; }
-  figure { width:min(100%, 68svh); justify-self:center; }
-  figcaption { margin-top:.75em; }
   @media(min-width:901px) and (max-height:800px) {
     li { font-size:1.13rem; line-height:1.36; }
     .employer { margin-bottom:.28em; }
@@ -54,12 +49,8 @@ import Mechanism from '../ui/Mechanism.astro';
   @media(max-width: 900px) {
     .chronicle { grid-template-columns: minmax(0,1fr); gap: 2.5em; width:min(100%,550px); margin:auto; padding:0; }
     .chronicle { gap:0; }
-    .chronicle > div, ol, figure, .dial-study { display:contents; }
-    .dial-study :global(svg) { max-width:430px; margin:1.5em auto 0; }
-    .dial-study :global(.mechanism) { order:1; }
+    .chronicle > div, ol { display:contents; }
     li:nth-child(2) { order:2; }
-    .dial-study :global(.proof) { order:3; }
-    figcaption { order:4; }
     li::after { display:none; }
   }
 </style>

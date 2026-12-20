@@ -1,24 +1,19 @@
 import { ease, mix } from './perspective';
 
 // Sample both prints in column order. Each wrist supplies the ink for its
-// own bank of the river. Keep the last few strokes around the fingers.
-export async function etching(images:HTMLImageElement[],street:SVGSVGElement) {
-  const copy = street.cloneNode(true) as SVGSVGElement;
-  copy.querySelectorAll(':scope > :not(defs,.town),.labels').forEach(el=>el.remove());
-  copy.querySelector('.town')!.removeAttribute('style');
-  copy.setAttribute('width','720');
-  copy.setAttribute('height','370');
+// own side of the harbour. Keep the last few strokes around the fingers.
+export async function etching(images:HTMLImageElement[],harbour:SVGSVGElement) {
   const image = new Image();
-  image.src = 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(copy));
+  image.src = harbour.querySelector('image')!.href.baseVal;
   await image.decode();
   const canvas = document.createElement('canvas');
   canvas.width = 720;
-  canvas.height = 370;
+  canvas.height = 600;
   const ctx = canvas.getContext('2d',{willReadFrequently:true})!;
-  ctx.drawImage(image,0,0);
-  const pixels = ctx.getImageData(0,0,720,370).data;
+  ctx.drawImage(image,0,0,720,600);
+  const pixels = ctx.getImageData(0,0,720,600).data;
   const strokes = images.flatMap((hand,side)=>{
-    ctx.clearRect(0,0,720,370);
+    ctx.clearRect(0,0,720,600);
     const cols = side ? 146 : 134;
     ctx.drawImage(hand,0,0,cols,92);
     const data = ctx.getImageData(0,0,cols,92).data;
@@ -27,9 +22,9 @@ export async function etching(images:HTMLImageElement[],street:SVGSVGElement) {
       const i = (y*cols+x)*4;
       if(data[i+3]>100) from.push({u:(side?x:x-cols)*2.5,v:y*2.5-127,tone:1-data[i+1]/255});
     }
-    for(let x=360*side;x<360*(side+1);x+=2) for(let y=66;y<322;y+=2) {
+    for(let x=360*side;x<360*(side+1);x+=2) for(let y=298;y<518;y+=3) {
       const i = (y*720+x)*4;
-      if(pixels[i+3]>80 && pixels[i]<215) to.push({x,y});
+      if(pixels[i]<132 && Math.abs(pixels[i]-pixels[i-4*720])>9) to.push({x,y});
     }
     return to.map((dest,i)=>{
       const source = from[Math.floor(i*from.length/to.length)];

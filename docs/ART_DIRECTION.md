@@ -12,7 +12,7 @@ The [storyboard](STORYBOARD.md) is the first proposed staging of that idea. The 
 
 This line comes from [Feby’s introduction](../src/profile.ts). Give it a visible counterpart in every chapter. First we notice the gap above a cup. Later we trace a delivery attempt, a disappearing database column and the letters in a painting. By the time we enter Raphael’s hall, the visitor has seen how Feby looks closely at a problem.
 
-The name refers to the small hole left by a pair of dividers. One lapis point carries the viewer’s attention. It moves from the compass to the space between two fingers, a missing delivery, a paragraph mark, a measuring tool, a counting hand and the period in *Let’s get in touch.* Let it disappear when the painting itself directs the eye.
+The name refers to the small hole left by a pair of dividers. One lapis point carries the viewer’s attention. It moves from the compass to the space between two fingers, a missing delivery, a pen stroke, a measuring tool, a counting hand and the period in *Let’s get in touch.* Let it disappear when the painting itself directs the eye.
 
 ## Three ways to frame a scene
 
@@ -22,7 +22,9 @@ The name refers to the small hole left by a pair of dividers. One lapis point ca
 | Transition | A detail shared by the outgoing and incoming compositions | Keep that detail in the same screen position while the surroundings change. Move the text clear before entering depth. |
 | Immersion | The prison in David’s painting or the hall in Raphael’s fresco extends beyond the viewport | Let perspective, occlusion and the original palette carry the image. Keep navigation legible and reachable. |
 
-The first room rewards inspection. The second is the climax. Between them the hands become a street, projects demonstrate their behavior, the column opens into a diagram and the Journal gives the eye a rest. Reserve the full disappearance of the paper for those two rooms.
+The first room rewards inspection. The second is the climax. Between them the hands resolve into the waterfront in Vermeer’s *View of Delft*. The interrupted route across the harbour continues from the pen in *A Lady Writing*. Projects demonstrate their behavior, the column opens into a diagram and the Journal gives the eye a rest. Reserve the full disappearance of the paper for those two rooms.
+
+**Selected works.** The writing desk leads into an open volume with an oxblood binding, an ivory text block and a narrow ribbon. The left page holds a title and an account of the work. The right page holds a framed illustration. Turning the illustration over reveals the next account on its reverse. Keep the book on the surrounding paper and use the existing serif, lapis marks and small print throughout. A new project receives the same treatment from its own cover and metadata.
 
 The last essay asks what happened to Socrates. Find him alive in Raphael’s hall, counting an argument on his fingers. Let the ink of his name grow into a drawing and let the drawing take colour. Pull back to show the conversation around him. Move close enough to see Plato’s finger pointing up and Aristotle’s hand reaching out. As the colour gives way to hatching again, carry those gestures into the two halves of the invitation. The red line rises, the lapis line answers and leaves the final period. [Review the sequence](evidence/conversation/README.md).
 
@@ -57,7 +59,7 @@ Allow the visitor to stop at a composition or reverse through it. Add distance w
 
 - Keep the opening identity and role visible without a loading ritual. Keep the writing personal, concrete and in English. The Indonesian scene names in the storyboard are production notes.
 - Make project and journal titles the links. Keep the résumé in Contact and the PDF download on the résumé page. Leave out repeated “Explore project” and “Download résumé” prompts.
-- Use the existing artwork as the starting point. Cellarius belongs to the Relay study. The paper edge and center marks carry any project from the preview to the column. Dürer’s dividers measure a character on the way to Journal. The interrupted route repeats the space between the fingers. Piranesi and the Vitruvian figure remain possible references without assigned scenes.
+- Use the existing artwork as the starting point. Cellarius belongs to the Relay study. The last study gives way to a rush of architectural sketches. Follow the paper into its binding. As the seam tears, the fragments become type and build the column from the foot up. The reader sees the structure that supports the work. Dürer’s dividers measure a character on the way to Journal. The interrupted route repeats the space between the fingers. Piranesi and the Vitruvian figure remain possible references without assigned scenes.
 - On small screens, reframe around the gesture and place text below the image when needed. Preserve the story in still compositions for reduced motion and for devices that cannot render the camera sequence.
 
 For a visual review, freeze a frame at each chapter boundary. Identify the detail that draws the eye, the connection to Feby’s work and the next movement. Check that the same connection survives in reverse and in a narrow crop.

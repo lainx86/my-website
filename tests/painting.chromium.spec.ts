@@ -460,6 +460,9 @@ for (const backend of ['webgpu','webgl2']) {
     const banks = await listeners();
     await closing(page,.58);
     const passage = await stair();
+    // Capture both shoulder boundaries at peak separation from the listeners.
+    await closing(page,.60);
+    const shoulders = await pixels();
     expect(difference(originalStair,passage)).toBeGreaterThan(15);
     await closing(page,.69);
     const pair = await pixels();
@@ -534,6 +537,8 @@ for (const backend of ['webgpu','webgl2']) {
     expect(difference(faces,await pixels())).toBeLessThan(2);
     await closing(page,.69);
     expect(difference(pair,await pixels())).toBeLessThan(3);
+    await closing(page,.60);
+    expect(difference(shoulders,await pixels())).toBeLessThan(3);
     await closing(page,.58);
     expect(difference(passage,await stair())).toBeLessThan(3);
     await closing(page,.54);

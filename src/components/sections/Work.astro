@@ -4,33 +4,44 @@ import ProjectStudy from '../ui/ProjectStudy.astro';
 import Cover from '../ui/Cover.astro';
 import { flutes } from '../../scripts/motion/flutes';
 import Arrow from '../ui/Arrow.astro';
-const projects = (await getCollection('work')).sort((a,b) => a.data.order - b.data.order).slice(0, 3);
+const projects = (await getCollection('work', entry => entry.data.selected))
+  .sort((a,b) => a.data.order - b.data.order || a.id.localeCompare(b.id));
+const number = (i:number) => String(i + 1).padStart(2,'0');
 ---
 <section id="projects" style={`--travel:${projects.length * 250}svh`} class:list={['archive', { multiple: projects.length > 1 }]} data-folio="04" aria-labelledby="projects-title">
   <span id="work" aria-hidden="true"></span>
   <svg class="press-guides" aria-hidden="true" fill="none" stroke="var(--blue)">
     <circle class="index" stroke-width="2" />
-    <path class="flutes" stroke="var(--graphite)" stroke-width=".85" />
     <line class="spine" stroke-dasharray="5 5" />
   </svg>
   <div class="workroom page-width">
     <div class="work-display">
-      <h2 id="projects-title">Selected <em>projects.</em></h2>
+      <div class="binding" aria-hidden="true"><i></i></div>
+      <h2 id="projects-title">Selected <em>works</em></h2>
       <div class="catalog">
         {projects.map((project, i) => (
           <a href={`/work/${project.id}/`} data-study={project.id} class:list={['project', { active: i === 0 }]}>
-            <div class="project-name">
-              <span class="project-index micro" aria-hidden="true">{['I','II','III'][i]}</span>
-              <h3>{project.data.title}</h3>
-              {project.data.sample && <span class="concept micro">Concept</span>}
-              <Arrow />
+            <span class="project-name micro"><span class="project-index">{number(i)}</span><span class="index-title"> {project.data.title}</span></span>
+            <div class="leaf-copy">
+              <div class:list={['entry',{ dense:project.data.title.length>22 || project.data.summary.length>155 }]}>
+                <div class="rubric micro">
+                  <span>{project.data.category}</span>
+                  {project.data.sample && <span class="concept">Concept</span>}
+                </div>
+                <h3>{project.data.title}<Arrow /></h3>
+                <p class="summary">{project.data.summary}</p>
+              </div>
+              <p class="plate-details micro"><span>{project.data.role}</span><span>{project.data.tools}</span></p>
             </div>
             <div class="project-plate">
+              <p class="running plate-info micro"><span>Plate {number(i)}</span><span>{project.data.year}</span></p>
               <div class="plate-slot">
                 <div class="plate-frame">
                   <Cover project={project}>
-                    <ProjectStudy id={project.id} />
-                    <canvas aria-hidden="true"></canvas>
+                    <div class="annotations" aria-hidden="true">
+                      <ProjectStudy id={project.id} />
+                      <canvas></canvas>
+                    </div>
                   </Cover>
                   <svg class="edge-ticks" aria-hidden="true" viewBox="0 0 480 8" preserveAspectRatio="none">
                     <path stroke="var(--blue)" vector-effect="non-scaling-stroke" d={flutes.map(x => 'M'+x+' 0v5').join('')} />
@@ -38,19 +49,31 @@ const projects = (await getCollection('work')).sort((a,b) => a.data.order - b.da
                   <i class="register" aria-hidden="true"></i>
                 </div>
               </div>
-              <div class="plate-caption">
-                <p class="summary">{project.data.summary}</p>
-                <p class="plate-info micro"><span>{project.data.category}</span><span>{project.data.year}</span></p>
-                <p class="plate-details micro">{project.data.role}<br/>{project.data.tools}</p>
-              </div>
+              <p class="plate-caption"><em>{project.data.title}</em></p>
             </div>
           </a>
         ))}
       </div>
+      <div class="turn-layer" aria-hidden="true"></div>
     </div>
   </div>
 </section>
+<div class="binding-cut" aria-hidden="true"></div>
 <style>
+  .binding-cut { display:none; }
+  :global(.js) .archive.departing .workroom {
+    position:fixed; inset:0; height:100svh; min-height:0; pointer-events:none; z-index:2;
+  }
+  .binding-cut :global(canvas) {
+    position:fixed; inset:0; width:100%; height:100%; z-index:3; pointer-events:none;
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    :global(.js) .pocket + .binding-cut:not([hidden]) { display:block; height:155svh; }
+  }
+  @media(min-width:1000px) and (min-height:680px) and (prefers-reduced-motion:no-preference) {
+    :global(.js) .archive:has(.project) + .binding-cut:not([hidden]) { display:block; height:230svh; }
+    :global(.js) .archive:has(.project):not(.multiple) { min-height:100svh; }
+  }
   .archive { position: relative; overflow-x:clip; scroll-margin-top: calc(-1 * var(--head)); }
   /* Keep existing links to the former Work section valid. */
   #work { position:absolute; top:0; scroll-margin-top:inherit; }
@@ -71,15 +94,21 @@ const projects = (await getCollection('work')).sort((a,b) => a.data.order - b.da
   h2 { margin-bottom: .8em; }
   .catalog { display: grid; gap: clamp(18px, 3vw, 56px); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
   .project { display: block; max-width: 680px; overflow-wrap: anywhere; }
-  .project-name { display:flex; align-items:center; gap: .75em; padding-block: 1.25em; border-top: 1px solid var(--line); }
-  .project-index { width: 1.65em; flex: none; color: var(--blue); }
-  .concept { flex: none; color: var(--graphite); }
-  .project-name :global(.arrow) { margin-left: auto; width: .95em; color: var(--blue); }
-  h3 { font-size: clamp(2rem, 2.8vw, 3.25rem); }
-  .project:is(:hover,:focus-visible) h3 { color: var(--blue); }
-  .summary { margin-top:.8em; max-width:32em; line-height:1.32; }
-  .plate-info { display:flex; justify-content: space-between; gap: 1em; margin-block: 1.25em .5em; }
-  .plate-details { color: var(--graphite); }
+
+  .turn-layer,.binding,.project-name { display:none; }
+  .index-title { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .rubric,.running { display:flex; align-items:baseline; gap:1.2em; color:var(--blue); }
+  .concept { color:#883b25; }
+  h3 { font-size:clamp(2.4rem,4vw,4.5rem); margin:.28em 0; }
+  h3 :global(.arrow) { display:inline-block; color:var(--blue); width:.53em; height:.53em; margin-left:.3em; vertical-align:.12em; }
+  .project:is(:hover,:focus-visible) h3 { color:var(--blue); }
+  .summary { max-width:32em; line-height:1.34; }
+  .plate-details { color:var(--graphite); margin:1.5em 0; }
+  .plate-details span { display:block; }
+  .running { justify-content:space-between; margin-bottom:.6em; }
+  .plate-caption { text-align:center; margin-top:.6em; }
+  .project-plate { position:relative; }
+  .annotations { position:absolute; inset:0; pointer-events:none; clip-path:inset(0 var(--erase,0%) 0 0); }
   canvas { display:none; position: absolute; inset: 0; width: 100%; height: 100%; }
   :global(body:has(.ascii-toggle[aria-pressed="true"])) canvas { visibility:hidden; }
   @media(prefers-reduced-motion:reduce) { canvas { visibility:hidden; } }
@@ -103,32 +132,98 @@ const projects = (await getCollection('work')).sort((a,b) => a.data.order - b.da
     }
     :global(.js) .archive.multiple { height:var(--travel); }
     :global(.js) .multiple .workroom { position: sticky; top: 0; }
-    :global(.js) .workroom { padding: var(--head) 0 4svh; }
-    :global(.js) .work-display { padding-left: 2%; }
-    :global(.js) h2 { width: 44%; margin-bottom: .75em; font-size: clamp(3.4rem,min(6.15vw,10.5svh),7rem); }
-    :global(.js) h2 em { display: block; }
-    :global(.js) .catalog { display: block; width: 41%; }
-    :global(.js) .project-name { padding: min(1.65vw, 3svh) 0; color: var(--graphite); }
-    :global(.js) .project-index { position: relative; text-align: right; width: 2.75em; }
-    :global(.js) .project-index:before { content:''; position:absolute; top: 50%; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); transform: translateY(-50%) scale(0); transition: transform .25s; }
-    :global(.js) .active .project-index:before { transform: translateY(-50%) scale(1); }
-    :global(.js) h3 { font-size: clamp(2.2rem,min(3.6vw,6svh),4.2rem); }
-    :global(.js) .active h3 { color: var(--ink); font-style: italic; }
-    :global(.js) .project-name :global(.arrow) { opacity: 0; }
-    :global(.js) .active .project-name :global(.arrow) { opacity: 1; }
-    :global(.js) .project:last-child { border-bottom: 1px solid var(--line); }
-    :global(.js) .project-plate {
-      position: absolute; width: min(52%, 69svh); right: 2%; top: 50%; transform: translateY(-50%);
-      visibility: hidden; pointer-events:none;
+    :global(.js) .workroom { padding: var(--head) 0 7svh; }
+    :global(.js) .work-display {
+      --sheet:#f8f2df; --sepia:#704832;
+      width:min(96%,123svh,1370px); margin:auto; height:min(45.81vw,66.85svh,745px);
+      container-type:inline-size; isolation:isolate;
     }
-    :global(.js) .summary { font-size:clamp(1.05rem,min(1.5vw,2.48svh),1.4rem); }
-    :global(.js) .plate-info { margin-top:.85em; }
-    :global(.js) .active .project-plate { visibility:visible; pointer-events:auto; }
+    :global(.js) .binding {
+      display:block; pointer-events:none; position:absolute; inset:-1.1% -1.25% -2.7%; border-radius:1.2% 1.2% 1.6% 1.6%;
+      background:linear-gradient(90deg,#613328,#773620 47%,#42201b 49%,#351710 51%,#81412d 54%,#602d21);
+      box-shadow:inset 0 0 0 2px #402417,inset 0 0 0 4px #9e6d44,0 3px 1px #492416,0 8px 10px #39200e38,0 23px 39px -12px #51362159;
+    }
+    :global(.js) .binding::before, :global(.js) .binding::after {
+      content:''; position:absolute; top:1.1%; width:48.8%; height:96.4%;
+      background:linear-gradient(90deg,#c3a67755,transparent 6%,transparent 78%,#8b6f4140 95%,#5832156b 99.8%),var(--sheet);
+      box-shadow:0 1px #9b815d,1px 3px #ebdcbc,2px 4px #a89572,3px 6px #e8d9b7,3px 7px #ad9264,4px 9px #dfc89e,4px 11px 3px #42291c99;
+      border-radius:1.3% 4% 2% 1.2% / .8% 2% 1.5% .7%;
+    }
+    :global(.js) .binding::before { left:1.2%; }
+    :global(.js) .binding::after { right:1.2%; transform:scaleX(-1); }
+    :global(.js) .binding i {
+      position:absolute; top:95%; left:82%; width:1.75%; height:14%; transform:rotate(-7deg);
+      background:linear-gradient(90deg,#733023,#ad4731 32%,#903323 82%,#582717);
+      clip-path:polygon(0 0,100% 0,100% 100%,50% 81%,0 100%);
+    }
+    :global(.js) .work-display::after {
+      content:''; position:absolute; inset:0; pointer-events:none;
+      background:linear-gradient(90deg,transparent 47%,#fff9e81f 48%,#31190433 49.8%,#543618ad 50%,transparent 50.5%);
+    }
+    :global(.js) h2 {
+      position:absolute; z-index:1; left:5%; top:7.4%; font-size:2.25cqw; letter-spacing:-.035em;
+      color:var(--sepia); pointer-events:none; margin:0;
+    }
+    :global(.js) .catalog {
+      display:flex; justify-content:safe center; align-items:center; gap:.3em;
+      margin:auto; max-width:53%; overflow-x:auto; scrollbar-width:thin;
+      position:static; padding-top:calc(54.3478cqw + 2.3cqw);
+    }
+    :global(.js) .project { flex:none; }
+    :global(.js) .project-name {
+      display:block; min-width:2.85em; padding:.6em; text-align:center; color:var(--graphite);
+    }
+    :global(.js) .active .project-name { color:var(--blue); text-decoration:underline; text-underline-offset:.45em; }
+    :global(.js) .project:is(:focus-visible,:hover) .project-name { color:var(--blue); }
+    :global(.js) .project:focus-visible { outline-offset:-2px; }
+    :global(.js) .leaf-copy,:global(.js) .project-plate {
+      position:absolute; top:0; width:50%; height:100%; visibility:hidden; pointer-events:none;
+    }
+    :global(.js) .leaf-copy { left:0; padding:0 6.25% 0 5%; display:grid; align-content:center; }
+    :global(.js) .project-plate { right:0; display:grid; align-content:center; padding:0 3.8% 0 4.8%; }
+    :global(.js) .work-display:not(.turning) .active :is(.project-plate,.leaf-copy),
+    :global(.js) .turning .verso .leaf-copy,:global(.js) .turning .recto .project-plate {
+      visibility:visible; pointer-events:auto;
+    }
+    :global(.js) .turning .recto:not(.active) .annotations { visibility:hidden; }
+    :global(.js) h3 { font-size:clamp(2rem,6cqw,5.7rem); font-style:italic; margin:.24em 0; text-wrap:balance; }
+    :global(.js) .dense h3 { font-size:4.2cqw; }
+    :global(.js) .entry { max-height:32cqw; overflow:auto; }
+    :global(.js) .summary { font-size:clamp(1.05rem,2.04cqw,1.85rem); max-width:18em; }
+    :global(.js) .dense .summary { font-size:clamp(1rem,1.7cqw,1.55rem); }
+    :global(.js) .work-display .micro { font-size:clamp(.69rem,1.15cqw,1rem); }
+    :global(.js) .rubric,:global(.js) .running { letter-spacing:.065em; text-transform:uppercase; }
+    :global(.js) .running { position:absolute; top:8%; left:9.6%; right:7.6%; color:var(--sepia); }
+    :global(.js) .plate-details { position:absolute; bottom:7.1%; left:10%; right:13%; margin:0; }
+    :global(.js) .plate-details span:first-child { color:var(--sepia); margin-bottom:.18em; }
+    :global(.js) .plate-caption { position:absolute; bottom:6.8%; width:100%; font-size:1.85cqw; color:var(--sepia); }
+    :global(.js) .plate-frame { box-shadow:0 0 0 .5cqw var(--sheet),0 0 0 calc(.5cqw + 1px) #ae9872; }
+    :global(.js) .turn-layer { display:block; position:absolute; inset:0; pointer-events:none; z-index:3; }
+    :global(.js) .turn-layer :global(canvas) { position:absolute; width:120%; height:150%; left:-10%; top:-25%; }
+    :global(.js) .turning .turn-layer { background:radial-gradient(ellipse 48% 100% at var(--shadow) 50%,rgb(55 33 12 / var(--shade)),transparent); }
   }
   @media(max-width: 999px) {
     .catalog { grid-template-columns: minmax(0,1fr); gap: 56px; }
     .work-display { max-width: 620px; margin: auto; width: 100%; }
     h2 { margin-bottom: .36em; }
     h3 { font-size: clamp(2rem,7.6vw,3rem); }
+  }
+  @media(max-width:999px), (max-height:679px), (prefers-reduced-motion:reduce) {
+    .project {
+      background:linear-gradient(90deg,#d6c6a7,#f8f2df 8%,#fbf6e9 90%,#efe7d4);
+      padding:clamp(22px,5vw,40px); border-left:5px solid #713523;
+      border-radius:2px 6px 6px 2px;
+      box-shadow:1px 2px #ad936b,2px 5px #ebdfc6,3px 6px #af9267,4px 9px #673423,5px 16px 18px #44341c27;
+    }
+    .plate-caption { display:none; }
+    .plate-details { margin:1em 0; }
+    .summary { font-size:clamp(1rem,4.5vw,1.25rem); }
+    h3 { font-style:italic; }
+    .running { color:#704832; }
+    .archive.pocket { height:calc(var(--travel) / 2); }
+    .pocket .workroom { position:sticky; top:0; padding:var(--head) 0 2svh; }
+    .pocket .catalog { perspective:1300px; }
+    .pocket .project { grid-area:1/1; transform-origin:left center; backface-visibility:hidden; }
+    .pocket .project:focus-visible { outline-offset:-3px; }
   }
 </style>
