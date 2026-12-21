@@ -6,6 +6,10 @@
 
 **After R4 · Point 1** · [The conversation](evidence/conversation/README.md) replaces the floor and sky cuts in 06.3–08.2. The [editable storyboard](STORYBOARD.md) records the current cut from the dissolving fresco to the invitation.
 
+**Scroll review** · [Items 1 and 2](SCROLL_AUDIT.md) implemented locally. The updated storyboard shortens reading pauses in About, Projects and Journal. Item 3 records the desktop benchmark and book rendering changes. [Item 4](SCROLL_AUDIT.md#4-scroll-response--audit-only) records a small reversal that continued downward and a manual book choice that reset on wheel input. Lenis is unchanged. Physical GPU and trackpad profiling remain open.
+
+**Selected works · Still covers** · All entries use their own static cover. The optional project illustrations and mobile ASCII reveal have been removed. Older previews show the previous cover treatments. Page turns and the binding sequence remain.
+
 **Selected works → Skills** · [Binding preview and checks](evidence/binding/README.md). Twelve turning leaves, a torn seam and a column assembled from characters replace the R2 exit. The original entrance remains. Check pacing on a physical phone and trackpad.
 
 **Selected works · Book** · [Preview and checks](evidence/book/README.md) for the scroll-driven volume. The collection controls the selection, page order and length. The résumé keeps its separate limit. Check the page turns on physical phones and other browser engines.

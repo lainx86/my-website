@@ -81,7 +81,7 @@ const entries = (await getCollection('journal')).sort((a,b) => +b.data.published
     }
     .ink-study:not([hidden]) ~ .journal-stage .article-link { pointer-events:none; }
     :global(.js) .engraving[hidden] { display:none; }
-    :global(.js) #journal { display:block; align-content:start; padding:0; min-height:200svh; scroll-margin-top:calc(-50svh - var(--head)); }
+    :global(.js) #journal { display:block; align-content:start; padding:0; min-height:140svh; scroll-margin-top:calc(-50svh - var(--head)); }
     :global(.js) .journal-stage { position:sticky; top:0; height:0; z-index:1; }
     :global(.js) .journal-page { position:relative; min-height:100svh; display:grid; align-content:center; padding:var(--head) 0 4svh; }
     :global(.js) .journal-heading { position:relative; }

@@ -273,13 +273,13 @@ export function inkStudy(journal: HTMLElement) {
     ctx.restore();
   }
 
-  // Use chapter-local percentages. 100 is the cut, 120 is Journal at 20%.
+  // Use chapter-local percentages. 100 is the cut, 120 ends the first 40 svh of Journal.
   function sync() {
     // A resize changes every preceding sticky chapter. Preserve our last
     // position until the layout and its canvas agree on the viewport size.
     if (type && (h !== innerHeight || w !== document.documentElement.clientWidth)) return;
     const distance = scrollY - journal.offsetTop;
-    const p = 100 + (100 * distance) / (distance < 0 ? skills.offsetHeight : journal.offsetHeight);
+    const p = 100 + (100 * distance) / (distance < 0 ? skills.offsetHeight : journal.offsetHeight * 200 / 140);
     if (p <= 76 || p >= 120) {
       if (!canvas.hidden) {
         canvas.hidden = true;
@@ -302,8 +302,8 @@ export function inkStudy(journal: HTMLElement) {
     'resize',
     () => {
       if (!type || !matchMedia('(min-width:1000px) and (min-height:680px)').matches) return;
-      const chapter = position < 100 ? skills : journal;
-      const top = journal.offsetTop + ((position - 100) * chapter.offsetHeight) / 100;
+      const span = position < 100 ? skills.offsetHeight : journal.offsetHeight * 200 / 140;
+      const top = journal.offsetTop + ((position - 100) * span) / 100;
       window.scrollTo({ top, behavior: 'instant' });
       measure();
       sync();
@@ -344,7 +344,7 @@ export function inkStudy(journal: HTMLElement) {
     trigger: skills,
     start: '76% top',
     endTrigger: journal,
-    end: '20% top',
+    end: () => "+=" + (skills.offsetHeight * .24 + journal.offsetHeight * 40 / 140),
     onUpdate: sync,
     onRefresh: () => {
       if (type) measure();

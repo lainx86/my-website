@@ -6,7 +6,9 @@ const strips = 144;
 const ratio = () => Math.min(devicePixelRatio, 1.5);
 
 export function paper() {
-  return document.createElement('canvas').getContext('2d')!;
+  // Pages are sampled repeatedly as narrow texture strips. Keep these
+  // canvases on the same CPU path to avoid per-strip GPU readbacks.
+  return document.createElement('canvas').getContext('2d', {willReadFrequently:true})!;
 }
 
 function size(ctx: CanvasRenderingContext2D, w: number, h: number) {
@@ -106,6 +108,11 @@ export function pageProjector() {
       projected[i].top = (1 - point.y) * height * 0.75;
     }
 
+    // The zoom into the spine carries much of each sheet off screen.
+    // The page projection only applies translation and positive scaling.
+    const transform = ctx.getTransform();
+    const minX = -transform.e / transform.a;
+    const maxX = (ctx.canvas.width - transform.e) / transform.a;
     // Later strips are closer to the eye. When the free edge curls over,
     // the reversed projected tangent exposes the next project's text.
     for (let i = 0; i < strips; i++) {
@@ -116,6 +123,7 @@ export function pageProjector() {
       const step = texture.width / strips;
       const left = Math.min(a.x, b.x),
         span = Math.abs(a.x - b.x) + 0.75;
+      if (left > maxX || left + span < minX) continue;
       const top = (a.top + b.top) / 2,
         h = height * 1.5 - 2 * top;
       ctx.drawImage(
@@ -170,7 +178,7 @@ export function bindBook(book: HTMLElement) {
       to.classList.add('recto');
     }
     const curl = Math.sin(Math.PI * t);
-    layer.style.setProperty('--shadow', 50 + 23 * Math.cos(Math.PI * t) + '%');
+    layer.style.setProperty('--shadow', 23 * Math.cos(Math.PI * t) + '%');
     layer.style.setProperty('--shade', String(0.36 * curl));
     ctx.clearRect(0, 0, width * 1.2, height * 1.5);
     page.draw(ctx, front, back, width, height, t);

@@ -1,6 +1,5 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { renderer, robe } from '../ascii/renderer';
 import { printingPress } from './press';
 import { ease } from './perspective';
 import type { bindBook } from '../scene/book';
@@ -9,136 +8,6 @@ const plates = Array.from(document.querySelectorAll<HTMLElement>('#projects .pro
 // Keep an explicit choice across layout changes. The scroll slot only
 // selects a project until the reader makes a deliberate choice.
 let selected: HTMLElement | undefined;
-const prints = new WeakMap<HTMLCanvasElement, ReturnType<typeof renderer>>();
-
-async function uncover(project: HTMLElement, signal: AbortSignal) {
-  const image = project.querySelector('img');
-  if (!image) return;
-  const canvas = project.querySelector('canvas');
-  if (!canvas) return;
-  const context = canvas.getContext('2d');
-  if (!context) return;
-  try {
-    await image.decode();
-  } catch {
-    return;
-  }
-  // The selected row, breakpoint or motion preference may have changed during decode.
-  if (signal.aborted || getComputedStyle(canvas).visibility === 'hidden') return;
-  if (!prints.has(canvas)) {
-    canvas.width = 760;
-    canvas.height = 570;
-    prints.set(canvas, renderer(image, context, 'cover', 6));
-  }
-  const paint = prints.get(canvas)!;
-  gsap.fromTo(
-    canvas,
-    { display: 'block', opacity: 1 },
-    {
-      duration: 1.12,
-      opacity: 1,
-      overwrite: true,
-      clearProps: 'all',
-      onUpdate() {
-        paint(this.progress(), 0);
-      },
-    },
-  );
-}
-
-function stopPreview(project: HTMLElement) {
-  const canvas = project.querySelector('canvas');
-  if (!canvas) return;
-  gsap.killTweensOf(canvas);
-  canvas.style.removeProperty('display');
-}
-
-function delivery(plate: HTMLElement) {
-  const route = plate.querySelector<SVGPathElement>('.route')!;
-  const packet = plate.querySelector('.packet')!;
-  const length = route.getTotalLength();
-  const attempt = { t: 0 };
-  const path = () => {
-    const { x, y } = route.getPointAtLength(length * attempt.t);
-    packet.setAttribute('transform', `rotate(-25) translate(${x} ${y})`);
-    route.style.strokeDashoffset = String(1 - attempt.t);
-  };
-  const timeline = gsap.timeline({ paused: true, defaults: { ease: 'none' } });
-  // A direct #work visit can seek this paused timeline before its later
-  // tweens have rendered. Start with the same drawing as on reverse scroll.
-  const destination = plate.querySelector('.destination')!;
-  const leader = plate.querySelector('.leader')!;
-  const table = plate.querySelector('.table')!;
-  gsap.set(destination, { opacity: 0 });
-  gsap.set(leader, { strokeDashoffset: 1 });
-  gsap.set(table, { opacity: 0, y: 35 });
-  timeline
-    .fromTo(
-      plate.querySelector('.relay-atlas'),
-      { clipPath: 'circle(39.4%)' },
-      { clipPath: 'circle(0%)', duration: 0.14 },
-      0,
-    )
-    .to(attempt, { t: 1, duration: 0.28, repeat: 1, repeatDelay: 0.09, onUpdate: path }, 0.05)
-    .to(packet, { opacity: 0, duration: 0.02 }, 0.7)
-    .to(destination, { opacity: 1, duration: 0.04 }, 0.32)
-    .to(leader, { strokeDashoffset: 0, duration: 0.1 }, 0.7)
-    .to(table, { opacity: 1, y: 0, duration: 0.12 }, 0.8);
-  path();
-  return (p: number) => timeline.time(p, false);
-}
-
-function schema(plate: HTMLElement) {
-  const timeline = gsap.timeline({ paused: true, defaults: { ease: 'power1.inOut' } });
-  const find = (selector: string) => plate.querySelector(selector)!;
-  timeline
-    .from(find('.schema'), { clipPath: 'inset(100% 0 0 0)', duration: 0.16 }, 0)
-    .to(find('.deleted'), { scaleY: 0, svgOrigin: '1117 817', duration: 0.15 }, 0.35)
-    .from(find('.cell'), { opacity: 0, duration: 0.08 }, 0.69)
-    .from(find('.registration'), { opacity: 0, duration: 0.08 }, 0.82);
-  return (p: number) => timeline.progress(p);
-}
-
-function portrait(plate: HTMLElement, signal: AbortSignal) {
-  const canvas = plate.querySelector('canvas')!;
-  const source = plate.querySelector('img')!;
-  const ctx = canvas.getContext('2d');
-  let draw: ReturnType<typeof robe> | undefined;
-  let progress = 0,
-    previous = 0;
-  const frame = (p: number) => {
-    progress = p;
-    if (!draw) return;
-    const zoom = Math.max(0, 1 - p / 0.31);
-    const alpha = gsap.utils.clamp(0, 1, Math.max((0.4 - p) / 0.16, (p - 0.5) / 0.14));
-    if (zoom !== previous) draw(38 ** zoom);
-    previous = zoom;
-    canvas.style.opacity = String(alpha);
-  };
-  if (ctx) {
-    const ready = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        ready.disconnect();
-        Promise.all([source.decode(), document.fonts.load('24px "IBM Plex Mono"')])
-          .then(() => {
-            if (signal.aborted) return;
-            draw = robe(source, ctx);
-            canvas.style.display = 'block';
-            draw(1);
-            frame(progress);
-          })
-          .catch(() => {
-            /* Retain the linked cover. */
-          });
-      },
-      { rootMargin: '400px' },
-    );
-    ready.observe(plate);
-    signal.addEventListener('abort', () => ready.disconnect());
-  }
-  return frame;
-}
 
 // A failed request still leaves a printable plate and a working case-study link.
 function watchCovers(signal: AbortSignal) {
@@ -159,12 +28,6 @@ export function archive() {
   const { signal } = events;
   watchCovers(signal);
   const press = printingPress();
-  const scenes = plates.map((plate) => {
-    if (plates.length === 1) return;
-    if (plate.querySelector('.route') && plate.querySelector('.relay-atlas')) return delivery(plate);
-    if (plate.querySelector('.schema')) return schema(plate);
-    if (plate.dataset.study === 'compass-mark' && plate.querySelector('img')) return portrait(plate, signal);
-  });
   const section = document.querySelector<HTMLElement>('#projects')!;
   const book = section.querySelector<HTMLElement>('.work-display')!;
   let leaf: ReturnType<typeof bindBook> | undefined;
@@ -194,13 +57,16 @@ export function archive() {
   let choice = plates.findIndex((p) => p === selected);
   function sync() {
     if (!plates.length) return press.draw();
-    const progress = gsap.utils.clamp(0, 1, -section.getBoundingClientRect().top / section.offsetHeight);
-    const position = progress * plates.length;
+    // Measure only the pinned distance. Each turn and its pauses span 140 svh,
+    // with 40 svh on either side of the turn midpoint.
+    const travel = Math.max(1, section.offsetHeight - innerHeight);
+    const progress = gsap.utils.clamp(0, 1, -section.getBoundingClientRect().top / travel);
+    const position = progress * (plates.length - 1) + 0.5;
     const index = choice >= 0 ? choice : Math.min(plates.length - 1, Math.floor(position));
     const boundary = Math.round(position);
     const turn =
       choice < 0 && boundary > 0 && boundary < plates.length
-        ? ease(position, boundary - 0.16, boundary + 0.16)
+        ? ease(position, boundary - 40 / 140, boundary + 40 / 140)
         : 0;
     if (turn > 0 && turn < 1) leaf?.draw(plates[boundary - 1], plates[boundary], turn);
     else leaf?.close();
@@ -215,18 +81,6 @@ export function archive() {
         catalog.scrollLeft += tab.left + tab.width / 2 - box.left - box.width / 2;
       }
     }
-    // A manual choice has a complete reading pose even outside its scroll slot.
-    const local = position - index;
-    // Return the live annotations to the printed plate before it lifts.
-    const erase =
-      choice >= 0
-        ? 0
-        : Math.max(
-            index > 0 ? 1 - ease(local, 0, 0.06) : 0,
-            index < plates.length - 1 ? ease(local, 0.77, 0.84) : 0,
-          );
-    plates[index].style.setProperty('--erase', erase * 100 + '%');
-    scenes[index]?.(choice < 0 ? local : 0.55);
     press.draw(plates[index]);
   }
   ScrollTrigger.create({
@@ -300,8 +154,6 @@ export function archive() {
     press.release();
     plates.forEach((p, i) => {
       p.classList.toggle('active', i === 0);
-      p.querySelector('canvas')?.removeAttribute('style');
-      p.style.removeProperty('--erase');
     });
   };
 }
@@ -314,13 +166,11 @@ export function stackedArchive() {
   const book = section.querySelector<HTMLElement>('.work-display')!;
   const head = document.querySelector<HTMLElement>('.masthead')!;
   let pocket = false;
-  let reading = -1;
   function clear() {
     section.classList.remove('pocket');
     plates.forEach((plate) => {
       for (const key of ['transform', 'z-index', 'pointer-events']) plate.style.removeProperty(key);
     });
-    reading = -1;
   }
   // Measure the tallest entry before pinning. A short screen or a long
   // description must be able to scroll past the bottom of every page.
@@ -344,14 +194,10 @@ export function stackedArchive() {
     const at = progress * (plates.length - 1);
     const active = Math.round(at);
     plates.forEach((plate, i) => {
-      const angle = ease(at - i, 0.27, 0.73);
+      const angle = ease(at - i, 0.21, 0.79);
       plate.style.transform = 'rotateY(' + -102 * angle + 'deg)';
       plate.style.pointerEvents = i === active ? 'auto' : 'none';
     });
-    if (reading !== active && section.getBoundingClientRect().top < innerHeight) {
-      reading = active;
-      void uncover(plates[active], signal);
-    }
   }
   fit();
   ScrollTrigger.create({
@@ -378,18 +224,9 @@ export function stackedArchive() {
       },
       { signal },
     );
-    ScrollTrigger.create({
-      trigger: plate,
-      start: 'top 85%',
-      once: true,
-      onEnter: () => {
-        if (!pocket) void uncover(plate, signal);
-      },
-    });
   });
   return () => {
     events.abort();
     clear();
-    plates.forEach(stopPreview);
   };
 }

@@ -136,7 +136,7 @@ export function closeFolio() {
   function entrance(p:number) {
     const distance = scrollY-room.start;
     const detail = print.draw(distance,p,sheetWidth,sheetHeight,masthead,true);
-    section.classList.toggle('illustrating',!!detail && distance<-.5);
+    section.classList.toggle('illustrating',!!detail && p < .028);
     return detail;
   }
 

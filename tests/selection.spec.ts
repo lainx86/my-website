@@ -26,7 +26,6 @@ async function selection(page: Page, variant: 'reordered' | 'replaced' | 'single
         row.querySelector('.summary')!.textContent = title + ' project summary.';
         row.querySelector('.plate-info span')!.textContent = title + ' tools';
         row.querySelector('.plate-details')!.textContent = title + ' engineering';
-        row.querySelectorAll('.study,.relay-atlas').forEach((study) => study.remove());
         const cover = row.querySelector<HTMLElement>('.cover')!;
         cover.style.viewTransitionName = 'cover-' + id;
         const image = cover.querySelector('img')!;
@@ -35,7 +34,7 @@ async function selection(page: Page, variant: 'reordered' | 'replaced' | 'single
       });
       archive.querySelector('.catalog')!.replaceChildren(...rows);
       archive.classList.toggle('multiple', rows.length > 1);
-      archive.style.setProperty('--travel', rows.length * 250 + 'svh');
+      archive.style.setProperty('--count', String(rows.length));
       return '<!doctype html>' + doc.documentElement.outerHTML;
     },
     { html: await response.text(), variant },
@@ -70,9 +69,9 @@ test('reordered studies keep their links, keyboard choice and Back destination',
   await expect(active.locator('.concept')).toHaveText('Concept');
   await seek(page, 'experience', 0.89);
   await expect(page.locator('.press-guides')).toBeVisible();
-  await seek(page, 'projects', 0.76);
+  await seek(page, 'projects', 0.70);
   await expect(active.locator('h3')).toHaveText('Relay');
-  await seek(page, 'projects', 0.14);
+  await seek(page, 'projects', 0.04);
   await page.locator('.project').first().focus();
   await page.keyboard.press('Tab');
   await expect(active).toHaveAttribute('href', '/work/compass-mark/');
@@ -97,11 +96,11 @@ test('ordinary covers keep the selected print through both cuts and a missing im
   await expect(active.locator('.plate-frame')).toBeInViewport();
   await seek(page, 'experience', 0.89);
   await expect(guides).toBeVisible();
-  await seek(page, 'projects', 0.5);
+  await seek(page, 'projects', 140 / 380);
   await expect(active.locator('.cover[data-missing]')).toBeInViewport();
   await expect(active.locator('.summary')).toHaveText('Grove project summary.');
   await expect(active).toHaveAttribute('href', '/work/grove/');
-  await seek(page, 'projects', 0.76);
+  await seek(page, 'projects', 0.70);
   await expect(active.locator('h3')).toHaveText('Loom');
   await page.locator('.project-name').first().hover();
   await expect(active.locator('h3')).toHaveText('Tide');
@@ -112,7 +111,7 @@ test('ordinary covers keep the selected print through both cuts and a missing im
   await expect(guides).toBeHidden();
   await seek(page, 'skills', 0.4);
   await expect(guides).toBeHidden();
-  await seek(page, 'projects', 0.76);
+  await seek(page, 'projects', 0.70);
   await expect(active).toHaveAttribute('href', '/work/tide/');
   await expect(active.locator('.summary')).toHaveText('Tide project summary.');
   await expect(active.locator('.plate-frame .register')).toBeVisible();
@@ -195,17 +194,17 @@ test('five entries turn four leaves, retrace the last fold and release on motion
   const sheet = page.locator('.turn-layer canvas');
   await expect(page.locator('.project')).toHaveCount(5);
   for (let i = 1; i < 5; i++) {
-    await seek(page, 'projects', (i - 0.04) / 5);
+    await seek(page, 'projects', ((i - 0.54) * 140) / 660);
     await expect(sheet).toBeVisible();
     await expect(page.locator('.verso')).toHaveCount(1);
     await expect(page.locator('.recto')).toHaveCount(1);
   }
   const edge = () => sheet.evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL());
   const before = await edge();
-  await seek(page, 'projects', 0.87);
+  await seek(page, 'projects', 545 / 660);
   await expect(page.locator('.active h3')).toHaveText('North');
   await expect(sheet).toHaveCount(0);
-  await seek(page, 'projects', 0.792);
+  await seek(page, 'projects', (3.46 * 140) / 660);
   await expect.poll(edge).toBe(before);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(sheet).toHaveCount(0);

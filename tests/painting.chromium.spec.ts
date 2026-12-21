@@ -169,16 +169,16 @@ for (const [width, height] of [[1440,900],[390,844],[844,390]]) {
         },q);
         await page.waitForTimeout(200);
       };
-      await about(.7);
+      await about(.58);
       expect((await bio.boundingBox())!.y).toBeCloseTo(start.y,0);
-      await about(.78);
+      await about(.66);
       const dot = page.locator('.pivot');
       await expect(dot).toBeVisible();
       const point = (await dot.boundingBox())!;
       const ring = (await page.locator('.focus-ring').boundingBox())!;
       expect(point.x + point.width/2).toBeCloseTo(ring.x + ring.width/2,0);
       expect(point.y + point.height/2).toBeCloseTo(ring.y + ring.height/2,0);
-      await about(.82);
+      await about(.73);
       await expect(bio).toHaveCSS('opacity','0');
       await expect(page.locator('#experience')).toHaveCSS('opacity','0');
       // The first sketch sits beside the work history on desktop.
@@ -240,7 +240,7 @@ test('rotation and live motion changes preserve the reading chapter', async ({pa
   for (const [width,height] of [[390,844],[844,390],[1440,900]]) {
     await page.setViewportSize({width,height});
     await expect.poll(() => page.locator('#about').evaluate(el =>
-      -el.getBoundingClientRect().top/el.clientHeight)).toBeCloseTo(.26,2);
+      -el.getBoundingClientRect().top/el.clientHeight)).toBeCloseTo(.4,2);
     await expect(page.locator('.study-copy')).toHaveCSS('opacity','1');
   }
   await page.locator('.ascii-toggle').focus();
@@ -261,6 +261,34 @@ test('a missing painting leaves both chapters in normal flow', async ({page}) =>
   await expect(page.locator('.journey')).toHaveCount(0);
   await page.locator('.scroll-hint').click();
   await expect(page.locator('#about-title')).toBeInViewport();
+});
+
+test('loading David respects a wheel return to Home despite the About hash', async ({page}) => {
+  await page.setViewportSize({width:1440, height:900});
+  await page.addInitScript(() => Object.defineProperty(navigator, 'gpu', {value:undefined}));
+  let release!: () => void;
+  const held = new Promise<void>(resolve => { release = resolve; });
+  const pending = page.waitForRequest('**/david.*.js');
+  await page.route('**/david.*.js', async route => {
+    await held;
+    await route.continue();
+  });
+  await page.goto('/#about');
+  await pending;
+  const offset = () => page.evaluate(() => scrollY);
+  try {
+    await expect.poll(offset).toBe(900);
+    await page.mouse.move(850, 520);
+    await page.mouse.wheel(0, -550);
+    await expect.poll(offset).toBe(350);
+    await expect(page.locator('html')).not.toHaveClass(/lenis-smooth/);
+    await expect(page).toHaveURL(/#about$/);
+  } finally {
+    release();
+  }
+  await expect(page.locator('#home')).toHaveClass(/journey/, {timeout:15000});
+  await expect(page.locator('.folio span')).toHaveText('01');
+  expect(await offset()).toBe(350);
 });
 
 test('a delayed texture cannot reinstate the room after motion is disabled', async ({page}) => {

@@ -77,11 +77,11 @@ test('the artwork reprints on scroll, responds to pause and returns on reverse s
 test('scroll, keyboard and pointer can choose different studies', async ({ page }) => {
   await page.goto('/#projects');
   await expect(page.locator('.workroom')).toHaveCSS('position','sticky');
-  await chapter(page,'projects',.5);
+  await chapter(page,'projects',140/380);
   await expect(page.locator('.active h3')).toHaveText('Strata');
-  await chapter(page,'projects',.8);
+  await chapter(page,'projects',.70);
   await expect(page.locator('.active h3')).toHaveText('The Compass Mark');
-  await chapter(page,'projects',.15);
+  await chapter(page,'projects',.04);
   await expect(page.locator('.active h3')).toHaveText('Relay');
   await page.locator('.project').first().focus();
   await expect(page.locator('.active h3')).toHaveText('Relay');
@@ -252,7 +252,7 @@ test('a wheel gesture moves through the sticky projects and navigation can inter
   await page.getByRole('navigation').getByText('About').click();
   await expect(page).toHaveURL(/#about$/);
   await expect.poll(() => page.locator('#about').evaluate(el => {
-    const hold = el.classList.contains('journey') ? el.clientHeight * .26 : 0;
+    const hold = el.classList.contains('journey') ? el.clientHeight * .4 : 0;
     return Math.abs(el.getBoundingClientRect().top + hold);
   })).toBeLessThan(2);
   await expect(page.locator('.study-copy')).toHaveCSS('opacity','1');
@@ -314,7 +314,7 @@ test('email copy and image credits work without leaving the page', async ({page}
   await expect(page.locator('.copy')).toHaveText('Copied');
   expect(await page.evaluate(() => 'mailto:' + sessionStorage.getItem('copied'))).toEqual(await page.locator('.address').getAttribute('href'));
   await page.locator('summary').click();
-  for (const title of ['The Death of Socrates', 'The Creation of Adam', 'The School of Athens', 'Melencolia I', 'Harmonia Macrocosmica', 'Girl with a Pearl Earring']) {
+  for (const title of ['The Death of Socrates', 'The Creation of Adam', 'The School of Athens', 'Melencolia I', 'Girl with a Pearl Earring']) {
     await expect(page.locator('details').getByRole('link', {name:title})).toBeVisible();
   }
   await page.locator('summary').press('Escape');
@@ -489,52 +489,22 @@ test('the preview registers with the chosen cover and the book tears into the co
   await expect(page.locator('.mechanism')).toHaveCSS('transform','none');
 });
 
-test('the three independent studies scrub in either direction', async ({page}) => {
+test('the book keeps the printed cover still on each spread in either direction', async ({page}) => {
   await page.goto('/#work');
-  await expect(page.locator('.active')).toHaveAttribute('href','/work/relay/');
-  await expect(page.locator('.active .summary')).toContainText('webhook');
-  const atlas = page.locator('.relay-atlas');
-  const packet = page.locator('.packet');
-  const destination = page.locator('.destination');
-  const removed = page.locator('.deleted');
-  const grid = page.locator('[data-study="compass-mark"] canvas');
-  await chapter(page,'projects',.06);
-  await expect(destination).toHaveCSS('opacity','0');
-  await expect(atlas).toHaveCSS('clip-path','circle(0%)');
-  const first = await packet.getAttribute('transform');
-  await chapter(page,'projects',.13);
-  await expect(destination).toHaveCSS('opacity','1');
-  await chapter(page,'projects',.2);
-  await expect(packet).not.toHaveAttribute('transform',first!);
-  await expect(destination).toHaveCSS('opacity','1');
-  await chapter(page,'projects',.32);
-  await expect(page.locator('.active .table')).toHaveCSS('opacity','1');
-
-  await chapter(page,'projects',.42);
-  await expect(page.locator('.active')).toHaveAttribute('href','/work/strata/');
-  await expect(page.locator('.active .summary')).toContainText('migration');
-  const height = () => removed.evaluate(el => el.getBoundingClientRect().height);
-  await expect.poll(height).toBeGreaterThan(30);
-  await chapter(page,'projects',.55);
-  await expect.poll(height).toBeLessThan(1);
-  await chapter(page,'projects',.69);
-  await expect(page.locator('.active')).toHaveAttribute('href','/work/compass-mark/');
-  await expect(grid).toBeVisible();
-  await expect(grid).toHaveCSS('opacity','1');
-  const cells = () => grid.evaluate(el => (el as HTMLCanvasElement).toDataURL().length);
-  const detail = await cells();
-  await chapter(page,'projects',.81);
-  await expect(grid).toHaveCSS('opacity','0');
-  await chapter(page,'projects',.89);
-  await expect(grid).toHaveCSS('opacity','1');
-  expect(await cells()).not.toBe(detail);
-  await chapter(page,'projects',.69);
-  await expect.poll(cells).toBe(detail);
-  await chapter(page,'projects',.42);
-  await expect.poll(height).toBeGreaterThan(30);
-  await chapter(page,'projects',.06);
-  await expect(destination).toHaveCSS('opacity','0');
-  await expect(packet).toHaveAttribute('transform',first!);
+  const covers = page.locator('#projects .cover');
+  const active = page.locator('#projects .active .cover');
+  const count = await covers.count();
+  expect(count).toBeGreaterThan(0);
+  await expect(covers.locator('> :not(img)')).toHaveCount(0);
+  for (const i of [...Array.from({length:count}, (_,i)=>i), 0]) {
+    const start = i * 140 - (i === count - 1 && i > 0 ? 30 : 0);
+    await chapter(page,'projects',(start + 5) / ((count - 1) * 140 + 100));
+    await expect(covers.nth(i).locator('img')).toBeVisible();
+    await active.locator('img').evaluate((img: HTMLImageElement) => img.decode());
+    const print = await active.screenshot();
+    await chapter(page,'projects',(start + 20) / ((count - 1) * 140 + 100));
+    expect(await active.screenshot()).toEqual(print);
+  }
 });
 
 // Sample the ink layer independently of the live ASCII letters behind it.
@@ -586,23 +556,23 @@ test('the dividers measure one cell and its ink typesets the Journal heading in 
   await chapter(page,'skills',.905);
   await expect.poll(()=>inkFrame(page)).toMatchObject({anchor:true,turned:true});
   await expect.poll(async()=>(await inkFrame(page)).dark).toBeGreaterThan(10000);
-  await chapter(page,'journal',.05);
+  await chapter(page,'journal',10/140);
   await expect.poll(async()=>(await inkFrame(page)).bars[0]).toBeGreaterThan(300);
   const sample=await inkFrame(page);
   expect(Math.min(...sample.bars)).toBeGreaterThan(sample.unit*2);
   expect(Math.abs(sample.bars[0]-sample.bars[1])).toBeGreaterThan(3);
-  await chapter(page,'journal',.13);
+  await chapter(page,'journal',26/140);
   await expect.poll(async()=>(await inkFrame(page)).marks).toBeGreaterThan(120);
   await page.locator('.ascii-toggle').click();
   await expect.poll(async()=>(await inkFrame(page)).marks).toBeLessThan(100);
   await page.locator('.ascii-toggle').click();
   await expect.poll(async()=>(await inkFrame(page)).marks).toBeGreaterThan(120);
-  await chapter(page,'journal',.184);
+  await chapter(page,'journal',36.8/140);
   await expect.poll(async()=>(await inkFrame(page)).registered).toBe(true);
-  await chapter(page,'journal',.25);
+  await chapter(page,'journal',50/140);
   await expect(canvas).toBeHidden();
   await expect(page.locator('#journal-title')).toHaveText('Journal.');
-  await chapter(page,'journal',.05);
+  await chapter(page,'journal',10/140);
   await expect.poll(async()=>(await inkFrame(page)).bars).toEqual(sample.bars);
   await chapter(page,'skills',.905);
   await expect.poll(()=>inkFrame(page)).toMatchObject({anchor:true,turned:true});
@@ -625,7 +595,7 @@ test('a delayed or missing engraving leaves the gauge and the reading links usab
   await expect.poll(()=>inkFrame(page)).toMatchObject({anchor:true,turned:true});
   release();
   await expect(page.locator('.engraving')).toBeHidden();
-  await chapter(page,'journal',.05);
+  await chapter(page,'journal',10/140);
   await expect.poll(async()=>(await inkFrame(page)).bars[1]).toBeGreaterThan(200);
   await page.locator('.article-link').first().focus();
   await expect(page.locator('.ink-study')).toBeHidden();
@@ -648,10 +618,10 @@ test('the column leads to a stable Journal and returns from the miniature', asyn
   await jump(page,'journal');
   await expect(study).toBeVisible();
   const articles = page.locator('.article-link');
-  await chapter(page,'journal',.25);
+  await chapter(page,'journal',50/140);
   await expect(articles.last()).toBeInViewport({ratio:.99});
   const hold = await articles.first().boundingBox();
-  await chapter(page,'journal',.74);
+  await chapter(page,'journal',88/140);
   await expect(page.locator('.folio span')).toHaveText('06');
   await expect(page.locator('#interlude')).toHaveCSS('opacity','0');
   expect(await articles.first().boundingBox()).toEqual(hold);
@@ -663,7 +633,7 @@ test('the column leads to a stable Journal and returns from the miniature', asyn
   await expect.poll(async () => (await hand.boundingBox())!.y).toBeGreaterThan(start + 90);
   await articles.first().hover();
   await expect.poll(async () => (await hand.boundingBox())!.y).toBeLessThan(start + 5);
-  await chapter(page,'journal',.92);
+  await chapter(page,'journal',124/140);
   await expect(page.locator('.miniature')).toHaveCSS('opacity','1');
   await expect(page.locator('.miniature')).toBeInViewport();
   await jump(page,'journal');
@@ -731,8 +701,7 @@ test('one study uses a linked cover without extra travel', async ({page}) => {
   await page.goto('/#projects');
   await expect(page.locator('.project')).toHaveCount(1);
   await expect(page.locator('.project-plate .cover > img:first-child')).toBeInViewport();
-  await expect(page.locator('.relay-atlas')).toBeHidden();
-  await expect(page.locator('.route')).toBeHidden();
+  await expect(page.locator('#projects .cover > :not(img)')).toHaveCount(0);
   await expect(page.locator('.workroom')).not.toHaveCSS('position','sticky');
   await page.locator('.project h3').click();
   await expect(page).toHaveURL(/\/work\/relay\/$/);

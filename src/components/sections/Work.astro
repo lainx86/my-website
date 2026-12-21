@@ -1,6 +1,5 @@
 ---
 import { getCollection } from 'astro:content';
-import ProjectStudy from '../ui/ProjectStudy.astro';
 import Cover from '../ui/Cover.astro';
 import { flutes } from '../../scripts/motion/flutes';
 import Arrow from '../ui/Arrow.astro';
@@ -8,7 +7,7 @@ const projects = (await getCollection('work', entry => entry.data.selected))
   .sort((a,b) => a.data.order - b.data.order || a.id.localeCompare(b.id));
 const number = (i:number) => String(i + 1).padStart(2,'0');
 ---
-<section id="projects" style={`--travel:${projects.length * 250}svh`} class:list={['archive', { multiple: projects.length > 1 }]} data-folio="04" aria-labelledby="projects-title">
+<section id="projects" style={`--count:${projects.length}`} class:list={['archive', { multiple: projects.length > 1 }]} data-folio="04" aria-labelledby="projects-title">
   <span id="work" aria-hidden="true"></span>
   <svg class="press-guides" aria-hidden="true" fill="none" stroke="var(--blue)">
     <circle class="index" stroke-width="2" />
@@ -37,12 +36,7 @@ const number = (i:number) => String(i + 1).padStart(2,'0');
               <p class="running plate-info micro"><span>Plate {number(i)}</span><span>{project.data.year}</span></p>
               <div class="plate-slot">
                 <div class="plate-frame">
-                  <Cover project={project}>
-                    <div class="annotations" aria-hidden="true">
-                      <ProjectStudy id={project.id} />
-                      <canvas></canvas>
-                    </div>
-                  </Cover>
+                  <Cover project={project} />
                   <svg class="edge-ticks" aria-hidden="true" viewBox="0 0 480 8" preserveAspectRatio="none">
                     <path stroke="var(--blue)" vector-effect="non-scaling-stroke" d={flutes.map(x => 'M'+x+' 0v5').join('')} />
                   </svg>
@@ -61,6 +55,7 @@ const number = (i:number) => String(i + 1).padStart(2,'0');
 <div class="binding-cut" aria-hidden="true"></div>
 <style>
   .binding-cut { display:none; }
+  :global(.js) .archive.departing .work-display { will-change:transform; }
   :global(.js) .archive.departing .workroom {
     position:fixed; inset:0; height:100svh; min-height:0; pointer-events:none; z-index:2;
   }
@@ -108,10 +103,6 @@ const number = (i:number) => String(i + 1).padStart(2,'0');
   .running { justify-content:space-between; margin-bottom:.6em; }
   .plate-caption { text-align:center; margin-top:.6em; }
   .project-plate { position:relative; }
-  .annotations { position:absolute; inset:0; pointer-events:none; clip-path:inset(0 var(--erase,0%) 0 0); }
-  canvas { display:none; position: absolute; inset: 0; width: 100%; height: 100%; }
-  :global(body:has(.ascii-toggle[aria-pressed="true"])) canvas { visibility:hidden; }
-  @media(prefers-reduced-motion:reduce) { canvas { visibility:hidden; } }
   @media (min-width: 1000px) and (min-height: 680px) and (prefers-reduced-motion:no-preference) {
     .press-guides.engaged { display:block; position:fixed; inset:0; width:100%; height:100svh; z-index:3; pointer-events:none; }
     :global(.js) .workroom { position:relative; z-index:2; }
@@ -130,7 +121,7 @@ const number = (i:number) => String(i + 1).padStart(2,'0');
     :global(.js) .register::before {
       content:''; position:absolute; top:4px; right:100%; width:14px; height:1px; background:var(--blue);
     }
-    :global(.js) .archive.multiple { height:var(--travel); }
+    :global(.js) .archive.multiple { height:calc(100svh + (var(--count) - 1) * 140svh); }
     :global(.js) .multiple .workroom { position: sticky; top: 0; }
     :global(.js) .workroom { padding: var(--head) 0 7svh; }
     :global(.js) .work-display {
@@ -185,7 +176,6 @@ const number = (i:number) => String(i + 1).padStart(2,'0');
     :global(.js) .turning .verso .leaf-copy,:global(.js) .turning .recto .project-plate {
       visibility:visible; pointer-events:auto;
     }
-    :global(.js) .turning .recto:not(.active) .annotations { visibility:hidden; }
     :global(.js) h3 { font-size:clamp(2rem,6cqw,5.7rem); font-style:italic; margin:.24em 0; text-wrap:balance; }
     :global(.js) .dense h3 { font-size:4.2cqw; }
     :global(.js) .entry { max-height:32cqw; overflow:auto; }
@@ -200,7 +190,13 @@ const number = (i:number) => String(i + 1).padStart(2,'0');
     :global(.js) .plate-frame { box-shadow:0 0 0 .5cqw var(--sheet),0 0 0 calc(.5cqw + 1px) #ae9872; }
     :global(.js) .turn-layer { display:block; position:absolute; inset:0; pointer-events:none; z-index:3; }
     :global(.js) .turn-layer :global(canvas) { position:absolute; width:120%; height:150%; left:-10%; top:-25%; }
-    :global(.js) .turning .turn-layer { background:radial-gradient(ellipse 48% 100% at var(--shadow) 50%,rgb(55 33 12 / var(--shade)),transparent); }
+    :global(.js) .turning .turn-layer { overflow:visible; }
+    :global(.js) .turning .turn-layer::before {
+      content:''; position:absolute; inset:0; will-change:transform,opacity;
+      background:radial-gradient(ellipse 48% 100%,rgb(55 33 12),transparent);
+      transform:translateX(var(--shadow)); opacity:var(--shade);
+    }
+    :global(.js) .turning .turn-layer :global(canvas) { transform:translateZ(0); }
   }
   @media(max-width: 999px) {
     .catalog { grid-template-columns: minmax(0,1fr); gap: 56px; }
@@ -220,7 +216,7 @@ const number = (i:number) => String(i + 1).padStart(2,'0');
     .summary { font-size:clamp(1rem,4.5vw,1.25rem); }
     h3 { font-style:italic; }
     .running { color:#704832; }
-    .archive.pocket { height:calc(var(--travel) / 2); }
+    .archive.pocket { height:calc(100svh + (var(--count) - 1) * 110svh); }
     .pocket .workroom { position:sticky; top:0; padding:var(--head) 0 2svh; }
     .pocket .catalog { perspective:1300px; }
     .pocket .project { grid-area:1/1; transform-origin:left center; backface-visibility:hidden; }

@@ -8,22 +8,22 @@ This is the editable companion to the PDF. The scene numbers, Indonesian heading
 
 **Post-review direction** · [Cinematic audit](CINEMATIC_AUDIT.md) · [Two new storyboard sheets](cinematic/Storyboard-Studies.pdf). Scenes 04.1–04.3 illustrate the current selection. [R1](evidence/r1/README.md) runs locally in 05.3 → 06.1. [R2](evidence/r2/README.md) joins the clock, selected cover and column in 03.3 → 05.1. [The delivery study](evidence/delivery/README.md) replaces the R4 axle. [The conversation](evidence/conversation/README.md) now runs from Journal to Contact.
 
-**Phase 3 prototype** · [Review the six scenes](evidence/phase-3/README.md) or compare the earlier [compass study](evidence/phase-2/README.md). The chapter lengths and scene ranges in the PDF stand. Home and About use 450 and 350 svh of measured travel.
+**Phase 3 prototype** · [Review the six scenes](evidence/phase-3/README.md) or compare the earlier [compass study](evidence/phase-2/README.md). The prototype followed the PDF. Home and About used 450 and 350 svh of measured travel.
 
-**Staging differences from edition 01** · The masthead keeps its paper backing above the room. The iris opens from 22% to 42% of Home. The push starts at 42% and finishes centering the gap at 73%, overlapping the start of 01.3. The bearer and cup drop together. The original dissolve at 91% of Home has been replaced by the letter movement below. About holds the study from 25% to 75%. The hash lands at 26%. A short landscape uses two columns and a tall phone stacks the text below the image. If enlarged text exceeds the available height, it scrolls through the hold. The point meets the delivery sketch below the first role in stacked layouts. The PDF shows the isolated point and rings before the clock has depth.
+**Staging differences from edition 01** · The masthead keeps its paper backing above the room. The iris opens from 22% to 42% of Home. The push starts at 42% and finishes centering the gap at 73%, overlapping the start of 01.3. The bearer and cup drop together. The original dissolve at 91% of Home has been replaced by the letter movement below. About now holds the study from 38.9% to 61.1%. The hash lands at 40%. A short landscape uses two columns and a tall phone stacks the text below the image. If enlarged text exceeds the available height, it scrolls through the hold. The point meets the delivery sketch below the first role in stacked layouts. The PDF shows the isolated point and rings before the clock has depth.
 
-**Revised 01.3 → 02.1 cut** · [Watch the ASCII transition](evidence/ascii-transition/README.md). Edition 01 shows the gesture across the cut. In the running version, type lifts from the cup and the outstretched hand from 83.7% of Home. Two arcs carry the letters around the empty centre. The room clears by 94%. The letters settle into Michelangelo’s two hand silhouettes by 99%. At 1.2–12.7% of About, colour travels from the fingertips to the wrists. The camera pullback, reading pause and chapter distances remain unchanged. The earlier dissolve is available when ASCII is paused.
+**Revised 01.3 → 02.1 cut** · [Watch the ASCII transition](evidence/ascii-transition/README.md). Edition 01 shows the gesture across the cut. In the running version, type lifts from the cup and the outstretched hand from 83.7% of Home. Two arcs carry the letters around the empty centre. The room clears by 94%. The letters settle into Michelangelo’s two hand silhouettes by 99%. At 1.9–19.8% of About, colour travels from the fingertips to the wrists. The camera pullback retains its original travel. The earlier dissolve is available when ASCII is paused.
 
-**Phase 4 staging** · [Compare the middle chapters](evidence/phase-4/README.md). The desktop distances and scene ranges remain as printed. The new illustrations stay on paper. The clock shows depth through projected SVG layers. The route, record, schema and enlarged letter occupy the linked plate so project names and summaries remain available. The column grid settles as the ellipse travels. In the Phase 4 version, Dürer’s dividers approached the left margin as the Journal entered. The miniature first appeared in this pass.
+**Phase 4 staging** · [Compare the middle chapters](evidence/phase-4/README.md). The initial desktop distances and scene ranges followed the PDF. The new illustrations stay on paper. The clock shows depth through projected SVG layers. The route, record, schema and enlarged letter occupy the linked plate so project names and summaries remain available. The column grid settles as the ellipse travels. In the Phase 4 version, Dürer’s dividers approached the left margin as the Journal entered. The miniature first appeared in this pass.
 
 **R1 difference from edition 01** · [Six poses and the reversible cut](evidence/r1/README.md). The PDF still extends the divider tip into a margin. In the current cut, the tip leaves the period of *Journal.* The pullback to the whole print occurs in Skills. Scene boundaries and the 124 svh of combined travel stay the same.
 
 - Skills 76–86% · Close on the shaft and isolate one blue character. Lock the two marks a cell apart.
 - Skills 86–96% · Pivot the right mark around the left one. Etched lines reveal the aligned dividers. Pull back to the seated figure.
-- Skills 96–100% and Journal 0–7% · A sheet passes over the print. Compare the amount of ink in two cells beside the remaining puncture.
-- Journal 7–20% · Draw a baseline from the puncture. The hatching gathers into the letters from right to left. Pull back to the HTML heading and uncover the page by 20%. Compact and reduced-motion layouts use a still detail.
+- Skills 96–100% and Journal 0–10% · A sheet passes over the print. Compare the amount of ink in two cells beside the remaining puncture.
+- Journal 10–28.6% · Draw a baseline from the puncture. The hatching gathers into the letters from right to left. Pull back to the HTML heading and uncover the page by 28.6%. Compact and reduced-motion layouts use a still detail.
 
-The desktop hashes land at 25% of Experience, the start of Projects, 40% of Skills and 25% of Journal. Under 1000 px wide or 680 px tall, or with reduced motion, the middle chapters use the shorter reading layout. Narrow screens turn one project at a time if the tallest entry fits. Shorter screens and reduced motion keep all entries in document order.
+The desktop hashes land at 25% of Experience, the start of Projects, 40% of Skills and 35.7% of Journal. Under 1000 px wide or 680 px tall, or with reduced motion, the middle chapters use the shorter reading layout. Narrow screens turn one project at a time if the tallest entry fits. Shorter screens and reduced motion keep all entries in document order.
 
 **Archived R4 difference from edition 01** · [Compare the forward and reverse frames](evidence/r4/README.md). The following beats keep the original travel.
 
@@ -33,7 +33,7 @@ The desktop hashes land at 25% of Experience, the start of Projects, 40% of Skil
 
 **After R4 · The conversation** · [Watch the new sequence](evidence/conversation/README.md). Keep the scene names and timings of edition 01 for cross-reference. This version replaces the [R3 floor crossing](evidence/r3/README.md) and R4’s ascent to the sky. It follows the speakers on [study sheet 1](cinematic/After-R4.pdf). The latest cut replaces the proposed fold and the later ink trails with binary lettering and a single moving point. See below for sheet 2.
 
-- Journal 78–100% · Underline “Socrates” and run the line down to his counting hand. At 83.8–98.2% the image takes shape around that hand in broken hatching and colour. On compact screens follow the article in normal flow and take the line around the text. If the last article changes, open directly on the study.
+- Journal 68.6–100% · Underline “Socrates” and run the line down to his counting hand. At 76.9–97.4% the image takes shape around that hand in broken hatching and colour. On compact screens follow the article in normal flow and take the line around the text. If the last article changes, open directly on the study.
 - Interlude 0–22.5% · Let pigment reach the edges. Hold on Socrates from 15.5%. The article has found the man it names.
 - Interlude 22.5–48.5% · Pull back with a slight sideways drift to see who is listening. The listeners separate in depth while their gestures stay fixed. Hold the gathering from 41.3%. The painting spans the viewport width. Wide screens crop mainly the upper vault to keep the steps visible, refining the framing in edition 01. In portrait use the paper below the painting for the caption.
 - Interlude 48.5–72% · Pass to the right of the writer, look across the reclining reader and rise along the steps. Let the nearest listeners pass behind the two speakers as the eye moves sideways. Recenter on Plato and Aristotle by 68%. The painted figures remain motionless. This lateral route refines the direct approach in edition 01.
@@ -48,7 +48,7 @@ Direct `#interlude` entry targets 20% once the room is ready. `#contact` goes st
 
 **Experience revision after edition 01** · Vermeer’s harbour and writing desk replace the [earlier drawings](evidence/delivery/README.md). The PDF retains its original scene titles and timing studies.
 
-- About 78–100% · Keep the point between the fingers. From 81.7%, break the wrists into short ink strokes. Each hand supplies one side of the harbour. Resolve the fingertips last.
+- About 65.8–100% · Keep the point between the fingers. From 71.5%, break the wrists into short ink strokes. Each hand supplies one side of the harbour. Resolve the fingertips last.
 - Experience 0–26% · Descend to the route from the boat in *View of Delft*. Pause on the water at 12%.
 - Experience 26–43.5% · Trace a second attempt to the far quay. Pause from 39.5%.
 - Experience 43.5–75% · Carry the mark to the pen by 50%. Open *A Lady Writing* from its nib through 56.5%. Follow the correction to 67% and set the proof corners by 73.5%.
@@ -61,18 +61,20 @@ Each percentage belongs to its own chapter. The start and end columns give cumul
 | Chapter | Homepage target | PDF page | Travel | Start | End | Detail carried forward |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | [01 Home](#01-home) | `#home` | 3 | 450 vh | 0 | 450 | The gap above the cup |
-| [02 About](#02-about) | `#about` | 4 | 350 vh | 450 | 800 | A gap becomes a missing delivery |
-| [03 Experience](#03-experience) | `#experience` | 5 | 400 vh | 800 | 1200 | The preview carries the cover |
-| [04 Projects](#04-projects) | `#projects` | 6 | 750 vh | 1200 | 1950 | Hold the last study for reading |
-| 04 → 05 Binding | — | — | 230 vh | 1950 | 2180 | Torn paper becomes the column |
-| [05 Skills](#05-skills) | `#skills` | 7 | 350 vh | 2180 | 2530 | A measuring tool draws a margin |
-| [06 Journal](#06-journal) | `#journal` | 8 | 200 vh | 2530 | 2730 | A name leads to a counting hand |
-| [07 Interlude](#07-interlude) | `#interlude` | 9 | 600 vh | 2730 | 3330 | The painted figures dissolve into digits |
-| [08 Contact](#08-contact) | `#contact` | 10 | 150 vh | 3330 | 3480 | The point ends the sentence |
+| [02 About](#02-about) | `#about` | 4 | 225 vh | 450 | 675 | A gap becomes a missing delivery |
+| [03 Experience](#03-experience) | `#experience` | 5 | 400 vh | 675 | 1075 | The preview carries the cover |
+| [04 Projects](#04-projects) | `#projects` | 6 | 380 vh | 1075 | 1455 | Hold the last study for reading |
+| 04 → 05 Binding | — | — | 230 vh | 1455 | 1685 | Torn paper becomes the column |
+| [05 Skills](#05-skills) | `#skills` | 7 | 350 vh | 1685 | 2035 | A measuring tool draws a margin |
+| [06 Journal](#06-journal) | `#journal` | 8 | 140 vh | 2035 | 2175 | A name leads to a counting hand |
+| [07 Interlude](#07-interlude) | `#interlude` | 9 | 600 vh | 2175 | 2775 | The painted figures dissolve into digits |
+| [08 Contact](#08-contact) | `#contact` | 10 | 150 vh | 2775 | 2925 | The point ends the sentence |
 
-**Current book length** · The table describes three selected projects. On desktop with two or more selections, substitute 250 vh per project for the 750 vh row and move every subsequent offset by the difference. One project occupies one ordinary viewport. The binding adds 230 svh once per nonempty desktop book. An empty selection skips both rows and leaves the anchor beside Skills.
+**Pacing revision after edition 01** · The PDF and earlier production notes use the longer reading pauses. The updated scene tables supersede those distances. About lands at 40%. The three spread ranges below refer to the pinned 280 svh. The last 100 svh of Projects belong to the binding passage.
 
-**Proposed total** · 3,480 vh, or 34.8 viewport heights of travel. At 900 px tall this is 31,320 px. Direct navigation should land on readable content even when the cinematic entrance precedes it. Shorten or remove the travel when using the static layout.
+**Current book length** · The table describes three selected projects. On desktop with two or more selections, substitute 100 vh plus 140 vh per page turn for the 380 vh row and move every subsequent offset by the difference. One project occupies one ordinary viewport. The binding adds 230 svh once per nonempty desktop book. An empty selection skips both rows and leaves the anchor beside Skills.
+
+**Proposed total** · 2,925 vh, or 29.25 viewport heights of travel. At 900 px tall this is 26,325 px. Direct navigation should land on readable content even when the cinematic entrance precedes it. Shorten or remove the travel when using the static layout.
 
 ## 01 Home
 
@@ -92,9 +94,9 @@ Each percentage belongs to its own chapter. The start and end columns give cumul
 
 | Scene | Range | Composition and camera |
 | --- | --- | --- |
-| **02.1** Sambung arah tatapan | 0–25% | Reveal the painted hands from the fingertips outwards through the two fields of type. Align the air between the fingertips with the space above the cup. The fingertips stay apart throughout. |
-| **02.2** Beri waktu untuk membaca | 25–75% | Pull back and move the study left. Give the two biography paragraphs a stable field on the right. On a tall phone, set the paragraphs below the hands. Suspend camera travel during reading. |
-| **02.3** Temukan poros | 75–100% | Hold the point between the fingers as their strokes gather into the Delft waterfront. |
+| **02.1** Sambung arah tatapan | 0–38.9% | Reveal the painted hands from the fingertips outwards through the two fields of type. Align the air between the fingertips with the space above the cup. The fingertips stay apart throughout. |
+| **02.2** Beri waktu untuk membaca | 38.9–61.1% | Pull back and move the study left. Give the two biography paragraphs a stable field on the right. On a tall phone, set the paragraphs below the hands. Suspend camera travel during reading. |
+| **02.3** Temukan poros | 61.1–100% | Hold the point between the fingers as their strokes gather into the Delft waterfront. |
 
 **Continuity check.** Inspect the gap with ASCII running and paused, on both sides of the mobile layout change. The dot should fit within the paper between the fingertips.
 
@@ -116,13 +118,13 @@ Each percentage belongs to its own chapter. The start and end columns give cumul
 
 **Book revision since edition 01** · [Watch the page turns](evidence/book/README.md). The PDF still shows the earlier staging. Use equal intervals for the selected projects. Start lifting the right page 40 svh before each interior boundary and settle it on the left 40 svh after the boundary. Keep the first and last plates available for the writing desk and column. With three projects the turns span 28–38.67% and 61.33–72%. A portrait layout that fits a whole page uses a single leaf hinged at the left edge.
 
-*Mengikuti satu jejak.* Follow a message, a column of data and a pixel. Allow a reading pause for each title and summary. Each title opens the corresponding study.
+*Mengikuti satu jejak.* The book now uses a still cover for each entry, superseding the project-specific effects in the PDF. Allow a reading pause for each title and summary. Each title opens the corresponding study.
 
 | Scene | Range | Composition and camera |
 | --- | --- | --- |
-| **04.1** Relay | 0–33⅓% | Open the Cellarius detail onto the copper route. Trace two delivery attempts along it, lighting the destination once. Follow the line to the delivery record. Link to [Relay](../src/content/work/relay.md), a concept study. |
-| **04.2** Strata | 33⅓–66⅔% | Open a comparison of the earlier and later schemas. A red column disappears in the second view. Pause long enough to compare the two. Link to [Strata](../src/content/work/strata.md), a concept study. |
-| **04.3** The Compass Mark | 66⅔–100% | Reveal a letter in a fold of Socrates’ robe. Pull back to show the portrait and its character grid. Link to [The Compass Mark](../src/content/work/compass-mark.md). |
+| **04.1** Relay | 0–25% | Hold the printed route map. Link to [Relay](../src/content/work/relay.md), a concept study. |
+| **04.2** Strata | 25–75% | Turn to the schema illustration. Link to [Strata](../src/content/work/strata.md), a concept study. |
+| **04.3** The Compass Mark | 75–100% | Turn to the portrait. Link to [The Compass Mark](../src/content/work/compass-mark.md). |
 
 **Continuity check.** Switching a project with focus or pointer must keep its link and visible study together. Preserve the old `#work` target. A new entry works with its cover and metadata alone. Reverse to the same chosen project.
 
@@ -151,9 +153,9 @@ Each percentage belongs to its own chapter. The start and end columns give cumul
 
 | Scene | Range | Composition and camera |
 | --- | --- | --- |
-| **06.1** Duduk sejenak | 0–20% | Compare the two impressions. Gather the ink into the Journal title, settle the puncture on its period and reveal the small print in the margin. |
-| **06.2** Baca seperti buku | 20–78% | Hold the article titles and background still. The hand in the margin follows hover and keyboard focus. Keep [Rendering Renaissance Paintings with ASCII](../src/content/journal/rendering-renaissance-paintings-with-ascii.md) and [When Socrates Disappeared](../src/content/journal/when-socrates-disappeared.md) independently reachable. |
-| **06.3** Gambar dalam halaman | 78–100% | Follow the name in the last article to a drawing of Socrates. Let the fresco take colour around his fingers. |
+| **06.1** Duduk sejenak | 0–28.6% | Compare the two impressions. Gather the ink into the Journal title, settle the puncture on its period and reveal the small print in the margin. |
+| **06.2** Baca seperti buku | 28.6–68.6% | Hold the article titles and background still. The hand in the margin follows hover and keyboard focus. Keep [Rendering Renaissance Paintings with ASCII](../src/content/journal/rendering-renaissance-paintings-with-ascii.md) and [When Socrates Disappeared](../src/content/journal/when-socrates-disappeared.md) independently reachable. |
+| **06.3** Gambar dalam halaman | 68.6–100% | Follow the name in the last article to a drawing of Socrates. Let the fresco take colour around his fingers. |
 
 **Continuity check.** Keep the newest two entries. Only trace the word when the final article is still the Socrates essay and the name is present.
 

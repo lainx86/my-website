@@ -30,7 +30,8 @@ export function journalPrint(journal:HTMLElement) {
 
   function draw(distance:number, p:number, width:number, height:number, head:number, ready:boolean) {
     const wide = desktop.matches;
-    const j = 1 + distance/journal.offsetHeight;
+    // The final 44 svh keep the original 200 svh drawing coordinates.
+    const j = 1 + distance/(journal.offsetHeight * 200 / 140);
     if (p >= poses.detail || (wide ? j <= .78 : distance <= -height)) {
       clear();
       return;

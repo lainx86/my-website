@@ -29,23 +29,24 @@ export function diagram() {
   const journal = document.querySelector<HTMLElement>('#journal')!;
   const releaseInk = inkStudy(journal);
 
+  // Timeline units are svh. Keep the 40 svh ink entrance and 44 svh exit.
   const reading = gsap.timeline({
     defaults:{ ease:'none' },
     scrollTrigger:{trigger:journal,start:'top top',end:'bottom top',scrub:true,invalidateOnRefresh:true},
   });
-  reading.from(axis, {scaleY:0,duration:.18}, 0)
-    .to('.journal-page', {yPercent:-100,duration:.16}, .805)
-    .to(axis, {'--tail':'28svh',duration:.16}, .78)
-    .fromTo('.miniature', {'--lift-print':'69svh'}, {'--lift-print':'0svh',duration:.16}, .78)
-    .fromTo('.miniature', {'--crop':'100%'}, {'--crop':'0%',duration:.08}, .81)
-    .to('.miniature', {'--close':'100%',duration:.055}, .945)
-    .fromTo('#interlude', {opacity:0}, {opacity:1,duration:.055}, .945);
+  reading.from(axis, {scaleY:0,duration:36}, 0)
+    .to('.journal-page', {yPercent:-100,duration:32}, 101)
+    .to(axis, {'--tail':'28svh',duration:32}, 96)
+    .fromTo('.miniature', {'--lift-print':'69svh'}, {'--lift-print':'0svh',duration:32}, 96)
+    .fromTo('.miniature', {'--crop':'100%'}, {'--crop':'0%',duration:16}, 102)
+    .to('.miniature', {'--close':'100%',duration:11}, 129)
+    .fromTo('#interlude', {opacity:0}, {opacity:1,duration:11}, 129);
   // Shift+Tab can reach a title while the page is translated out of view.
   let focusFrame = 0;
   function restoreReading() {
     const p = (scrollY-journal.offsetTop)/journal.offsetHeight;
-    if (p >= .2 && p <= .78) return;
-    window.scrollTo({top:journal.offsetTop + journal.offsetHeight * .25, behavior:'instant'});
+    if (p >= 40 / 140 && p <= 96 / 140) return;
+    window.scrollTo({top:journal.offsetTop + journal.offsetHeight * 50 / 140, behavior:'instant'});
     ScrollTrigger.update();
   }
   function readArticle(event: FocusEvent) {

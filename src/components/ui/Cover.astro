@@ -6,7 +6,6 @@ const { data, id } = project;
 ---
 <div class="cover" style={`view-transition-name: cover-${id}`}>
   <img src={data.image} alt={data.alt} width="1440" height="1080" loading={eager ? 'eager' : 'lazy'} />
-  <slot />
 </div>
 <style>
   .cover { width: 100%; aspect-ratio: 4/3; overflow: hidden; position: relative; }

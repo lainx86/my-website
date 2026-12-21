@@ -24,13 +24,13 @@ export function measureInk(w: number, h: number) {
   return { atlas, order };
 }
 
-export function alphabet(w: number, h: number) {
+export function alphabet(w: number, h: number, read = false) {
   const { atlas, order } = measureInk(w, h);
   atlas.drawImage(atlas.canvas, 0, h);
   atlas.globalCompositeOperation = 'source-atop';
   atlas.fillStyle = '#263f83';
   atlas.fillRect(0, h, atlas.canvas.width, h);
-  const sorted = surface(w * ramp.length, h * 2);
+  const sorted = surface(w * ramp.length, h * 2, read);
   order.forEach(({x}, i) => {
     sorted.drawImage(atlas.canvas, x,0,w,h*2, i*w,0,w,h*2);
   });
@@ -59,7 +59,6 @@ export function renderer(source: HTMLImageElement, ctx: CanvasRenderingContext2D
   const hands = mode === 'adam' || mode === 'creator' || mode === 'hand';
   const tableau = hero || mode === 'cup' || mode === 'crito';
   const column = mode === 'column';
-  const cover = mode === 'cover';
   const cells: {i:number, x:number, y:number, px:number, py:number, edge:number, cut:number, tone:number, seed:number}[] = [];
   for (let row = 0; row < rows; row++) {
     for (let col = 0; col < cols; col++) {
@@ -90,8 +89,6 @@ export function renderer(source: HTMLImageElement, ctx: CanvasRenderingContext2D
       } else if (column) {
         if (tone < .035) continue;
         cut = .46 - y * .38 + x * .08;
-      } else if (cover) {
-        cut = 1 - x;
       }
       if (edge < -.13) continue;
       cells.push({i, x, y, px: col*w, py: row*h, edge, cut, tone, seed});
@@ -100,7 +97,7 @@ export function renderer(source: HTMLImageElement, ctx: CanvasRenderingContext2D
 
   return (progress: number, time: number, opening = 0, scan = -1) => {
     const travel = Math.abs(progress - .53);
-    const dissolve = tableau ? progress * .83 + opening * .66 : cover ? (1 - progress) * 1.4 - .2
+    const dissolve = tableau ? progress * .83 + opening * .66
       : (column ? unit((travel - .14) * 5.2) * .52 : unit((travel - .06) * 3.65) * .72);
     const phase = time * 1.55 + progress * 24;
     const scatter = unit(dissolve * 1.65);
@@ -141,14 +138,8 @@ export function renderer(source: HTMLImageElement, ctx: CanvasRenderingContext2D
     }
     mask.putImageData(matte, 0, 0);
     ctx.clearRect(0, 0, width, height);
-    if (cover) {
-      ctx.fillStyle = 'white';
-      ctx.fillRect(0, 0, width, height);
-      ctx.globalCompositeOperation = 'destination-out';
-    } else {
-      ctx.drawImage(source, 0, 0, width, height);
-      ctx.globalCompositeOperation = 'destination-in';
-    }
+    ctx.drawImage(source, 0, 0, width, height);
+    ctx.globalCompositeOperation = 'destination-in';
     ctx.drawImage(mask.canvas, 0, 0, width, height);
     ctx.globalCompositeOperation = 'source-over';
     for (let i = 0; i < count; i += 5) {
@@ -156,50 +147,5 @@ export function renderer(source: HTMLImageElement, ctx: CanvasRenderingContext2D
       ctx.drawImage(atlas, glyphs[i+1], glyphs[i+2], w, h, glyphs[i+3], glyphs[i+4], w, h);
     }
     ctx.globalAlpha = 1;
-  };
-}
-
-// One stable grid for the pull back from the fold in the portfolio cover.
-// Reprint the central cell at display resolution while it fills the plate.
-export function robe(source: HTMLImageElement, ctx: CanvasRenderingContext2D) {
-  const cols = 96, rows = 45, w = 15, h = 24;
-  const sample = surface(cols, rows, true);
-  sample.imageSmoothingQuality = 'high';
-  sample.drawImage(source, 0, 0, cols, rows);
-  const pixels = sample.getImageData(0, 0, cols, rows).data;
-  const atlas = alphabet(w, h);
-  const grid = surface(cols * w, rows * h);
-  const col = 46, row = 27;
-  const center: number[] = [];
-  for (let y = 0; y < rows; y++) {
-    for (let x = 0; x < cols; x++) {
-      const i = (y * cols + x) * 4;
-      const tone = 1 - (pixels[i] * .213 + pixels[i+1] * .715 + pixels[i+2] * .072) / 255;
-      const glyph = Math.round(tone * (ramp.length - 1));
-      if (Math.abs(x - col) <= 2 && Math.abs(y - row) <= 2) {
-        center.push(glyph);
-        continue;
-      }
-      grid.drawImage(atlas, glyph * w, 0, w, h, x * w, y * h, w, h);
-    }
-  }
-  ctx.canvas.width = grid.canvas.width;
-  ctx.canvas.height = grid.canvas.height;
-  const detail = alphabet(180, 288);
-  return (zoom: number) => {
-    ctx.fillStyle = '#faf9f4';
-    ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
-    ctx.save();
-    ctx.translate(ctx.canvas.width / 2, ctx.canvas.height / 2);
-    ctx.scale(zoom, zoom);
-    const shift = 1 - 1 / zoom;
-    ctx.translate(-((cols / 2) + (col + .5 - cols / 2) * shift) * w,
-      -((rows / 2) + (row + .5 - rows / 2) * shift) * h);
-    ctx.drawImage(grid.canvas, 0, 0);
-    center.forEach((glyph, i) => {
-      const x = col + i % 5 - 2, y = row + Math.floor(i / 5) - 2;
-      ctx.drawImage(detail, glyph * 180, i === 12 ? 288 : 0, 180, 288, x * w, y * h, w, h);
-    });
-    ctx.restore();
   };
 }

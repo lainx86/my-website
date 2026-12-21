@@ -44,12 +44,15 @@ export function painting() {
   // below the opening, even when a preference change removes both holds.
   function layout(active: boolean) {
     const after = experience.getBoundingClientRect().top;
+    // The hash survives a manual scroll back to Home while David loads.
+    // Capture the actual position before expanding the two chapters.
     const reading = about.getBoundingClientRect().top;
+    const currentY = scrollY;
     home.classList.toggle('journey', active);
     about.classList.toggle('journey', active);
     const y = after <= 0 ? experience.offsetTop - after
-      : reading <= 1 || (active && location.hash === '#about') ? about.offsetTop + (active ? about.offsetHeight * .26 : 0)
-      : active ? scrollY : 0;
+      : reading <= 1 ? about.offsetTop + (active ? about.offsetHeight * .4 : 0)
+      : active ? currentY : 0;
     travel = active ? experience.offsetTop : 0;
     // GSAP restores its saved scroll offset at the end of a matchMedia
     // change. Re-anchor the shorter page after that transaction completes.
@@ -188,7 +191,11 @@ export function painting() {
     if (scrollY === previous || (scrollY >= landedAt && previous >= landedAt)) return;
     try {
       const p = gsap.utils.clamp(0,1,(scrollY-first.start)/(first.end-first.start));
-      const q = gsap.utils.clamp(0,1,(scrollY-second.start)/(second.end-second.start));
+      // Retain both 87.5 svh camera moves. Only the reading hold shrinks.
+      const distance = 225 * gsap.utils.clamp(0,1,(scrollY-second.start)/(second.end-second.start));
+      const q = distance < 87.5 ? distance / 350
+        : distance > 137.5 ? 1 - (225 - distance) / 350
+        : .25 + (distance - 87.5) / 100;
       const transfer = !!letters && pause.getAttribute('aria-pressed') !== 'true';
       const end = transfer ? .94 : .985;
       const reveal = ease(p, .055, .185);

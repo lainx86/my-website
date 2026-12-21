@@ -68,10 +68,10 @@ function study(part: HTMLImageElement | undefined, index: number, w: number, h: 
   return ctx;
 }
 
-function column(parts: HTMLImageElement[], width: number) {
+function column(parts: HTMLImageElement[], width: number, viewportWidth: number, viewportHeight: number) {
   const unit = Math.max(3, Math.min(5, width / 58));
   const cols = Math.round(width / unit);
-  const atlas = alphabet(10, 16);
+  const atlas = alphabet(10, 16, true);
   const count = atlas.width / 10;
   const groups = parts.map((part, i) => {
     const rows = Math.max(1, Math.round((cols * [190, 588, 164][i]) / (480 * 1.6)));
@@ -94,7 +94,10 @@ function column(parts: HTMLImageElement[], width: number) {
       const row = seed(key + 4181);
       const born = 0.438 + 0.16 * row + 0.104 * r;
       const finish = 0.706 + 0.115 * (1 - (i + v) / 3) + 0.036 * s;
+      const origin = Math.floor(row * viewportHeight);
       cells.push({
+        origin,
+        startX: edge(born, origin, side, viewportWidth, viewportHeight),
         u,
         v,
         r,
@@ -129,14 +132,6 @@ export function passage(section: HTMLElement, cut: HTMLElement, parts: HTMLImage
       h = rect.height;
     const first = paper();
     print(first, compact ? plate : plate.querySelector<HTMLElement>('.project-plate')!);
-    const letters = plate.querySelector<HTMLCanvasElement>('.cover canvas');
-    if (letters && letters.offsetWidth && getComputedStyle(letters).visibility !== 'hidden') {
-      const side = compact ? rect : plate.querySelector('.project-plate')!.getBoundingClientRect();
-      const box = letters.getBoundingClientRect();
-      first.globalAlpha = Number(getComputedStyle(letters).opacity);
-      first.drawImage(letters, box.x - side.x, box.y - side.y, box.width, box.height);
-      first.globalAlpha = 1;
-    }
     const blank = study(undefined, 0, 560, 640);
     const notes = Array.from({ length: 6 }, (_, i) => study(parts[i % 3], i, 560, 640));
     const targetWidth = compact ? Math.min(width * 0.61, height * 0.34) : parts[0].clientWidth;
@@ -151,7 +146,7 @@ export function passage(section: HTMLElement, cut: HTMLElement, parts: HTMLImage
       notes,
       targetWidth,
       loaded: parts.map((p) => p.naturalWidth).join(),
-      stone: column(parts, targetWidth),
+      stone: column(parts, targetWidth, width, height),
     };
   }
 
@@ -237,24 +232,23 @@ export function passage(section: HTMLElement, cut: HTMLElement, parts: HTMLImage
       }
       if (p > 0.43) {
         const head = document.querySelector('header')!.offsetHeight;
-        const rects = parts.map((img) => img.getBoundingClientRect());
+        const rects = p > 0.88 ? parts.map((img) => img.getBoundingClientRect()) : null;
         const fit = ease(p, 0.88, 0.954);
         const size = targetWidth * mix(1.32, 1, ease(p, 0.72, 0.89));
         const top = (height + head - (size * 942) / 480) / 2;
         for (const [i, group] of stone.groups.entries()) {
-          const target = rects[i];
+          const target = rects?.[i] ?? {left:0,top:0,width:0,height:0};
           const left = mix((width - size) / 2, target.left, fit);
           const y = mix(top + ([0, 190, 778][i] * size) / 480, target.top, fit);
           const sw = mix(size, target.width, fit),
             sh = mix((size * [190, 588, 164][i]) / 480, target.height, fit);
           for (const cell of group.cells) {
-            const { born, finish, row, r, s, u, v, side, glyph } = cell;
+            const { born, finish, row, r, s, u, v, side, glyph, origin, startX } = cell;
             if (p < born) continue;
             const flight = ease(p, born, finish);
             const arc = 4 * flight * (1 - flight);
-            const origin = Math.floor(row * height);
             const x =
-              mix(edge(born, origin, side, width, height), left + u * sw, flight) +
+              mix(startX, left + u * sw, flight) +
               side * arc * width * (0.295 * s - 0.078 + 0.045 * Math.sin(tau * flight + row * 4));
             const cy = mix(origin, y + v * sh, flight) + arc * height * (r - 0.5) * 0.38;
             const dx = (sw / group.cols) * (1 + arc * (1 + 1.5 * r)),
@@ -314,16 +308,15 @@ export function passage(section: HTMLElement, cut: HTMLElement, parts: HTMLImage
     shade.addColorStop(0.16, '#c6ad89');
     shade.addColorStop(0.46, '#fffaed');
     shade.addColorStop(1, '#f6edd8');
+    ctx.fillStyle = shade;
+    const base = ctx.getTransform();
     for (let y = 0; y < height; y += 3) {
       const v = y / height;
       const start = width / 2 + side * opening(p, v) * width * (0.58 + 0.04 * Math.sin(v * 7));
-      ctx.save();
-      ctx.translate(start, y);
-      ctx.scale(side, 1);
-      ctx.fillStyle = shade;
+      ctx.setTransform(side * base.a, 0, 0, base.d, start * base.a, y * base.d);
       ctx.fillRect(-40, 0, depth + 40, 3);
-      ctx.restore();
     }
+    ctx.setTransform(base);
     if (grain.naturalWidth) {
       ctx.globalAlpha = 0.075;
       ctx.fillStyle = ctx.createPattern(grain, 'repeat')!;
